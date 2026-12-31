@@ -1,0 +1,12 @@
+organism,antibiotic,year,plate,reading,n
+Enterococcus faecalis,tetracycline,2017,1 2 4 8 16 32,<=1,62
+Enterococcus faecalis,tetracycline,2017,1 2 4 8 16 32,32,28
+Enterococcus faecalis,tetracycline,2017,1 2 4 8 16 32,>32,216
+Enterococcus faecalis,tetracycline,2018,1 2 4 8 16 32,<=1,50
+Enterococcus faecalis,tetracycline,2018,1 2 4 8 16 32,8,3
+Enterococcus faecalis,tetracycline,2018,1 2 4 8 16 32,32,6
+Enterococcus faecalis,tetracycline,2018,1 2 4 8 16 32,>32,261
+Enterococcus faecalis,tetracycline,2019,1 2 4 8 16 32,<=1,69
+Enterococcus faecalis,tetracycline,2019,1 2 4 8 16 32,16,2
+Enterococcus faecalis,tetracycline,2019,1 2 4 8 16 32,32,44
+Enterococcus faecalis,tetracycline,2019,1 2 4 8 16 32,>32,206

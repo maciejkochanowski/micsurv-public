@@ -1,0 +1,62 @@
+test_that("quantile support counts known spans inclusively and preserves row order", {
+    d <- data.frame(mic=c("<=1", "2", "4", ">4", "2", "4", ">8", "8"))
+    grids <- rep(list(c(1,2,4),c(1,2,4,8)),each=4)
+    m <- fit_micsurv(mic_to_interval(mic, panel=grids) ~ 1, d)
+    design <- prediction_design(m, data.frame(x=1L))
+    actual <- profile_ranges(m, design, rep(1,5), c(8,1,6,9,4))
+    expect_equal(actual$panel_span_fraction,c(.5,1,.5,0,1))
+    expect_equal(actual$n_known_panels, rep(8,5))
+    expect_equal(actual$n_reference, rep(8,5))
+    q <- predict_mic_quantiles(m, d[1,,drop=FALSE], c(.5,.8,.99))
+    expect_equal(q$panel_span_fraction, vapply(q$estimate, function(x)
+        mean(vapply(grids, function(g) min(g) <= x && x <= max(g), logical(1))), numeric(1)))
+    expect_identical(q$ci_outside_range, q$conf.low < q$range_low | q$conf.high > q$range_high)
+    m$panel_range[1:4,] <- NA_real_
+    mixed <- profile_ranges(m, design, 1, 6)
+    expect_equal(mixed$n_known_panels, 4)
+    expect_equal(mixed$panel_span_fraction, 1)
+    expect_equal(mixed$range_basis, "mixed")
+    m$panel_range <- NULL
+    none <- profile_ranges(m, design, 1, 6)
+    expect_equal(none$n_known_panels, 0)
+    expect_true(is.na(none$panel_span_fraction))
+})
+
+test_that("simulation replays deterministically and separates measurement from exceedance", {
+    env <- new.env(parent=globalenv())
+    sys.source(system.file("scripts","panel_simulation.R",package="micsurv",mustWork=TRUE), env)
+    spec <- env$panel_scenarios[2,]
+    one <- env$simulate_one_panel(spec, 2L, 40L, 21L)
+    expect_identical(one, env$simulate_one_panel(spec, 2L, 40L, 21L))
+    expect_equal(one$frac_left+one$frac_right+one$frac_interval, rep(1,nrow(one)))
+    expect_equal(unique(one$truth[one$target=="shift_log2"]), .5)
+    expect_equal(unique(one$truth[one$target=="log_OR_above_1"]), .5/.8)
+    expect_equal(unique(env$make_panel_lookup(c(.5,1,2))$censoring),c("left","interval","right"))
+    bad <- one
+    bad$failure[1] <- "failed fit"
+    summary <- env$summarise_panels(bad)
+    expect_equal(sum(summary$failed), 1)
+    expect_true(all(summary$successful + summary$failed == 2))
+    published <- read.csv(system.file("extdata","panel_simulation_summary.csv",package="micsurv"))
+    expect_equal(nrow(published),48)
+    expect_equal(length(unique(published$scenario)),8)
+    expect_true(all(published$attempted==500))
+})
+
+test_that("multi-year extract matches the prior FDA sample and the model contrasts", {
+    env <- new.env(parent=globalenv())
+    invisible(capture.output(sys.source(system.file("examples","narms_trend.R",package="micsurv"),env)))
+    expect_equal(env$annual_counts$n,c(452,361,432,435,410))
+    expect_equal(env$annual_counts$above_1,c(21,11,59,27,27))
+    expect_equal(nrow(env$annual_quantiles),10)
+    expect_true(all(env$diag_year$summary$converged))
+    old <- read.csv(system.file("extdata","narms_ecoli_gentamicin_2014.csv",package="micsurv"))
+    counts <- aggregate(n ~ product_code + operator + MIC_mg_L,
+                        subset(env$counts,year==2014),sum)
+    keys <- c("product_code","operator","MIC_mg_L")
+    joined <- merge(counts,old,by=keys,all=TRUE)
+    expect_equal(joined$n.x,joined$n.y)
+    expect_equal(env$annual_contrasts$fold_change[4],1.245384,tolerance=1e-5)
+    expect_equal(env$year_shape$df,3)
+    expect_gt(env$year_shape$likelihood_ratio,200)
+})

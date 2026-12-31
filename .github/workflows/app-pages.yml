@@ -1,0 +1,71 @@
+# Builds micsurv for WebAssembly and publishes the app as a shinylive site on
+# GitHub Pages: the package repository under repo/, the app at the root.
+# Needs Settings > Pages > Source: GitHub Actions.
+name: App on GitHub Pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["R/**", "inst/**", "DESCRIPTION", "NAMESPACE", ".github/workflows/app-pages.yml"]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  pages:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Check out r-wasm/actions
+        uses: actions/checkout@v4
+        with:
+          repository: r-wasm/actions
+          ref: v3
+          path: .actions
+
+      - name: Build micsurv for WebAssembly
+        uses: ./.actions/build-rwasm
+        with:
+          packages: "local::."
+          repo-path: _site/repo
+          image-path: _image
+          strip: "demo, doc, examples, help, html, include, tests, vignette"
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - name: Export the app with shinylive
+        shell: Rscript {0}
+        run: |
+          install.packages(c("shinylive", "shiny"))
+          app <- file.path(tempdir(), "app")
+          dir.create(app)
+          code <- readLines("inst/web/app.R")
+          code <- sub("REPOSITORY", paste0(sub("/$", "", "${{ steps.pages.outputs.base_url }}"), "/repo/"), code, fixed = TRUE)
+          writeLines(code, file.path(app, "app.R"))
+          repo <- list.files("_site/repo", recursive = TRUE)
+          stopifnot(any(grepl("micsurv", repo)))
+          shinylive::export(app, "_export")
+          file.copy(list.files("_export", full.names = TRUE, all.files = TRUE, no.. = TRUE), "_site", recursive = TRUE)
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,90 @@
+\name{mic_report}
+\alias{mic_report}
+\alias{print.mic_report}
+\title{Report a comparison of two groups of isolates}
+\description{
+Compares the MICs of two groups of isolates, such as two years, and answers the
+seven questions of a surveillance report: did the plate measure the MIC, can the
+groups be compared, by how many dilutions do the MICs differ, at which
+concentration, did all MICs rise or did isolates with high MICs become more
+common, could the test or one laboratory have made the difference, and did the
+change last. \code{\link{write_mic_report}} writes the result as one HTML file
+with figures. The app of the package (\code{\link{run_micsurv_app}}) calls the
+same functions and writes the same file.
+}
+\section{When to use}{
+At the end of an analysis, to put the results of \code{\link{mic_compare}},
+\code{\link{mic_identification_report}} and \code{\link{mic_series_scan}} for one
+antibiotic into a report that can be read without R.
+}
+\usage{
+mic_report(x, group, reference = NULL, comparison = NULL, drug = NULL,
+           antibiotic = NULL, laboratory = NULL, control = NULL,
+           breakpoint = NULL, organism = NULL, margin = 1L, n_perm = 9999L,
+           conf.level = .95, seed = 1L, title = NULL, author = NULL,
+           date = Sys.Date())
+\method{print}{mic_report}(x, ...)
+}
+\arguments{
+\item{x}{The result of \code{\link{import_mic_table}}, or a data frame with a
+column \code{bounds} of MIC intervals. With a count column in the import, every
+row counts as that many isolates.}
+\item{group}{Name of the column with the groups, such as years. It may hold
+more than two; the others are then used to follow the change into later
+periods.}
+\item{reference, comparison}{The two groups compared. By default the last two
+groups in their order (factor levels, numeric or sorted order).}
+\item{drug, antibiotic}{The antibiotic reported and the name of the column that
+holds antibiotics. With one antibiotic in the data both may be left out. The
+other antibiotics in the data are compared as in \code{\link{mic_compare}}.}
+\item{laboratory}{Name of the laboratory column. Strongly advised: with it the
+laboratory is the unit of every comparison.}
+\item{control}{Optional results of a control strain, a data frame with the same
+columns and a column \code{bounds}, or an import.}
+\item{breakpoint}{Optional breakpoint or ECOFF, given as the highest MIC that is
+not resistant: 4 when an isolate is resistant at an MIC \eqn{\ge}{>=} 8 mg/L.}
+\item{organism}{Name of the organism for the title. Taken from an organism
+column with one value when left out.}
+\item{margin, n_perm, conf.level, seed}{As in \code{\link{mic_compare}}. The seed
+is used by every permutation test, so that the report is the same on every run.}
+\item{title, author}{Optional title and author of the report.}
+\item{date}{Date printed on the report. Give it to obtain the same file on
+another day.}
+\item{...}{Not used.}
+}
+\details{
+The comparison at every tested concentration comes from \code{\link{mic_compare}},
+the ratio of the MICs from \code{\link{fit_micsurv}} (log-logistic, with the
+laboratory held equal) and \code{\link{mic_identification_report}} with a CR2
+interval when laboratories are given. When the group holds more than two
+periods, \code{\link{mic_series_scan}} compares every period with the one
+before, and the report states whether the change from \code{reference} to
+\code{comparison} held in the periods after it. The answers are written from
+these results; the report contains every number they rest on.
+}
+\value{
+A \code{mic_report}: \code{answers}, a list of seven questions with
+\code{question}, \code{answer}, \code{flag} (a change worth attention) and
+\code{detail}; \code{compare}, the \code{\link{mic_compare}} result;
+\code{model}, the \code{\link{mic_identification_report}} or \code{NULL} with
+\code{model_error}; \code{distribution}, the numbers of isolates at every
+recorded MIC; \code{laboratories}, the percentage above the concentration of the
+largest difference in every laboratory; \code{years} and \code{series} for more
+than two periods; \code{plates}; \code{settings}; \code{fingerprint}, an MD5
+checksum of the MICs compared; and the versions of micsurv and R.
+}
+\seealso{\code{\link{write_mic_report}}, \code{\link{run_micsurv_app}}, \code{\link{mic_compare}}}
+\examples{
+d <- read.csv(system.file("extdata", "fda_dogs_spseud_erythromycin_2019_2020.csv",
+                          package = "micsurv"), colClasses = "character")
+d <- d[rep(seq_len(nrow(d)), as.integer(d$n)), names(d) != "n"]
+plates <- lapply(split(d$plate, d$plate), function(s) as.numeric(strsplit(s[1], " ")[[1]]))
+mics <- import_mic_table(d, plates, value = "reading", panel = "plate",
+                         default_unit = "mg/L", laboratory = "laboratory")
+report <- mic_report(mics, group = "year", laboratory = "laboratory",
+                     breakpoint = 4, n_perm = 999L, seed = 1L)
+report
+\donttest{
+write_mic_report(report, file.path(tempdir(), "micsurv-report.html"))
+}
+}

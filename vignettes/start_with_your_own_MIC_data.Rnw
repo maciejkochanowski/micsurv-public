@@ -1,0 +1,102 @@
+%\VignetteIndexEntry{Start with your own MIC data}
+%\VignetteEngine{utils::Sweave}
+%\VignetteEncoding{UTF-8}
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\usepackage[margin=24mm]{geometry}
+\usepackage{lmodern,Sweave}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\section*{Start with your own MIC data}
+Did the median tetracycline MIC differ between 2016 and 2014 for turkey
+isolates from the same region? Select one organism and drug. This example
+uses synthetic counts from two panels. The model adjusts for host and region.
+\subsection*{Read the export and the plate dictionary}
+<<read>>=
+library(micsurv)
+folder <- system.file("extdata", "first_report", package="micsurv")
+readings <- read.csv(file.path(folder,"export.csv"),fileEncoding="UTF-8")
+dictionary <- read.csv(file.path(folder,"panels.csv"))
+panels <- split(dictionary$mg_L, dictionary$plate)
+readings$period <- factor(readings$period)
+read_mic <- function(...) import_mic_table(readings,panels,
+    value="value",panel="plate",unit="unit",count="isolates",
+    by=c("plate","period"),...)
+first <- read_mic()
+first$problems[c("row","panel_id","raw_value","reason")]
+@
+Replace the paths with your files. Map their column names in the import.
+Name each version of the plate and list its concentrations in increasing order.
+The unit column accepts mg/L and micrograms/mL with the same numeric values.
+For one isolate per row omit \texttt{count}. Numbers with decimal commas
+are read from quoted CSV fields. For semicolon-delimited files use
+\texttt{read.csv2}. A separate sign column can be assigned with
+\texttt{operator}. An MIC recorded as $\leq 0.25$ at the lowest concentration contributes $(0,0.25]$.
+A reading $>64$ contributes $(64,\infty)$ on a panel containing 64 mg/L.
+\subsection*{Resolve the source row}
+Examine the displayed row and the supplied SOP. On plate B alone, the
+legacy $\geq16$ record means growth at 8 mg/L with an unreadable last
+concentration. Enable this rule only after verifying that all affected records
+meet its documented conditions.
+<<resolve>>=
+problem <- first$problems
+stopifnot(nrow(problem)==1L, problem$reason=="ambiguous_ge",
+          problem$panel_id=="B", problem$raw_value=="\u226516")
+clean <- read_mic(ge="previous",ge_reference=data.frame(panel_id="B", mg_L=16,
+    antibiotic="Gentamicin", sop="Training SOP B-16", revision="1"))
+stopifnot(nrow(clean$problems)==0)
+@
+\subsection*{Choose the denominator, adjust and export}
+<<contrast>>=
+profiles <- data.frame(period=c("2014","2016"),host="Turkey",region="North")
+report <- mic_contrast_report(clean,bounds ~ period + host + region,
+    profiles,organism="Escherichia coli",antibiotic="Tetracycline",
+    uncertainty="model",
+    organism_col="organism", antibiotic_col="antibiotic")
+report$table[c("ratio","conf.low","conf.high","log2_shift","n")]
+write.csv(report$publication,"adjusted-MIC.csv",row.names=FALSE)
+write.csv(report$table,"adjusted-MIC-details.csv",row.names=FALSE)
+write.csv(report$cohort_flow,"cohort-counts.csv",row.names=FALSE)
+write.csv(report$row_audit,"source-decisions.csv",row.names=FALSE)
+@
+For turkey isolates in the North, the modelled median in 2016 was
+\Sexpr{round(report$table$ratio,2)} times the 2014 median (model-based
+95\% CI \Sexpr{round(report$table$conf.low,2)} to
+\Sexpr{round(report$table$conf.high,2)}). This interval assumes independent
+isolates. With genuine herd or laboratory identifiers use
+\verb|cluster="herd"| and, for example,
+\verb|uncertainty="cluster_jackknife_t"|, or request
+\verb|uncertainty="cluster_bootstrap", n_boot=999, seed=7|.
+Each frequency cell must belong to one sampling unit when using cluster intervals.
+\subsection*{Read the empirical support}
+The source contains 544 MICs. Tetracycline selects 272. The row audit records every original row, source pair, frequency and decision. The main CSV names both profiles, isolates, independent clusters, extrapolation,
+and unavailable intervals. Inspect \verb|report$quantiles| for MIC50 and MIC90,
+right censoring and empirical Turnbull cells. Model confidence limits quantify
+statistical uncertainty. Empirical cell boundaries describe where a sample
+quantile falls on the dilution grid. A shared shift can be difficult to assess
+when samples are sparse, the tail is censored, or the profiles require prediction.
+Inspect \verb|plot(report)| and \verb|report$families| for changes across quantiles
+and AFT families. Overlapping ranges alone provide little evidence about a
+population tail change. In a validation with clustered herds and a shift confined to the upper tail, only 83 of 2000 studies had separated empirical ranges. The installed script reproduces the CSVs in your directory.
+<<run,eval=FALSE>>=
+source(system.file("examples","first_report.R",package="micsurv"))
+@
+\section*{Before combining exports}
+Map the stable isolate and assay keys at import with
+\texttt{isolate\_id} and \texttt{measurement\_id}. For local identifiers use
+a composite key containing the source or laboratory. An exact keyed reimport
+contributes once. Distinct assays of the same isolate need a primary flag fixed
+independently of their MIC. The row audit records both decisions.
+In a paired laboratory comparison, use \texttt{repeat\_within} for the
+laboratory and preserve whole isolates in the confidence interval.
+The installed \texttt{examples/vizion.R} script demonstrates this workflow.
+
+The publication table records sample support and the relationship between the
+actual dilution grids of the comparison groups. The \texttt{panel\_comparison}
+component gives laboratory and method counts. For individual records with
+preset log2 hazard boundaries, \texttt{median\_breaks\_log2} produces
+\texttt{median\_comparison} with both ratios, both intervals and their status.
+\end{document}

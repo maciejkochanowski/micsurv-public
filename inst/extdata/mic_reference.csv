@@ -1,0 +1,27 @@
+case_id,panel,input,dilution_factor,ge,left,right,censoring,issue,explanation
+middle,1;2;4;8,4,,error,2,4,interval,,Inhibition at 4 mg/L follows a tested well at 2 mg/L.
+four_at_panel_minimum,4;8,4,,error,0,4,left,,At the panel minimum of 4 mg/L the lower bound is open.
+four_after_one,1;4;8,4,,error,1,4,interval,,"The preceding tested well at 1 mg/L gives the interval (1, 4] mg/L."
+first,0.25;0.5;1,0.25,,error,0,0.25,left,,Inhibition at the first well leaves the lower bound open.
+last,1;2;4,4,,error,2,4,interval,,The unqualified last well indicates inhibition at the panel maximum.
+irregular,1;3;10,10,2,error,3,10,interval,,An irregular grid uses the actual previous concentration.
+decimal_comma,0.25;0.5;1," ≤ 0,25 mg/L ",,error,0,0.25,left,,Whitespace and a decimal comma preserve the qualified reading.
+left_no_panel,,<=0.25,,error,0,0.25,left,,An explicit upper bound defines a left-censored reading.
+right_no_panel,,>64,,error,64,Inf,right,,An explicit lower bound defines a right-censored reading.
+right_panel,1;3;10,>10,,error,10,Inf,right,,Growth persisted at the highest tested concentration.
+unicode_micro,1;2;4,4 µg/mL,,error,2,4,interval,,One microgram per millilitre equals one milligram per litre.
+marked_ge,1;3;10,>=10,,error,,,invalid,ambiguous_ge,The source must document this operator.
+ge_previous,1;3;10,≥10,,previous,3,Inf,right,,The documented convention refers to the previous well.
+ge_first,1;3;10,≥1,,previous,,,invalid,no_previous,The first panel concentration has no preceding well.
+assumed_factor,,4,2,error,2,4,interval,,An explicit twofold series supplies the lower bound.
+assumed_threefold,,9,3,error,3,9,interval,,A dilution factor need not equal two.
+ge_factor,,>=8,2,previous,4,Inf,right,,The convention and dilution factor determine the preceding concentration.
+no_panel,,4,,error,,,invalid,panel_required,An unqualified number needs a panel or explicit dilution factor.
+ge_no_panel,,>=4,,previous,,,invalid,panel_required,The previous-well convention requires a dilution series.
+off_panel,1;3;10,4,,error,,,invalid,off_panel,This concentration falls between tested wells.
+below_panel,1;3;10,0.5,,error,,,invalid,off_panel,This concentration lies below the first tested well.
+null,1;2;4,,,error,,,missing,,No measurement was recorded.
+strict_less,,<4,,error,,,invalid,invalid_format,This operator is outside the supported convention.
+combination,1;2;4,4/2,,error,,,invalid,invalid_format,Two concentrations in one cell require a separate drug formulation definition.
+zero,,>0,,error,,,invalid,nonpositive_or_nonfinite,The concentration threshold must be positive.
+wrong_unit,,4 mg/mL,2,error,,,invalid,unsupported_unit,Convert this unit before import.

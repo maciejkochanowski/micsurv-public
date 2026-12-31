@@ -1,0 +1,23 @@
+# Synthetic MIC survey with 24 independent herds and unequal herd sizes.
+library(micsurv)
+set.seed(2026)
+panel <- c(0.5, 1, 2, 4, 8)
+herd <- rep(seq_len(24), sample(9:17, 24, replace = TRUE))
+group <- factor(sample(c("A", "B"), length(herd), replace = TRUE))
+herd_effect <- rnorm(24, sd = 0.55)
+latent <- 2 ^ (0.9 + 1.15*(group == "B") + herd_effect[herd] + rnorm(length(herd), sd = 1.0))
+mic <- vapply(latent, function(q) {
+    if (q <= min(panel)) return("<=0.5")
+    if (q > max(panel)) return(">8")
+    as.character(min(panel[panel >= q]))
+}, character(1))
+survey <- data.frame(mic, group, herd)
+fit <- fit_micsurv(mic_to_interval(mic, panel = panel) ~ group, survey,
+                   dist = "lognormal", cluster = "herd", n_boot = 999, seed = 25)
+profiles <- data.frame(group = c("A", "B"))
+estimates <- predict_mic_quantiles(fit, profiles)
+print(cbind(group = profiles$group[estimates$profile], estimates))
+print(fit$bootstrap[c("n_clusters", "requested", "successful", "failures")])
+diagnosis <- turnbull_diagnostic(fit, by = "group")
+print(diagnosis$summary)
+print(diagnosis$quantiles)

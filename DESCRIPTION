@@ -1,0 +1,36 @@
+Package: micsurv
+Type: Package
+Title: Survival Analysis of Minimum Inhibitory Concentrations
+Version: 0.7.0
+Authors@R: person("Maciej", "Kochanowski", role = c("aut", "cre"),
+    email = "maciej.kochanowski@piwet.pulawy.pl",
+    comment = c(ORCID = "0000-0002-9982-3028"))
+Description: Compares the minimum inhibitory concentrations (MICs) of two groups
+    of isolates, or of a series of years, and words the result for a report.
+    Every MIC is used as the interval between two tested concentrations, so
+    that results outside the tested range of the plate are kept as limits.
+    Fits survival (accelerated failure time) regression with the laboratory,
+    the host species or other factors held equal, and states whether the ratio
+    of MICs may be reported or only a limit. Compares the percentage of
+    isolates with a higher MIC at every tested concentration, with the
+    laboratory as the unit, and asks whether a difference exceeds one twofold
+    dilution. States whether a quality control strain was tested often enough
+    to rule out a shift of the test. Lists the concentrations that the plates of
+    different years share, separates a group of isolates with high MICs,
+    compares the MICs with the recorded susceptibility category and follows a
+    change into later years. Writes the answers, figures and tables as one HTML
+    report, also from an app for the web browser.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Language: en-US
+Depends: R (>= 4.1.0)
+Imports: lpSolve, stats, survival, utils, graphics, grDevices
+Suggests: testthat (>= 3.2.0), shiny (>= 1.7.0), AMR, icenReg, ctqr (>= 2.2), pch (>=
+        2.2), MASS, sandwich
+Config/testthat/edition: 3
+NeedsCompilation: no
+URL: https://github.com/maciejkochanowski/micsurv
+Author: Maciej Kochanowski [aut, cre] (ORCID:
+    <https://orcid.org/0000-0002-9982-3028>)
+Maintainer: Maciej Kochanowski <maciej.kochanowski@piwet.pulawy.pl>
+Packaged: 2026-12-31 05:38:33 UTC; root

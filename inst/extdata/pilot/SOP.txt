@@ -1,0 +1,10 @@
+Synthetic teaching export. Laboratory data dictionary, SOP-P2-04 version 1.
+The single synthetic drug in this export has the teaching code PILOT.
+For both panels, blank means inhibition first observed at the reported tested concentration.
+Use the previous tested concentration as the open lower endpoint. At the smallest
+concentration this is a left-censored reading. <=x denotes (0,x]; >x denotes (x,Inf).
+For P2 only, the laboratory confirms that the symbol >=8 (also written ≥8) reports
+growth beyond 4 mg/L and no unambiguous endpoint at the next tested dilution.
+Encode this legacy result as (4,Inf). This interpretation applies only to P2, at 8.
+mg/L and ug/mL are numerically identical. Counts are numbers of independent
+synthetic observations in each cell. The two products were tested on different panels.

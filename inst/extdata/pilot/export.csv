@@ -1,0 +1,11 @@
+record_id,product,panel,operator,value,unit,n,antibiotic
+R01,A,P1,<=,0.25,mg/L,4,PILOT
+R02,A,P1,,0.5,mg/L,8,PILOT
+R03,A,P1,,1,mg/L,20,PILOT
+R04,A,P1,,2,mg/L,20,PILOT
+R05,A,P1,>,2,mg/L,18,PILOT
+R06,B,P2,<=,0.5,ug/mL,6,PILOT
+R07,B,P2,,1,ug/mL,26,PILOT
+R08,B,P2,,4,ug/mL,25,PILOT
+R09,B,P2,,8,ug/mL,8,PILOT
+R10,B,P2,≥,8,ug/mL,2,PILOT

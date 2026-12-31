@@ -1,0 +1,42 @@
+test_that("a one-sided deletion vetoes only the affected cluster targets", {
+    d <- expand.grid(lab=letters[1:6],late=0:1,host=c("A","B"),k=1:4)
+    d$mic <- as.character(2^(d$k-3+(d$host=="B")+d$late+(d$lab=="c")))
+    d$mic[d$late==1 & d$lab!="a"] <- ">16"
+    d$b <- mic_to_interval(d$mic,panel=2^(-4:4))
+    m <- suppressWarnings(fit_micsurv(b~late+host,d,cluster=lab,n_boot=30,seed=91))
+    p <- data.frame(late=0:1,host="A")
+    z <- cluster_contrast(m,p,uncertainty=c("cluster_bootstrap","cluster_jackknife_t","model"))$table
+    expect_equal(z$status[1:2],rep("cluster_dependent_location",2))
+    expect_equal(z$pivotal_clusters[1:2],c("a","a"))
+    expect_true(all(is.na(z$conf.high[1:2]) & is.na(z$conf.low[1:2]) & is.na(z$std.error[1:2])))
+    expect_true(all(is.finite(z$ratio)) && is.finite(z$conf.high[3]))
+    t <- tidy_micsurv(m)
+    expect_equal(t$pivotal_clusters[t$term=="hostB"],"")
+    expect_equal(t$status[t$term=="late"],z$status[1])
+    expect_equal(summary(m)$effects$status,t$status)
+    # Saved earlier fitted objects carry only geometric replication information.
+    m$bootstrap$design$checked_location <- NULL
+    expect_equal(cluster_contrast(m,p)$table$pivotal_clusters,"a")
+    comp <- suppressWarnings(compare_micsurv_dist(b~late+host,d,p,cluster=lab,n_boot=10,seed=11))
+    expect_true(all(comp$table$ratio_status=="cluster_dependent_location"))
+    expect_true(all(comp$table$pivotal_clusters=="a" & is.na(comp$table$ratio_high)))
+})
+
+test_that("predictor ranges follow retained raw values, strata and joint support", {
+    d <- expand.grid(t=c(0,2,4,8),h=c("A","B"),k=1:4)
+    d$n <- as.numeric(d$h=="B" | d$t<=4)
+    d$b <- mic_to_interval(as.character(2^(d$k-2)),panel=2^(-3:4))
+    m <- fit_micsurv(b~I(t^2)+h,d,count=n)
+    p <- data.frame(t=c(0,3,7,7),h=c("A","A","A","B"))
+    qs <- predict_mic_quantiles(m,p,probs=.5)
+    expect_equal(qs$predictor_support,c("observed","interpolation","extrapolation","interpolation"))
+    expect_equal(qs$predictor_ranges,c(rep("t [0, 4]",3),"t [0, 8]"))
+    expect_equal(mic_quantile_report(m,p,probs=.5)$predictor_support,qs$predictor_support)
+    comp <- compare_micsurv_dist(b~I(t^2)+h,d,p,count=n,contrast=c(2,3))
+    expect_true(all(comp$table$comparison_predictor_support=="extrapolation"))
+    expect_true(all(comp$table$reference_predictor_support=="interpolation"))
+    coords <- data.frame(x=c(0,2,0),y=c(0,0,2),h=c("A","A","A"))
+    wanted <- data.frame(x=c(1,2,0),y=c(1,2,0),h=c("A","A","B"))
+    result <- predictor_support(coords,wanted,names(coords))
+    expect_equal(result$predictor_support,c("interpolation","extrapolation","unobserved_stratum"))
+})

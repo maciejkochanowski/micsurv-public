@@ -1,0 +1,49 @@
+%\VignetteIndexEntry{Comparing periods with farm-level replication}
+%\VignetteEngine{utils::Sweave}
+%\VignetteEncoding{UTF-8}
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm]{geometry}
+\usepackage{Sweave}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\SweaveOpts{concordance=FALSE,keep.source=TRUE}
+\section*{Comparing tiamulin MIC between two periods}
+We compare \emph{Brachyspira hyodysenteriae} isolates submitted from pigs in Germany during 1990--2004 and 2005--2016. Farm identifiers show which farms support the comparison. The observations come from \href{https://doi.org/10.1371/journal.pone.0190928.s005}{Table S2 of Joerling et al.\ (2018)}, licensed under CC BY 4.0.
+
+\subsection*{Observations supporting the comparison}
+<<data>>=
+library(micsurv)
+source(system.file("examples", "tiamulin.R", package = "micsurv"))
+d <- read_tiamulin()
+counts <- xtabs(n ~ farm + period, d)
+rbind(isolates = colSums(counts), farms = colSums(counts > 0))
+rownames(counts)[counts[, 1] > 0 & counts[, 2] > 0]
+@
+Of the 116 source isolates, G502 has an ND entry and remains in the source table with a missing measurement. The other 115 came from 99 farms. Only farm 31 appears in both periods, so differences in the farms sampled may contribute to the observed period difference.
+
+The reported panel spanned 0.016--16 mg/L. We use the authors' reported concentrations, including their rounded labels for the first dilutions. Aggregation within farm, period and MIC interval gives 107 cells representing all 115 measurements.
+
+\subsection*{MIC ratio and influence of individual farms}
+<<fit>>=
+fit <- fit_micsurv(bounds ~ period, d, count = n, cluster = farm,
+                   dist = "lognormal")
+profiles <- data.frame(period = levels(d$period))
+comparison <- cluster_contrast(fit, profiles, group = "period",
+    uncertainty = c("model", "cluster_jackknife_t"))
+print(comparison$table[c("method", "fold_change", "conf.low",
+                          "conf.high")], row.names = FALSE, digits = 3)
+@
+The numerator is the 2005--2016 quantile and the denominator the corresponding 1990--2004 quantile under the common-scale AFT model. Each row has the same point estimate. The model-based interval assumes independent observations. The jackknife refits after deleting each farm in turn. Both methods report nominal 95\% intervals.
+
+\subsection*{Reproduce the publication table}
+<<reproduce,eval=FALSE>>=
+result <- analyse_tiamulin(dest = "results", n_boot = 999L,
+                           seed = 190928L)
+@
+The script exports the contrasts for three AFT families and three uncertainty methods, all leave-one-farm-out results, and farm counts by period. The primary model is log-normal. The other two families assess sensitivity to the distributional assumption. The bootstrap resamples whole farms. Read the interval alongside the range of deletion estimates to assess dependence on individual farms.
+\end{document}

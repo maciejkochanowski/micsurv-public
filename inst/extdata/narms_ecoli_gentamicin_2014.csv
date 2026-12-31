@@ -1,0 +1,11 @@
+year,species,antibiotic,plate,product_code,operator,MIC_mg_L,n
+2014,Escherichia coli,gentamicin,CMV3AGNF,GB,<=,0.25,1
+2014,Escherichia coli,gentamicin,CMV3AGNF,GB,=,0.5,86
+2014,Escherichia coli,gentamicin,CMV3AGNF,GB,=,1,112
+2014,Escherichia coli,gentamicin,CMV3AGNF,GB,=,2,5
+2014,Escherichia coli,gentamicin,CMV3AGNF,GB,>,16,1
+2014,Escherichia coli,gentamicin,CMV3AGNF,PC,<=,0.25,2
+2014,Escherichia coli,gentamicin,CMV3AGNF,PC,=,0.5,65
+2014,Escherichia coli,gentamicin,CMV3AGNF,PC,=,1,117
+2014,Escherichia coli,gentamicin,CMV3AGNF,PC,=,2,17
+2014,Escherichia coli,gentamicin,CMV3AGNF,PC,>,16,4

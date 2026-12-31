@@ -1,0 +1,4 @@
+bibentry(bibtype = "Manual",
+  title = "micsurv: Multivariable Regression for Minimum Inhibitory Concentrations",
+  author = person("Maciej", "Kochanowski", comment = c(ORCID = "0000-0002-9982-3028")),
+  year = "2026", note = paste("R package version", meta$Version))

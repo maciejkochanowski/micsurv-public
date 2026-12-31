@@ -1,0 +1,238 @@
+organism,antibiotic,laboratory,year,plate,reading,n
+Staphylococcus pseudintermedius,erythromycin,Alabama / NAHLN,2019,0.25 0.5 1 4,<=0.25,13
+Staphylococcus pseudintermedius,erythromycin,Alabama / NAHLN,2019,0.25 0.5 1 4,0.5,9
+Staphylococcus pseudintermedius,erythromycin,Alabama / NAHLN,2019,0.25 0.5 1 4,1,1
+Staphylococcus pseudintermedius,erythromycin,Alabama / NAHLN,2019,0.25 0.5 1 4,>4,24
+Staphylococcus pseudintermedius,erythromycin,Alabama / NAHLN,2020,0.25 0.5 1 4,<=0.25,17
+Staphylococcus pseudintermedius,erythromycin,Alabama / NAHLN,2020,0.25 0.5 1 4,0.5,12
+Staphylococcus pseudintermedius,erythromycin,Alabama / NAHLN,2020,0.25 0.5 1 4,4,1
+Staphylococcus pseudintermedius,erythromycin,Alabama / NAHLN,2020,0.25 0.5 1 4,>4,22
+Staphylococcus pseudintermedius,erythromycin,Colorado / NAHLN,2019,0.25 0.5 4,<=0.25,23
+Staphylococcus pseudintermedius,erythromycin,Colorado / NAHLN,2019,0.25 0.5 4,0.5,1
+Staphylococcus pseudintermedius,erythromycin,Colorado / NAHLN,2019,0.25 0.5 4,>4,29
+Staphylococcus pseudintermedius,erythromycin,Colorado / NAHLN,2020,0.25 0.5 4,<=0.25,15
+Staphylococcus pseudintermedius,erythromycin,Colorado / NAHLN,2020,0.25 0.5 4,0.5,15
+Staphylococcus pseudintermedius,erythromycin,Colorado / NAHLN,2020,0.25 0.5 4,>4,22
+Staphylococcus pseudintermedius,erythromycin,Florida / NAHLN,2019,0.25 0.5 1 4,<=0.25,6
+Staphylococcus pseudintermedius,erythromycin,Florida / NAHLN,2019,0.25 0.5 1 4,0.5,12
+Staphylococcus pseudintermedius,erythromycin,Florida / NAHLN,2019,0.25 0.5 1 4,1,4
+Staphylococcus pseudintermedius,erythromycin,Florida / NAHLN,2019,0.25 0.5 1 4,4,1
+Staphylococcus pseudintermedius,erythromycin,Florida / NAHLN,2019,0.25 0.5 1 4,>4,21
+Staphylococcus pseudintermedius,erythromycin,Florida / NAHLN,2020,0.25 0.5 1 4,<=0.25,7
+Staphylococcus pseudintermedius,erythromycin,Florida / NAHLN,2020,0.25 0.5 1 4,0.5,6
+Staphylococcus pseudintermedius,erythromycin,Florida / NAHLN,2020,0.25 0.5 1 4,>4,10
+Staphylococcus pseudintermedius,erythromycin,Florida / Vet-LIRN,2019,0.25 0.5 1 4,<=0.25,8
+Staphylococcus pseudintermedius,erythromycin,Florida / Vet-LIRN,2019,0.25 0.5 1 4,0.5,14
+Staphylococcus pseudintermedius,erythromycin,Florida / Vet-LIRN,2019,0.25 0.5 1 4,1,1
+Staphylococcus pseudintermedius,erythromycin,Florida / Vet-LIRN,2019,0.25 0.5 1 4,>4,15
+Staphylococcus pseudintermedius,erythromycin,Florida / Vet-LIRN,2020,0.25 0.5 1 4,<=0.25,2
+Staphylococcus pseudintermedius,erythromycin,Florida / Vet-LIRN,2020,0.25 0.5 1 4,0.5,21
+Staphylococcus pseudintermedius,erythromycin,Florida / Vet-LIRN,2020,0.25 0.5 1 4,1,1
+Staphylococcus pseudintermedius,erythromycin,Florida / Vet-LIRN,2020,0.25 0.5 1 4,>4,16
+Staphylococcus pseudintermedius,erythromycin,Georgia / NAHLN,2019,0.25 0.5 4,<=0.25,32
+Staphylococcus pseudintermedius,erythromycin,Georgia / NAHLN,2019,0.25 0.5 4,0.5,1
+Staphylococcus pseudintermedius,erythromycin,Georgia / NAHLN,2019,0.25 0.5 4,>4,18
+Staphylococcus pseudintermedius,erythromycin,Georgia / NAHLN,2020,0.25 0.5 4,<=0.25,11
+Staphylococcus pseudintermedius,erythromycin,Georgia / NAHLN,2020,0.25 0.5 4,0.5,8
+Staphylococcus pseudintermedius,erythromycin,Georgia / NAHLN,2020,0.25 0.5 4,>4,23
+Staphylococcus pseudintermedius,erythromycin,Georgia / Vet-LIRN,2019,0.25 0.5 1 4,<=0.25,27
+Staphylococcus pseudintermedius,erythromycin,Georgia / Vet-LIRN,2019,0.25 0.5 1 4,0.5,4
+Staphylococcus pseudintermedius,erythromycin,Georgia / Vet-LIRN,2019,0.25 0.5 1 4,>4,20
+Staphylococcus pseudintermedius,erythromycin,Georgia / Vet-LIRN,2020,0.25 0.5 1 4,<=0.25,21
+Staphylococcus pseudintermedius,erythromycin,Georgia / Vet-LIRN,2020,0.25 0.5 1 4,0.5,8
+Staphylococcus pseudintermedius,erythromycin,Georgia / Vet-LIRN,2020,0.25 0.5 1 4,1,1
+Staphylococcus pseudintermedius,erythromycin,Georgia / Vet-LIRN,2020,0.25 0.5 1 4,>4,19
+Staphylococcus pseudintermedius,erythromycin,Illinois / Vet-LIRN,2019,0.5 1 4,<=0.5,22
+Staphylococcus pseudintermedius,erythromycin,Illinois / Vet-LIRN,2019,0.5 1 4,1,1
+Staphylococcus pseudintermedius,erythromycin,Illinois / Vet-LIRN,2019,0.5 1 4,>4,23
+Staphylococcus pseudintermedius,erythromycin,Illinois / Vet-LIRN,2020,0.5 1 4,<=0.5,20
+Staphylococcus pseudintermedius,erythromycin,Illinois / Vet-LIRN,2020,0.5 1 4,>4,16
+Staphylococcus pseudintermedius,erythromycin,Indiana / NAHLN,2019,0.25 0.5 4,<=0.25,22
+Staphylococcus pseudintermedius,erythromycin,Indiana / NAHLN,2019,0.25 0.5 4,0.5,5
+Staphylococcus pseudintermedius,erythromycin,Indiana / NAHLN,2019,0.25 0.5 4,>4,23
+Staphylococcus pseudintermedius,erythromycin,Indiana / NAHLN,2020,0.25 0.5 4,<=0.25,11
+Staphylococcus pseudintermedius,erythromycin,Indiana / NAHLN,2020,0.25 0.5 4,0.5,5
+Staphylococcus pseudintermedius,erythromycin,Indiana / NAHLN,2020,0.25 0.5 4,>4,17
+Staphylococcus pseudintermedius,erythromycin,Indiana / Vet-LIRN,2019,0.25 0.5 1 4,<=0.25,13
+Staphylococcus pseudintermedius,erythromycin,Indiana / Vet-LIRN,2019,0.25 0.5 1 4,0.5,5
+Staphylococcus pseudintermedius,erythromycin,Indiana / Vet-LIRN,2019,0.25 0.5 1 4,>4,19
+Staphylococcus pseudintermedius,erythromycin,Indiana / Vet-LIRN,2020,0.25 0.5 1 4,<=0.25,15
+Staphylococcus pseudintermedius,erythromycin,Indiana / Vet-LIRN,2020,0.25 0.5 1 4,0.5,6
+Staphylococcus pseudintermedius,erythromycin,Indiana / Vet-LIRN,2020,0.25 0.5 1 4,1,1
+Staphylococcus pseudintermedius,erythromycin,Indiana / Vet-LIRN,2020,0.25 0.5 1 4,>4,12
+Staphylococcus pseudintermedius,erythromycin,Iowa / Vet-LIRN,2019,0.25 0.5 4,<=0.25,26
+Staphylococcus pseudintermedius,erythromycin,Iowa / Vet-LIRN,2019,0.25 0.5 4,0.5,8
+Staphylococcus pseudintermedius,erythromycin,Iowa / Vet-LIRN,2019,0.25 0.5 4,>4,4
+Staphylococcus pseudintermedius,erythromycin,Iowa / Vet-LIRN,2020,0.25 0.5 4,<=0.25,13
+Staphylococcus pseudintermedius,erythromycin,Iowa / Vet-LIRN,2020,0.25 0.5 4,0.5,23
+Staphylococcus pseudintermedius,erythromycin,Iowa / Vet-LIRN,2020,0.25 0.5 4,>4,6
+Staphylococcus pseudintermedius,erythromycin,Kansas / NAHLN,2019,0.25 0.5 4,<=0.25,25
+Staphylococcus pseudintermedius,erythromycin,Kansas / NAHLN,2019,0.25 0.5 4,0.5,1
+Staphylococcus pseudintermedius,erythromycin,Kansas / NAHLN,2019,0.25 0.5 4,>4,11
+Staphylococcus pseudintermedius,erythromycin,Kansas / NAHLN,2020,0.25 0.5 4,<=0.25,22
+Staphylococcus pseudintermedius,erythromycin,Kansas / NAHLN,2020,0.25 0.5 4,0.5,11
+Staphylococcus pseudintermedius,erythromycin,Kansas / NAHLN,2020,0.25 0.5 4,>4,14
+Staphylococcus pseudintermedius,erythromycin,Kansas / Vet-LIRN,2019,0.25 0.5 4,<=0.25,23
+Staphylococcus pseudintermedius,erythromycin,Kansas / Vet-LIRN,2019,0.25 0.5 4,0.5,2
+Staphylococcus pseudintermedius,erythromycin,Kansas / Vet-LIRN,2019,0.25 0.5 4,>4,9
+Staphylococcus pseudintermedius,erythromycin,Kansas / Vet-LIRN,2020,0.25 0.5 4,<=0.25,15
+Staphylococcus pseudintermedius,erythromycin,Kansas / Vet-LIRN,2020,0.25 0.5 4,0.5,4
+Staphylococcus pseudintermedius,erythromycin,Kansas / Vet-LIRN,2020,0.25 0.5 4,>4,13
+Staphylococcus pseudintermedius,erythromycin,Kentucky / NAHLN,2019,0.25 0.5 4,<=0.25,17
+Staphylococcus pseudintermedius,erythromycin,Kentucky / NAHLN,2019,0.25 0.5 4,0.5,4
+Staphylococcus pseudintermedius,erythromycin,Kentucky / NAHLN,2019,0.25 0.5 4,>4,8
+Staphylococcus pseudintermedius,erythromycin,Kentucky / NAHLN,2020,0.25 0.5 4,<=0.25,30
+Staphylococcus pseudintermedius,erythromycin,Kentucky / NAHLN,2020,0.25 0.5 4,0.5,7
+Staphylococcus pseudintermedius,erythromycin,Kentucky / NAHLN,2020,0.25 0.5 4,>4,23
+Staphylococcus pseudintermedius,erythromycin,Kentucky / Vet-LIRN,2019,0.25 0.5 1 2 4,<=0.25,21
+Staphylococcus pseudintermedius,erythromycin,Kentucky / Vet-LIRN,2019,0.25 0.5 1 2 4,0.5,6
+Staphylococcus pseudintermedius,erythromycin,Kentucky / Vet-LIRN,2019,0.25 0.5 1 2 4,1,1
+Staphylococcus pseudintermedius,erythromycin,Kentucky / Vet-LIRN,2019,0.25 0.5 1 2 4,2,1
+Staphylococcus pseudintermedius,erythromycin,Kentucky / Vet-LIRN,2019,0.25 0.5 1 2 4,>4,21
+Staphylococcus pseudintermedius,erythromycin,Kentucky / Vet-LIRN,2020,0.25 0.5 1 2 4,<=0.25,11
+Staphylococcus pseudintermedius,erythromycin,Kentucky / Vet-LIRN,2020,0.25 0.5 1 2 4,0.5,14
+Staphylococcus pseudintermedius,erythromycin,Kentucky / Vet-LIRN,2020,0.25 0.5 1 2 4,>4,12
+Staphylococcus pseudintermedius,erythromycin,Louisiana / NAHLN,2019,0.25 0.5 4,<=0.25,14
+Staphylococcus pseudintermedius,erythromycin,Louisiana / NAHLN,2019,0.25 0.5 4,0.5,10
+Staphylococcus pseudintermedius,erythromycin,Louisiana / NAHLN,2019,0.25 0.5 4,>4,28
+Staphylococcus pseudintermedius,erythromycin,Louisiana / NAHLN,2020,0.25 0.5 4,<=0.25,16
+Staphylococcus pseudintermedius,erythromycin,Louisiana / NAHLN,2020,0.25 0.5 4,0.5,8
+Staphylococcus pseudintermedius,erythromycin,Louisiana / NAHLN,2020,0.25 0.5 4,>4,17
+Staphylococcus pseudintermedius,erythromycin,Michigan / NAHLN,2019,0.25 0.5 2 4,<=0.25,19
+Staphylococcus pseudintermedius,erythromycin,Michigan / NAHLN,2019,0.25 0.5 2 4,0.5,2
+Staphylococcus pseudintermedius,erythromycin,Michigan / NAHLN,2019,0.25 0.5 2 4,>4,25
+Staphylococcus pseudintermedius,erythromycin,Michigan / NAHLN,2020,0.25 0.5 2 4,<=0.25,24
+Staphylococcus pseudintermedius,erythromycin,Michigan / NAHLN,2020,0.25 0.5 2 4,0.5,3
+Staphylococcus pseudintermedius,erythromycin,Michigan / NAHLN,2020,0.25 0.5 2 4,2,1
+Staphylococcus pseudintermedius,erythromycin,Michigan / NAHLN,2020,0.25 0.5 2 4,>4,21
+Staphylococcus pseudintermedius,erythromycin,Michigan / Vet-LIRN,2019,0.25 0.5 4,<=0.25,20
+Staphylococcus pseudintermedius,erythromycin,Michigan / Vet-LIRN,2019,0.25 0.5 4,0.5,3
+Staphylococcus pseudintermedius,erythromycin,Michigan / Vet-LIRN,2019,0.25 0.5 4,>4,17
+Staphylococcus pseudintermedius,erythromycin,Michigan / Vet-LIRN,2020,0.25 0.5 4,<=0.25,23
+Staphylococcus pseudintermedius,erythromycin,Michigan / Vet-LIRN,2020,0.25 0.5 4,0.5,1
+Staphylococcus pseudintermedius,erythromycin,Michigan / Vet-LIRN,2020,0.25 0.5 4,>4,17
+Staphylococcus pseudintermedius,erythromycin,Mississippi / NAHLN,2019,0.25 0.5 1 2 4,<=0.25,15
+Staphylococcus pseudintermedius,erythromycin,Mississippi / NAHLN,2019,0.25 0.5 1 2 4,0.5,3
+Staphylococcus pseudintermedius,erythromycin,Mississippi / NAHLN,2019,0.25 0.5 1 2 4,1,1
+Staphylococcus pseudintermedius,erythromycin,Mississippi / NAHLN,2019,0.25 0.5 1 2 4,>4,12
+Staphylococcus pseudintermedius,erythromycin,Mississippi / NAHLN,2020,0.25 0.5 1 2 4,<=0.25,13
+Staphylococcus pseudintermedius,erythromycin,Mississippi / NAHLN,2020,0.25 0.5 1 2 4,2,2
+Staphylococcus pseudintermedius,erythromycin,Mississippi / NAHLN,2020,0.25 0.5 1 2 4,4,2
+Staphylococcus pseudintermedius,erythromycin,Mississippi / NAHLN,2020,0.25 0.5 1 2 4,>4,15
+Staphylococcus pseudintermedius,erythromycin,Mississippi / Vet-LIRN,2019,0.5 1 4,<=0.5,16
+Staphylococcus pseudintermedius,erythromycin,Mississippi / Vet-LIRN,2019,0.5 1 4,1,1
+Staphylococcus pseudintermedius,erythromycin,Mississippi / Vet-LIRN,2019,0.5 1 4,>4,8
+Staphylococcus pseudintermedius,erythromycin,Mississippi / Vet-LIRN,2020,0.5 1 4,<=0.5,23
+Staphylococcus pseudintermedius,erythromycin,Mississippi / Vet-LIRN,2020,0.5 1 4,1,2
+Staphylococcus pseudintermedius,erythromycin,Mississippi / Vet-LIRN,2020,0.5 1 4,4,1
+Staphylococcus pseudintermedius,erythromycin,Mississippi / Vet-LIRN,2020,0.5 1 4,>4,17
+Staphylococcus pseudintermedius,erythromycin,Missouri / NAHLN,2019,0.25 0.5 4,<=0.25,28
+Staphylococcus pseudintermedius,erythromycin,Missouri / NAHLN,2019,0.25 0.5 4,0.5,4
+Staphylococcus pseudintermedius,erythromycin,Missouri / NAHLN,2019,0.25 0.5 4,4,1
+Staphylococcus pseudintermedius,erythromycin,Missouri / NAHLN,2019,0.25 0.5 4,>4,22
+Staphylococcus pseudintermedius,erythromycin,Missouri / NAHLN,2020,0.25 0.5 4,<=0.25,26
+Staphylococcus pseudintermedius,erythromycin,Missouri / NAHLN,2020,0.25 0.5 4,0.5,4
+Staphylococcus pseudintermedius,erythromycin,Missouri / NAHLN,2020,0.25 0.5 4,>4,29
+Staphylococcus pseudintermedius,erythromycin,Missouri / Vet-LIRN,2019,0.25 0.5 4,<=0.25,17
+Staphylococcus pseudintermedius,erythromycin,Missouri / Vet-LIRN,2019,0.25 0.5 4,0.5,1
+Staphylococcus pseudintermedius,erythromycin,Missouri / Vet-LIRN,2019,0.25 0.5 4,>4,24
+Staphylococcus pseudintermedius,erythromycin,Missouri / Vet-LIRN,2020,0.25 0.5 4,<=0.25,22
+Staphylococcus pseudintermedius,erythromycin,Missouri / Vet-LIRN,2020,0.25 0.5 4,0.5,3
+Staphylococcus pseudintermedius,erythromycin,Missouri / Vet-LIRN,2020,0.25 0.5 4,>4,19
+Staphylococcus pseudintermedius,erythromycin,Nebraska / NAHLN,2019,0.25 0.5 4,<=0.25,24
+Staphylococcus pseudintermedius,erythromycin,Nebraska / NAHLN,2019,0.25 0.5 4,0.5,20
+Staphylococcus pseudintermedius,erythromycin,Nebraska / NAHLN,2019,0.25 0.5 4,>4,14
+Staphylococcus pseudintermedius,erythromycin,Nebraska / NAHLN,2020,0.25 0.5 4,<=0.25,16
+Staphylococcus pseudintermedius,erythromycin,Nebraska / NAHLN,2020,0.25 0.5 4,0.5,25
+Staphylococcus pseudintermedius,erythromycin,Nebraska / NAHLN,2020,0.25 0.5 4,>4,19
+Staphylococcus pseudintermedius,erythromycin,New York / NAHLN,2019,0.25 0.5 4,<=0.25,35
+Staphylococcus pseudintermedius,erythromycin,New York / NAHLN,2019,0.25 0.5 4,0.5,2
+Staphylococcus pseudintermedius,erythromycin,New York / NAHLN,2019,0.25 0.5 4,>4,28
+Staphylococcus pseudintermedius,erythromycin,New York / NAHLN,2020,0.25 0.5 4,<=0.25,26
+Staphylococcus pseudintermedius,erythromycin,New York / NAHLN,2020,0.25 0.5 4,0.5,5
+Staphylococcus pseudintermedius,erythromycin,New York / NAHLN,2020,0.25 0.5 4,>4,30
+Staphylococcus pseudintermedius,erythromycin,New York / Vet-LIRN,2019,0.5 2 4,<=0.5,2
+Staphylococcus pseudintermedius,erythromycin,New York / Vet-LIRN,2019,0.5 2 4,>4,1
+Staphylococcus pseudintermedius,erythromycin,New York / Vet-LIRN,2020,0.5 2 4,<=0.5,24
+Staphylococcus pseudintermedius,erythromycin,New York / Vet-LIRN,2020,0.5 2 4,2,1
+Staphylococcus pseudintermedius,erythromycin,New York / Vet-LIRN,2020,0.5 2 4,>4,14
+Staphylococcus pseudintermedius,erythromycin,North Carolina / Vet-LIRN,2019,0.25 0.5 1 4,<=0.25,12
+Staphylococcus pseudintermedius,erythromycin,North Carolina / Vet-LIRN,2019,0.25 0.5 1 4,0.5,2
+Staphylococcus pseudintermedius,erythromycin,North Carolina / Vet-LIRN,2019,0.25 0.5 1 4,>4,26
+Staphylococcus pseudintermedius,erythromycin,North Carolina / Vet-LIRN,2020,0.25 0.5 1 4,<=0.25,20
+Staphylococcus pseudintermedius,erythromycin,North Carolina / Vet-LIRN,2020,0.25 0.5 1 4,0.5,25
+Staphylococcus pseudintermedius,erythromycin,North Carolina / Vet-LIRN,2020,0.25 0.5 1 4,1,1
+Staphylococcus pseudintermedius,erythromycin,North Carolina / Vet-LIRN,2020,0.25 0.5 1 4,>4,32
+Staphylococcus pseudintermedius,erythromycin,North Dakota / NAHLN,2019,0.25 0.5 4,<=0.25,38
+Staphylococcus pseudintermedius,erythromycin,North Dakota / NAHLN,2019,0.25 0.5 4,>4,11
+Staphylococcus pseudintermedius,erythromycin,North Dakota / NAHLN,2020,0.25 0.5 4,<=0.25,35
+Staphylococcus pseudintermedius,erythromycin,North Dakota / NAHLN,2020,0.25 0.5 4,0.5,4
+Staphylococcus pseudintermedius,erythromycin,North Dakota / NAHLN,2020,0.25 0.5 4,>4,11
+Staphylococcus pseudintermedius,erythromycin,North Dakota / Vet-LIRN,2019,0.25 4,<=0.25,28
+Staphylococcus pseudintermedius,erythromycin,North Dakota / Vet-LIRN,2019,0.25 4,>4,11
+Staphylococcus pseudintermedius,erythromycin,North Dakota / Vet-LIRN,2020,0.25 4,<=0.25,30
+Staphylococcus pseudintermedius,erythromycin,North Dakota / Vet-LIRN,2020,0.25 4,>4,5
+Staphylococcus pseudintermedius,erythromycin,Ohio / NAHLN,2019,0.25 0.5 4,<=0.25,2
+Staphylococcus pseudintermedius,erythromycin,Ohio / NAHLN,2019,0.25 0.5 4,4,3
+Staphylococcus pseudintermedius,erythromycin,Ohio / NAHLN,2020,0.25 0.5 4,0.5,5
+Staphylococcus pseudintermedius,erythromycin,Ohio / NAHLN,2020,0.25 0.5 4,>4,3
+Staphylococcus pseudintermedius,erythromycin,Ohio / Vet-LIRN,2019,0.5 4,<=0.5,21
+Staphylococcus pseudintermedius,erythromycin,Ohio / Vet-LIRN,2019,0.5 4,>4,25
+Staphylococcus pseudintermedius,erythromycin,Ohio / Vet-LIRN,2020,0.5 4,<=0.5,25
+Staphylococcus pseudintermedius,erythromycin,Ohio / Vet-LIRN,2020,0.5 4,>4,16
+Staphylococcus pseudintermedius,erythromycin,Oklahoma / Vet-LIRN,2019,0.25 0.5 4,<=0.25,14
+Staphylococcus pseudintermedius,erythromycin,Oklahoma / Vet-LIRN,2019,0.25 0.5 4,0.5,8
+Staphylococcus pseudintermedius,erythromycin,Oklahoma / Vet-LIRN,2019,0.25 0.5 4,>4,12
+Staphylococcus pseudintermedius,erythromycin,Oklahoma / Vet-LIRN,2020,0.25 0.5 4,<=0.25,18
+Staphylococcus pseudintermedius,erythromycin,Oklahoma / Vet-LIRN,2020,0.25 0.5 4,0.5,5
+Staphylococcus pseudintermedius,erythromycin,Oklahoma / Vet-LIRN,2020,0.25 0.5 4,>4,13
+Staphylococcus pseudintermedius,erythromycin,Pennsylvania / Vet-LIRN,2019,0.25 0.5 4,<=0.25,18
+Staphylococcus pseudintermedius,erythromycin,Pennsylvania / Vet-LIRN,2019,0.25 0.5 4,0.5,4
+Staphylococcus pseudintermedius,erythromycin,Pennsylvania / Vet-LIRN,2019,0.25 0.5 4,>4,23
+Staphylococcus pseudintermedius,erythromycin,Pennsylvania / Vet-LIRN,2020,0.25 0.5 4,<=0.25,14
+Staphylococcus pseudintermedius,erythromycin,Pennsylvania / Vet-LIRN,2020,0.25 0.5 4,0.5,3
+Staphylococcus pseudintermedius,erythromycin,Pennsylvania / Vet-LIRN,2020,0.25 0.5 4,>4,29
+Staphylococcus pseudintermedius,erythromycin,South Dakota / NAHLN,2019,0.25 0.5 4,<=0.25,3
+Staphylococcus pseudintermedius,erythromycin,South Dakota / NAHLN,2019,0.25 0.5 4,0.5,10
+Staphylococcus pseudintermedius,erythromycin,South Dakota / NAHLN,2019,0.25 0.5 4,>4,4
+Staphylococcus pseudintermedius,erythromycin,South Dakota / NAHLN,2020,0.25 0.5 4,<=0.25,11
+Staphylococcus pseudintermedius,erythromycin,South Dakota / NAHLN,2020,0.25 0.5 4,0.5,11
+Staphylococcus pseudintermedius,erythromycin,South Dakota / NAHLN,2020,0.25 0.5 4,>4,7
+Staphylococcus pseudintermedius,erythromycin,Texas / NAHLN,2019,0.25 0.5 1 2 4,<=0.25,34
+Staphylococcus pseudintermedius,erythromycin,Texas / NAHLN,2019,0.25 0.5 1 2 4,0.5,1
+Staphylococcus pseudintermedius,erythromycin,Texas / NAHLN,2019,0.25 0.5 1 2 4,>4,20
+Staphylococcus pseudintermedius,erythromycin,Texas / NAHLN,2020,0.25 0.5 1 2 4,<=0.25,9
+Staphylococcus pseudintermedius,erythromycin,Texas / NAHLN,2020,0.25 0.5 1 2 4,0.5,2
+Staphylococcus pseudintermedius,erythromycin,Texas / NAHLN,2020,0.25 0.5 1 2 4,1,1
+Staphylococcus pseudintermedius,erythromycin,Texas / NAHLN,2020,0.25 0.5 1 2 4,2,1
+Staphylococcus pseudintermedius,erythromycin,Texas / NAHLN,2020,0.25 0.5 1 2 4,>4,14
+Staphylococcus pseudintermedius,erythromycin,Texas / Vet-LIRN,2019,0.25 0.5 4,<=0.25,24
+Staphylococcus pseudintermedius,erythromycin,Texas / Vet-LIRN,2019,0.25 0.5 4,0.5,1
+Staphylococcus pseudintermedius,erythromycin,Texas / Vet-LIRN,2019,0.25 0.5 4,>4,20
+Staphylococcus pseudintermedius,erythromycin,Texas / Vet-LIRN,2020,0.25 0.5 4,<=0.25,18
+Staphylococcus pseudintermedius,erythromycin,Texas / Vet-LIRN,2020,0.25 0.5 4,>4,8
+Staphylococcus pseudintermedius,erythromycin,Virginia / Vet-LIRN,2019,0.25 0.5 4,<=0.25,6
+Staphylococcus pseudintermedius,erythromycin,Virginia / Vet-LIRN,2019,0.25 0.5 4,0.5,2
+Staphylococcus pseudintermedius,erythromycin,Virginia / Vet-LIRN,2019,0.25 0.5 4,>4,3
+Staphylococcus pseudintermedius,erythromycin,Virginia / Vet-LIRN,2020,0.25 0.5 4,<=0.25,5
+Staphylococcus pseudintermedius,erythromycin,Virginia / Vet-LIRN,2020,0.25 0.5 4,0.5,4
+Staphylococcus pseudintermedius,erythromycin,Virginia / Vet-LIRN,2020,0.25 0.5 4,>4,3
+Staphylococcus pseudintermedius,erythromycin,Washington / NAHLN,2019,0.25 0.5 4,<=0.25,10
+Staphylococcus pseudintermedius,erythromycin,Washington / NAHLN,2019,0.25 0.5 4,0.5,4
+Staphylococcus pseudintermedius,erythromycin,Washington / NAHLN,2019,0.25 0.5 4,>4,6
+Staphylococcus pseudintermedius,erythromycin,Washington / NAHLN,2020,0.25 0.5 4,<=0.25,2
+Staphylococcus pseudintermedius,erythromycin,Washington / NAHLN,2020,0.25 0.5 4,0.5,5
+Staphylococcus pseudintermedius,erythromycin,Washington / NAHLN,2020,0.25 0.5 4,>4,1
+Staphylococcus pseudintermedius,erythromycin,Washington / Vet-LIRN,2019,0.25 0.5 4,<=0.25,14
+Staphylococcus pseudintermedius,erythromycin,Washington / Vet-LIRN,2019,0.25 0.5 4,0.5,4
+Staphylococcus pseudintermedius,erythromycin,Washington / Vet-LIRN,2019,0.25 0.5 4,>4,7
+Staphylococcus pseudintermedius,erythromycin,Washington / Vet-LIRN,2020,0.25 0.5 4,<=0.25,9
+Staphylococcus pseudintermedius,erythromycin,Washington / Vet-LIRN,2020,0.25 0.5 4,0.5,8
+Staphylococcus pseudintermedius,erythromycin,Washington / Vet-LIRN,2020,0.25 0.5 4,>4,8
+Staphylococcus pseudintermedius,erythromycin,Wisconsin / NAHLN,2019,0.25 0.5 1 2 4,<=0.25,1
+Staphylococcus pseudintermedius,erythromycin,Wisconsin / NAHLN,2019,0.25 0.5 1 2 4,0.5,6
+Staphylococcus pseudintermedius,erythromycin,Wisconsin / NAHLN,2019,0.25 0.5 1 2 4,2,1
+Staphylococcus pseudintermedius,erythromycin,Wisconsin / NAHLN,2019,0.25 0.5 1 2 4,>4,1
+Staphylococcus pseudintermedius,erythromycin,Wisconsin / NAHLN,2020,0.25 0.5 1 2 4,0.5,5
+Staphylococcus pseudintermedius,erythromycin,Wisconsin / NAHLN,2020,0.25 0.5 1 2 4,1,1
+Staphylococcus pseudintermedius,erythromycin,Wisconsin / NAHLN,2020,0.25 0.5 1 2 4,>4,4

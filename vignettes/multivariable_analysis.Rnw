@@ -1,0 +1,115 @@
+%\VignetteIndexEntry{Multivariable analysis of MICs from a laboratory}
+%\VignetteEngine{utils::Sweave}
+%\VignetteEncoding{UTF-8}
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=22mm]{geometry}
+\usepackage{booktabs}
+\usepackage{Sweave}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\SweaveOpts{concordance=FALSE,keep.source=TRUE}
+\section*{Multivariable analysis of MICs from a laboratory}
+Did gentamicin MIC differ between years for \emph{Escherichia coli} from the same meat product purchased in the same US state? We fit year, product and state together to estimate an adjusted MIC ratio with a 95\% confidence interval (CI).
+
+\subsection*{Which records enter the model?}
+FDA NARMS Retail Meats provides MICs of isolates from ground beef (GB) and pork chops (PC) in four US states during 2010--2014. Each frequency cell counts isolates with the same MIC, plate, year, product and state. The original operator and concentration occupy separate columns. The example runs offline.
+
+<<load,results=hide>>=
+library(micsurv)
+script <- system.file("examples", "narms_adjusted.R", package = "micsurv")
+source(script, local = TRUE)
+@
+<<setup,echo=FALSE>>=
+fmt <- function(x, k = 3) formatC(x, format = "f", digits = k, decimal.mark = ".")
+row <- function(x) cat(paste(x, collapse=" & "), "\\\\\n")
+selected <- subset(annual_contrasts, term == "year_group2014")
+@
+The \Sexpr{nrow(counts)} frequency cells represent \Sexpr{sum(counts$n)} isolates. All three named plates tested gentamicin from 0.25 to 16 mg/L. For your own files, supply the actual dilution grid for each plate version. The script imports the measurements as follows.
+
+<<import,eval=FALSE>>=
+imported <- import_mic_table(dat, panels, value = "MIC_mg_L",
+    panel = "plate", operator = "operator", default_unit = "mg/L",
+    source = "FDA", count = "n", by = c("plate", "year"))
+@
+<<audit>>=
+nrow(imported$problems)
+head(cbind(imported$data[c(".mic_row", "operator", "MIC_mg_L")],
+           imported$data$bounds[c("left", "right")]), 3)
+@
+FDA's \texttt{=1} represents $(0.5,1]$ mg/L on this panel. A reading of $\leq 0.25$ indicates inhibition at the lowest tested concentration. A reading of $>16$ gives an open upper bound. On a panel ending at 64 mg/L, $>64$ likewise leaves the upper bound open. Check \texttt{imported\$problems} against your own laboratory's documentation before fitting a model.
+
+\newpage
+\section*{How large is the difference at fixed covariates?}
+The reference categories are 2010, ground beef and Georgia. Each other year has its own coefficient. Product and state enter the common-scale log-logistic model as factors. The argument \texttt{count = n} retains the number of isolates in each cell.
+
+<<model,eval=FALSE>>=
+year_factor <- fit_micsurv(bounds ~ year_group + product + state,
+    dat, count = n, dist = "loglogistic")
+annual_contrasts <- subset(tidy_micsurv(year_factor),
+                           startsWith(term, "year_group"))
+@
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Year vs.\ 2010 & MIC ratio & 95\% CI & $\log_2$ shift \\
+\midrule
+<<yearrows,echo=FALSE,results=tex>>=
+for (i in seq_len(nrow(annual_contrasts))) {
+    x <- annual_contrasts[i, ]
+    row(c(sub("^year_group", "", x$term), fmt(x$fold_change),
+          paste(fmt(x$conf.low), fmt(x$conf.high), sep="--"), fmt(x$log2_shift)))
+}
+@
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{The modelled median MIC in 2014 was \Sexpr{fmt(100*(selected$fold_change-1),1)}\% higher than in 2010.}
+At fixed product and state this corresponds to \Sexpr{fmt(selected$log2_shift)} twofold dilutions. Under a common distribution shape, the same ratio applies to MIC90. This association in the sampled isolates can be estimated without a clinical breakpoint or susceptibility classification. The source supplies no laboratory or herd identifiers, so the model-based intervals assume independent isolates.
+
+\subsection*{What concentration corresponds to each profile?}
+We compare two years for ground beef purchased in Georgia. Supply all predictors in \texttt{newdata}.
+
+<<prediction,eval=FALSE>>=
+profiles <- data.frame(year_group = c("2010", "2014"),
+                       product = "GB", state = "GA")
+mic_quantile_report(year_factor, newdata = profiles, probs = c(.5, .9))
+@
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Year & Quantile & mg/L & 95\% CI (mg/L) & Panels spanning estimate \\
+\midrule
+<<quantiles,echo=FALSE,results=tex>>=
+for (i in seq_len(nrow(adjusted_quantiles))) {
+    x <- adjusted_quantiles[i, ]
+    row(c(x$year_group, paste0("MIC", round(100*x$prob)), fmt(x$estimate),
+          paste(fmt(x$conf.low), fmt(x$conf.high), sep="--"),
+          paste0(round(100*x$panel_span_fraction), "\\%")))
+}
+@
+\bottomrule
+\end{tabular}
+\end{center}
+The final column gives the percentage of isolates with known panels in each profile whose panel spans the estimate. Check \texttt{panel\_status} for extrapolation and \texttt{ci\_outside\_range} for limits outside the range. Export the full table as a CSV.
+
+<<export,eval=FALSE>>=
+write.csv(adjusted_quantiles, "MIC_by_profile.csv", row.names = FALSE)
+@
+{\small The installed file \texttt{extdata/narms\_source.md} documents the extract. Data and panel documentation are available from
+\href{https://www.fda.gov/animal-veterinary/national-antimicrobial-resistance-monitoring-system/integrated-reportssummaries}{FDA NARMS Retail Meats}.}
+\section*{When one ratio cannot describe the distribution}
+In a common-scale AFT model the period ratio applies to both MIC50 and MIC90. In 2,000 simulated studies of 24 herds, after adjustment for host and region the true median stayed constant while MIC90 doubled. All log-normal fits returned a leave-one-herd-out interval. Only 1,366 intervals covered the true median ratio and 23 covered the true MIC90 ratio. With a common shift at both quantiles, 474 of 500 intervals covered the truth. The full results are included in the installation.
+
+<<tailtable,eval=FALSE>>=
+path <- system.file("extdata","herd_tail_validation.csv",package="micsurv")
+subset(read.csv(path), family=="lognormal" & scenario=="tail_only")
+source(system.file("examples","herd_quantiles.R",package="micsurv"))
+herd_quantiles()$quantiles
+@
+In the tiamulin data from 99 farms, 13 of 60 isolates of the later period had an MIC above 16 mg/L, the highest concentration of the plate. The Turnbull fit locates MIC90 above 16 mg/L. The log-normal estimate of 52.96 mg/L requires extrapolation. The MICs give no upper limit for that percentile.
+\end{document}

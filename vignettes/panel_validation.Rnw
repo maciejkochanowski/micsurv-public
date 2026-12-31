@@ -1,0 +1,190 @@
+%\VignetteIndexEntry{Censoring, panel changes and multiyear NARMS data}
+%\VignetteEngine{utils::Sweave}
+%\VignetteEncoding{UTF-8}
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=21mm]{geometry}
+\usepackage{booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{Sweave}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.2}
+\definecolor{ink}{HTML}{183B4B}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{ink}#1}\par}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\kicker}[1]{{\small\sffamily\color{ink}#1}\par}
+\begin{document}
+\SweaveOpts{concordance=FALSE,keep.source=TRUE}
+<<setup,echo=FALSE,results=hide>>=
+library(micsurv)
+source(system.file("scripts","panel_simulation.R",package="micsurv"),local=TRUE)
+s <- read.csv(system.file("extdata","panel_simulation_summary.csv",package="micsurv"))
+invisible(capture.output(source(system.file("examples","narms_trend.R",package="micsurv"),local=TRUE)))
+fmt <- function(x,k=2) formatC(x,format="f",digits=k,decimal.mark=".")
+ci <- function(a,b,k=2) paste(fmt(a,k),fmt(b,k),sep="--")
+rowout <- function(x) cat(paste(x,collapse=" & "), "\\\\\n")
+v <- function(scenario, method, target, key) {
+    idx <- s$scenario==scenario & s$method==method & s$target==target
+    stopifnot(sum(idx)==1)
+    s[[key]][idx]
+}
+labs <- c("Wide", "Wide, changed", "Medium", "Medium, changed", "Narrow",
+          "Narrow, changed", "Null effect", "Other distribution")
+lims <- function(a,b) paste(format(2^a,decimal.mark="."),format(2^b,decimal.mark="."),sep="--")
+@
+\kicker{micsurv \Sexpr{as.character(packageVersion("micsurv"))} \enspace | \enspace Method validation}
+\titleline{How does a panel change affect the estimated MIC?}
+With no true MIC change, replacing MICs outside the tested range by the nearest end of the plate produced an apparent shift of \Sexpr{fmt(v("null_change","naive_lm","shift_log2","bias"))} dilutions. On the same simulated studies the interval-censored AFT model estimated a mean shift of \Sexpr{fmt(v("null_change","AFT","shift_log2","bias"),3)}. One unit on the $\log_2$ scale represents a twofold change.
+
+\sub{Eight scenarios with 500 replicates each}
+Each replicate generated 150 independent isolates per period. In panel-change scenarios the panel changed halfway through the study. All panels used twofold dilutions. Methods were compared on the same simulated observations using the bounds for each isolate's panel.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{Panel (mg/L)} & Censored & \multicolumn{2}{c}{Bias} & Coverage\\
+Scenario & Early & Late & one-sided* & AFT & Linear & AFT\\
+\midrule
+<<scenarios,echo=FALSE,results=tex>>=
+for (i in seq_len(nrow(panel_scenarios))) {
+ z <- panel_scenarios[i,]; id <- z$scenario
+ a <- subset(s,s$scenario==id & method=="AFT" & target=="shift_log2")
+ rowout(c(labs[i],lims(z$early_min,z$early_max),lims(z$late_min,z$late_max),
+          fmt(100*(a$frac_left+a$frac_right),1),fmt(a$bias,3),
+          fmt(v(id,"naive_lm","shift_log2","bias"),3),fmt(100*a$coverage,1)))
+}
+@
+\bottomrule
+\end{tabular}
+\end{center}
+{\small * Percentage of MICs at or below the lowest concentration of the plate or above the highest, across both periods. The other MICs are intervals between two concentrations. Coverage is the percentage of replicates whose 95\% CI included the true value.}
+
+\sub{Interpreting the comparison}
+The true shift was $+0.5$ dilutions except in the null scenario. Errors on the $\log_2(\mathrm{MIC})$ scale followed a logistic distribution with scale $0.8$. The last scenario used normal errors with the same interquartile range. All AFT fits were log-logistic. Linear regression treated reported values as exact and replaced MICs recorded as limits with the ends of the plate.
+
+Bias is the mean estimate minus the truth. With 500 replicates the Monte Carlo standard error of 95\% coverage is about one percentage point. The CSV includes RMSE, mean interval width, Monte Carlo uncertainty and successful and failed fits. Accuracy measures are conditional on successful fits.
+
+\newpage
+\kicker{Interpreting the simulation}
+\titleline{Does the panel span MIC90?}
+An interval can cover the true quantile even when the estimate exceeds the panel range. In simulation the assumed distribution may extrapolate accurately. In surveillance data the tail shape and true quantile are unknown.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{95\% CI coverage (\%)} & \multicolumn{2}{c}{Outside panel (\%)}\\
+Scenario & MIC50 & MIC90 & MIC50 & MIC90\\
+\midrule
+<<quantiles,echo=FALSE,results=tex>>=
+for (i in seq_len(nrow(panel_scenarios))) {
+ id <- panel_scenarios$scenario[i]
+ getq <- function(target,key) fmt(100*v(id,"AFT",paste0("late_MIC",target,"_log2"),key),1)
+ rowout(c(labs[i],getq(50,"coverage"),getq(90,"coverage"),getq(50,"frac_outside"),getq(90,"frac_outside")))
+}
+@
+\bottomrule
+\end{tabular}
+\end{center}
+All columns describe the later period. The last two give the percentage of point estimates outside that period's panel. Even for the wide panel, reducing its upper bound from 8 to 4 mg/L put most MIC90 estimates beyond the panel.
+
+\sub{Reading the quantile diagnostics}
+\texttt{predict\_mic\_quantiles()} flags an off-panel estimate in \texttt{extrapolated} and off-panel confidence limits in \texttt{ci\_outside\_range}. For known panels, \texttt{panel\_span\_fraction} gives the fraction of observations whose panels span the estimate. A value of 0.25 means one in four. An unmatched profile uses \texttt{range\_scope = pooled}. Compare \texttt{n\_known\_panels} with \texttt{n\_reference} to assess how well the panels are documented.
+
+For an extrapolated estimate, report the end of the plate that it lies beyond, the number of MICs recorded as limits and the interval in which the Turnbull estimate places the percentile.
+
+\sub{One concentration for a comparison of percentages}
+All panels included 1 mg/L. We compared the odds ratio for exceeding this concentration from logistic regression with the corresponding odds ratio derived from AFT. With medium censoring and a panel change, coverage was \Sexpr{fmt(100*v("mid_change","binary_logit","log_OR_above_1","coverage"),1)}\% for logistic regression and \Sexpr{fmt(100*v("mid_change","AFT","log_OR_above_1","coverage"),1)}\% for AFT. Mean log-odds-ratio interval widths were \Sexpr{fmt(v("mid_change","binary_logit","log_OR_above_1","mean_width"))} and \Sexpr{fmt(v("mid_change","AFT","log_OR_above_1","mean_width"))}. This concentration serves only to compare methods.
+
+\newpage
+\kicker{Public surveillance data \enspace | \enspace FDA NARMS Retail Meats}
+\titleline{Gentamicin and \textit{E. coli}, 2010--2014}
+Among 4,760 \textit{Escherichia} records for ground beef and pork chops from four US states, \Sexpr{sum(dat$n)} \textit{E. coli} isolates had MIC measurements. Plates CMV1AGNF, CMV2AGNF and CMV3AGNF were used successively, with the last two overlapping in 2013. Each covered 0.25--16 mg/L for gentamicin. The analysis retains original operators and plate-specific bounds.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+Year & Isolates & $>$1 mg/L (\%) & MIC50 & MIC90 & Turnbull MIC90\\
+\midrule
+<<annual,echo=FALSE,results=tex>>=
+for (yr in 2010:2014) {
+ z <- annual[annual$year==yr,]
+ rowout(c(yr,z$n[1],fmt(z$pct_above_1[1],1),fmt(z$estimate[1],3),fmt(z$estimate[2],3),
+          paste0("(",fmt(z$left[2],1),", ",fmt(z$right[2],1),"]")))
+}
+@
+\bottomrule
+\end{tabular}
+\end{center}
+Quantiles in mg/L come from the log-logistic model with year as a factor before adjustment for product and state. The final column gives the nonparametric quantile cell.
+
+\sub{Adjusting for product and state of purchase}
+The largest shift from 2010 occurred in 2012, with a ratio of \Sexpr{fmt(annual_contrasts$fold_change[2])} (95\% CI \Sexpr{ci(annual_contrasts$conf.low[2],annual_contrasts$conf.high[2])}). For 2014 versus 2010 the ratio was \Sexpr{fmt(annual_contrasts$fold_change[4])} (\Sexpr{ci(annual_contrasts$conf.low[4],annual_contrasts$conf.high[4])}). A separate effect for each year improved the fit over a constant annual shift (likelihood-ratio statistic \Sexpr{fmt(year_shape$likelihood_ratio,1)}, 3 degrees of freedom, $p<0.001$).
+
+The log-linear trend gave an annual MIC ratio of \Sexpr{fmt(trends$ratio_per_year[1],3)} (95\% CI \Sexpr{ci(trends$low95[1],trends$high95[1],3)}). The annual odds ratio for exceeding 1 mg/L was \Sexpr{fmt(binary_trend$odds_ratio_per_year,2)} (\Sexpr{ci(binary_trend$low95,binary_trend$high95)}). Year-specific estimates capture the rise in 2012 and subsequent decline. The intervals assume independent culture-positive isolates. Farm and laboratory identifiers were unavailable.
+
+\begin{center}
+<<annual-effects,echo=FALSE,fig=TRUE,width=7.6,height=2.15>>=
+oldpar <- par(mar=c(2.1,3.8,.4,.6), mgp=c(2.2,.65,0), las=1, bty="l")
+yrs <- 2011:2014
+e <- annual_contrasts
+plot(NA, xlim=c(2010.7,2014.3), ylim=c(.96,1.76), xaxt="n", yaxt="n",
+     xlab="", ylab="MIC ratio")
+axis(1,at=yrs,labels=yrs)
+axis(2,at=c(1,1.25,1.5,1.75),labels=c("1","1.25","1.50","1.75"))
+abline(h=1,lty=2,col="grey50")
+segments(yrs,e$conf.low,yrs,e$conf.high,col="#14617A",lwd=2)
+points(yrs,e$fold_change,pch=19,col="#14617A",cex=1.2)
+par(oldpar)
+@
+\end{center}
+{\small MIC ratio relative to 2010, adjusted for product and state of purchase. Vertical bars show model-based 95\% intervals.}
+
+\sub{Reproduce the installed example}
+\begin{verbatim}
+library(micsurv)
+source(system.file("examples", "narms_trend.R", package = "micsurv"))
+source(system.file("scripts", "panel_simulation.R", package = "micsurv"))
+result <- simulate_panels(B = 500, n = 150, seed = 20261210)
+\end{verbatim}
+The installed \texttt{extdata/narms\_source.md} links the FDA workbook, panel documentation and source SHA-256. \href{https://www.fda.gov/animal-veterinary/national-antimicrobial-resistance-monitoring-system/integrated-reportssummaries}{FDA NARMS archive}.
+\newpage
+\kicker{Reading the extended report}
+\titleline{Which part of the distribution changed?}
+This small frequency table is an illustration. The two panels have two
+concentrations in common. An MIC above the last concentration has no upper limit.
+<<expanded-example>>=
+d <- data.frame(arm=rep(c("a","b"),each=4),
+  panel=rep(c("old","new"),each=4),
+  mic=c("<=1","2","4",">4","<=0.5","1","2",">2"),
+  n=c(40,20,20,20,10,20,35,35))
+x <- import_mic_table(d,list(old=c(1,2,4),new=c(.5,1,2)),
+  "mic","panel",default_unit="mg/L",count="n")
+r <- mic_review(x,bounds~arm,data.frame(arm=c("a","b")),
+  "Example","Drug",single_pair=TRUE,B=0,extended=TRUE,
+  extra_intervals=data.frame(left=.5,right=1),
+  cv_folds=3,cv_repeats=2,seed=41)
+r$intervals[c("left","right","delta_lower","delta_upper",
+              "ci_lower","ci_upper","ambiguous")]
+@
+An MIC in (1,2] mg/L was found in 20 of 100 isolates of group a and 35 of 100 of
+group b. The observed difference is 15 percentage points. Check whether
+the limits exclude zero. For (0.5,1] the old panel cannot separate the
+40 MICs up to 1. The sample difference itself has a range.
+
+\sub{Which predictions agree with held-out records?}
+<<expanded-prediction>>=
+subset(r$prediction$summary,target=="native")
+subset(r$diagnostics$summary,family=="loglogistic",
+       select=c(variant,status))
+@
+Smaller losses indicate better prediction at the tested concentrations. These folds
+evaluate new records in known cells. The checks M0 to M5 address restrictions
+on location and scale. M6 allows flexible ordered cutpoints.
+A compatible model can still predict poorly. Changing the panel with
+the group prevents separate estimation of a panel effect. For a full
+analysis use the default five folds and ten repetitions, and inspect
+\texttt{r\$unavailable} and \texttt{r\$prediction\$failures}.
+\end{document}

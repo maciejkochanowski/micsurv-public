@@ -1,0 +1,7 @@
+# How to read the clustered upper-tail validation table
+
+Simulated studies each have 24 independent herds, uneven sample sizes, two periods, hosts and regions. The upper-tail scenario preserves every conditional percentile through the 75th and raises late log2 MIC90 by one. Null and common-shift controls retain the distributional shape. The narrow-panel scenario also reduces the last late well to 2 mg/L. Each study is fitted once per AFT family, adjusting for host and region. The same delete-one-herd jackknife t interval for the common log2 period shift is evaluated against two distinct population targets.
+
+The CSV contains 24 rows. The unit of replication is one study. Availability is the fraction yielding a finite interval. Coverage_returned uses available intervals as its denominator and coverage_all uses every study. The Wilson bounds quantify Monte Carlo uncertainty for coverage among returned intervals. Bias and interval width are in twofold dilutions. The ratios in the tail-only design are 1 for MIC50 and 2 for MIC90. Coverage in this scenario measures what happens if a common shift is used to represent either biological target.
+
+The full validation supplement includes all paired study records, checked generator and scheduler receipts. The observed tiamulin analysis can be run with examples/herd_quantiles.R. Its source is the Joerling farm dataset distributed with the package under CC BY 4.0, with provenance in extdata/joerling.

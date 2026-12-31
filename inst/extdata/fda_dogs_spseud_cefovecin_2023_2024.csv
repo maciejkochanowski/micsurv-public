@@ -1,0 +1,567 @@
+organism,antibiotic,laboratory,year,plate,reading,n
+Staphylococcus pseudintermedius,cefovecin,Alabama / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,30
+Staphylococcus pseudintermedius,cefovecin,Alabama / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,19
+Staphylococcus pseudintermedius,cefovecin,Alabama / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,4
+Staphylococcus pseudintermedius,cefovecin,Alabama / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,1,8
+Staphylococcus pseudintermedius,cefovecin,Alabama / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,2,3
+Staphylococcus pseudintermedius,cefovecin,Alabama / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,4,3
+Staphylococcus pseudintermedius,cefovecin,Alabama / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,8,7
+Staphylococcus pseudintermedius,cefovecin,Alabama / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,>8,21
+Staphylococcus pseudintermedius,cefovecin,Alabama / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,2
+Staphylococcus pseudintermedius,cefovecin,Alabama / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,25
+Staphylococcus pseudintermedius,cefovecin,Alabama / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,7
+Staphylococcus pseudintermedius,cefovecin,Alabama / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,3
+Staphylococcus pseudintermedius,cefovecin,Alabama / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,1,5
+Staphylococcus pseudintermedius,cefovecin,Alabama / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,2,4
+Staphylococcus pseudintermedius,cefovecin,Alabama / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,4,5
+Staphylococcus pseudintermedius,cefovecin,Alabama / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,8,1
+Staphylococcus pseudintermedius,cefovecin,Alabama / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,>8,18
+Staphylococcus pseudintermedius,cefovecin,Canada / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,1
+Staphylococcus pseudintermedius,cefovecin,Canada / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,13
+Staphylococcus pseudintermedius,cefovecin,Canada / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,27
+Staphylococcus pseudintermedius,cefovecin,Canada / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,1
+Staphylococcus pseudintermedius,cefovecin,Canada / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,2,2
+Staphylococcus pseudintermedius,cefovecin,Canada / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,>8,4
+Staphylococcus pseudintermedius,cefovecin,Canada / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,1
+Staphylococcus pseudintermedius,cefovecin,Canada / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,10
+Staphylococcus pseudintermedius,cefovecin,Canada / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,27
+Staphylococcus pseudintermedius,cefovecin,Canada / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,1,2
+Staphylococcus pseudintermedius,cefovecin,Canada / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,2,2
+Staphylococcus pseudintermedius,cefovecin,Canada / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,4,2
+Staphylococcus pseudintermedius,cefovecin,Canada / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,8,1
+Staphylococcus pseudintermedius,cefovecin,Canada / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,>8,10
+Staphylococcus pseudintermedius,cefovecin,Colorado / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,1
+Staphylococcus pseudintermedius,cefovecin,Colorado / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,28
+Staphylococcus pseudintermedius,cefovecin,Colorado / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,14
+Staphylococcus pseudintermedius,cefovecin,Colorado / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,1
+Staphylococcus pseudintermedius,cefovecin,Colorado / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,1,1
+Staphylococcus pseudintermedius,cefovecin,Colorado / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,2,3
+Staphylococcus pseudintermedius,cefovecin,Colorado / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,4,1
+Staphylococcus pseudintermedius,cefovecin,Colorado / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,8,2
+Staphylococcus pseudintermedius,cefovecin,Colorado / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,>8,14
+Staphylococcus pseudintermedius,cefovecin,Colorado / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,10
+Staphylococcus pseudintermedius,cefovecin,Colorado / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,5
+Staphylococcus pseudintermedius,cefovecin,Colorado / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,1
+Staphylococcus pseudintermedius,cefovecin,Colorado / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,1,1
+Staphylococcus pseudintermedius,cefovecin,Colorado / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,2,3
+Staphylococcus pseudintermedius,cefovecin,Colorado / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,4,1
+Staphylococcus pseudintermedius,cefovecin,Colorado / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,8,1
+Staphylococcus pseudintermedius,cefovecin,Colorado / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,>8,3
+Staphylococcus pseudintermedius,cefovecin,Florida / NAHLN,2023,0.0625 0.125 0.25 1 2 8,<=0.0625,1
+Staphylococcus pseudintermedius,cefovecin,Florida / NAHLN,2023,0.0625 0.125 0.25 1 2 8,0.125,7
+Staphylococcus pseudintermedius,cefovecin,Florida / NAHLN,2023,0.0625 0.125 0.25 1 2 8,0.25,8
+Staphylococcus pseudintermedius,cefovecin,Florida / NAHLN,2023,0.0625 0.125 0.25 1 2 8,1,1
+Staphylococcus pseudintermedius,cefovecin,Florida / NAHLN,2023,0.0625 0.125 0.25 1 2 8,2,4
+Staphylococcus pseudintermedius,cefovecin,Florida / NAHLN,2023,0.0625 0.125 0.25 1 2 8,8,3
+Staphylococcus pseudintermedius,cefovecin,Florida / NAHLN,2023,0.0625 0.125 0.25 1 2 8,>8,8
+Staphylococcus pseudintermedius,cefovecin,Florida / NAHLN,2024,0.0625 0.125 0.25 1 2 8,0.125,8
+Staphylococcus pseudintermedius,cefovecin,Florida / NAHLN,2024,0.0625 0.125 0.25 1 2 8,0.25,4
+Staphylococcus pseudintermedius,cefovecin,Florida / NAHLN,2024,0.0625 0.125 0.25 1 2 8,8,1
+Staphylococcus pseudintermedius,cefovecin,Florida / NAHLN,2024,0.0625 0.125 0.25 1 2 8,>8,3
+Staphylococcus pseudintermedius,cefovecin,Florida / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,<=0.125,12
+Staphylococcus pseudintermedius,cefovecin,Florida / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,0.25,12
+Staphylococcus pseudintermedius,cefovecin,Florida / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,0.5,1
+Staphylococcus pseudintermedius,cefovecin,Florida / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,2,1
+Staphylococcus pseudintermedius,cefovecin,Florida / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,4,5
+Staphylococcus pseudintermedius,cefovecin,Florida / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,8,3
+Staphylococcus pseudintermedius,cefovecin,Florida / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,>8,12
+Staphylococcus pseudintermedius,cefovecin,Florida / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,<=0.125,10
+Staphylococcus pseudintermedius,cefovecin,Florida / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,0.25,8
+Staphylococcus pseudintermedius,cefovecin,Florida / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,1,1
+Staphylococcus pseudintermedius,cefovecin,Florida / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,4,1
+Staphylococcus pseudintermedius,cefovecin,Florida / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,>8,12
+Staphylococcus pseudintermedius,cefovecin,Georgia / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,6
+Staphylococcus pseudintermedius,cefovecin,Georgia / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,1,1
+Staphylococcus pseudintermedius,cefovecin,Georgia / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,2,1
+Staphylococcus pseudintermedius,cefovecin,Georgia / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,>8,3
+Staphylococcus pseudintermedius,cefovecin,Georgia / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,1
+Staphylococcus pseudintermedius,cefovecin,Georgia / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,6
+Staphylococcus pseudintermedius,cefovecin,Georgia / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,20
+Staphylococcus pseudintermedius,cefovecin,Georgia / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,3
+Staphylococcus pseudintermedius,cefovecin,Georgia / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,1,7
+Staphylococcus pseudintermedius,cefovecin,Georgia / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,2,5
+Staphylococcus pseudintermedius,cefovecin,Georgia / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,4,3
+Staphylococcus pseudintermedius,cefovecin,Georgia / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,8,5
+Staphylococcus pseudintermedius,cefovecin,Georgia / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,>8,13
+Staphylococcus pseudintermedius,cefovecin,Georgia / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,12
+Staphylococcus pseudintermedius,cefovecin,Georgia / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,25
+Staphylococcus pseudintermedius,cefovecin,Georgia / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,2
+Staphylococcus pseudintermedius,cefovecin,Georgia / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,1,9
+Staphylococcus pseudintermedius,cefovecin,Georgia / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,2,3
+Staphylococcus pseudintermedius,cefovecin,Georgia / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,4,4
+Staphylococcus pseudintermedius,cefovecin,Georgia / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,8,4
+Staphylococcus pseudintermedius,cefovecin,Georgia / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,>8,13
+Staphylococcus pseudintermedius,cefovecin,Georgia / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,2
+Staphylococcus pseudintermedius,cefovecin,Georgia / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,8
+Staphylococcus pseudintermedius,cefovecin,Georgia / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,21
+Staphylococcus pseudintermedius,cefovecin,Georgia / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,3
+Staphylococcus pseudintermedius,cefovecin,Georgia / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,1,1
+Staphylococcus pseudintermedius,cefovecin,Georgia / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,2,1
+Staphylococcus pseudintermedius,cefovecin,Georgia / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,4,2
+Staphylococcus pseudintermedius,cefovecin,Georgia / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,8,4
+Staphylococcus pseudintermedius,cefovecin,Georgia / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,>8,13
+Staphylococcus pseudintermedius,cefovecin,Illinois / NAHLN,2023,0.125 0.25 0.5 1 2 4 8,<=0.125,15
+Staphylococcus pseudintermedius,cefovecin,Illinois / NAHLN,2023,0.125 0.25 0.5 1 2 4 8,0.25,15
+Staphylococcus pseudintermedius,cefovecin,Illinois / NAHLN,2023,0.125 0.25 0.5 1 2 4 8,0.5,2
+Staphylococcus pseudintermedius,cefovecin,Illinois / NAHLN,2023,0.125 0.25 0.5 1 2 4 8,2,3
+Staphylococcus pseudintermedius,cefovecin,Illinois / NAHLN,2023,0.125 0.25 0.5 1 2 4 8,4,1
+Staphylococcus pseudintermedius,cefovecin,Illinois / NAHLN,2023,0.125 0.25 0.5 1 2 4 8,>8,4
+Staphylococcus pseudintermedius,cefovecin,Illinois / NAHLN,2024,0.125 0.25 0.5 1 2 4 8,<=0.125,1
+Staphylococcus pseudintermedius,cefovecin,Illinois / NAHLN,2024,0.125 0.25 0.5 1 2 4 8,0.25,23
+Staphylococcus pseudintermedius,cefovecin,Illinois / NAHLN,2024,0.125 0.25 0.5 1 2 4 8,0.5,1
+Staphylococcus pseudintermedius,cefovecin,Illinois / NAHLN,2024,0.125 0.25 0.5 1 2 4 8,1,3
+Staphylococcus pseudintermedius,cefovecin,Illinois / NAHLN,2024,0.125 0.25 0.5 1 2 4 8,4,4
+Staphylococcus pseudintermedius,cefovecin,Illinois / NAHLN,2024,0.125 0.25 0.5 1 2 4 8,8,4
+Staphylococcus pseudintermedius,cefovecin,Illinois / NAHLN,2024,0.125 0.25 0.5 1 2 4 8,>8,8
+Staphylococcus pseudintermedius,cefovecin,Illinois / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,1
+Staphylococcus pseudintermedius,cefovecin,Illinois / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,17
+Staphylococcus pseudintermedius,cefovecin,Illinois / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,9
+Staphylococcus pseudintermedius,cefovecin,Illinois / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,2
+Staphylococcus pseudintermedius,cefovecin,Illinois / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,2,6
+Staphylococcus pseudintermedius,cefovecin,Illinois / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,8,2
+Staphylococcus pseudintermedius,cefovecin,Illinois / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,>8,11
+Staphylococcus pseudintermedius,cefovecin,Illinois / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,17
+Staphylococcus pseudintermedius,cefovecin,Illinois / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,9
+Staphylococcus pseudintermedius,cefovecin,Illinois / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,1
+Staphylococcus pseudintermedius,cefovecin,Illinois / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,1,3
+Staphylococcus pseudintermedius,cefovecin,Illinois / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,2,2
+Staphylococcus pseudintermedius,cefovecin,Illinois / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,4,3
+Staphylococcus pseudintermedius,cefovecin,Illinois / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,8,1
+Staphylococcus pseudintermedius,cefovecin,Illinois / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,>8,12
+Staphylococcus pseudintermedius,cefovecin,Indiana / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,1
+Staphylococcus pseudintermedius,cefovecin,Indiana / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,28
+Staphylococcus pseudintermedius,cefovecin,Indiana / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,7
+Staphylococcus pseudintermedius,cefovecin,Indiana / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,1
+Staphylococcus pseudintermedius,cefovecin,Indiana / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,1,3
+Staphylococcus pseudintermedius,cefovecin,Indiana / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,2,1
+Staphylococcus pseudintermedius,cefovecin,Indiana / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,4,1
+Staphylococcus pseudintermedius,cefovecin,Indiana / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,8,1
+Staphylococcus pseudintermedius,cefovecin,Indiana / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,>8,15
+Staphylococcus pseudintermedius,cefovecin,Indiana / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,3
+Staphylococcus pseudintermedius,cefovecin,Indiana / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,27
+Staphylococcus pseudintermedius,cefovecin,Indiana / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,12
+Staphylococcus pseudintermedius,cefovecin,Indiana / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,1
+Staphylococcus pseudintermedius,cefovecin,Indiana / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,1,2
+Staphylococcus pseudintermedius,cefovecin,Indiana / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,2,1
+Staphylococcus pseudintermedius,cefovecin,Indiana / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,4,1
+Staphylococcus pseudintermedius,cefovecin,Indiana / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,>8,8
+Staphylococcus pseudintermedius,cefovecin,Indiana / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,1
+Staphylococcus pseudintermedius,cefovecin,Indiana / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,23
+Staphylococcus pseudintermedius,cefovecin,Indiana / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,2
+Staphylococcus pseudintermedius,cefovecin,Indiana / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,3
+Staphylococcus pseudintermedius,cefovecin,Indiana / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,1,2
+Staphylococcus pseudintermedius,cefovecin,Indiana / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,2,5
+Staphylococcus pseudintermedius,cefovecin,Indiana / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,4,1
+Staphylococcus pseudintermedius,cefovecin,Indiana / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,8,1
+Staphylococcus pseudintermedius,cefovecin,Indiana / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,>8,9
+Staphylococcus pseudintermedius,cefovecin,Indiana / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,24
+Staphylococcus pseudintermedius,cefovecin,Indiana / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,14
+Staphylococcus pseudintermedius,cefovecin,Indiana / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,1
+Staphylococcus pseudintermedius,cefovecin,Indiana / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,2,1
+Staphylococcus pseudintermedius,cefovecin,Indiana / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,4,1
+Staphylococcus pseudintermedius,cefovecin,Indiana / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,>8,7
+Staphylococcus pseudintermedius,cefovecin,Iowa / NAHLN,2023,0.125 0.25 0.5 1 2 8,<=0.125,1
+Staphylococcus pseudintermedius,cefovecin,Iowa / NAHLN,2023,0.125 0.25 0.5 1 2 8,0.25,14
+Staphylococcus pseudintermedius,cefovecin,Iowa / NAHLN,2023,0.125 0.25 0.5 1 2 8,0.5,2
+Staphylococcus pseudintermedius,cefovecin,Iowa / NAHLN,2023,0.125 0.25 0.5 1 2 8,2,1
+Staphylococcus pseudintermedius,cefovecin,Iowa / NAHLN,2023,0.125 0.25 0.5 1 2 8,>8,6
+Staphylococcus pseudintermedius,cefovecin,Iowa / NAHLN,2024,0.125 0.25 0.5 1 2 8,<=0.125,3
+Staphylococcus pseudintermedius,cefovecin,Iowa / NAHLN,2024,0.125 0.25 0.5 1 2 8,0.25,21
+Staphylococcus pseudintermedius,cefovecin,Iowa / NAHLN,2024,0.125 0.25 0.5 1 2 8,0.5,4
+Staphylococcus pseudintermedius,cefovecin,Iowa / NAHLN,2024,0.125 0.25 0.5 1 2 8,1,1
+Staphylococcus pseudintermedius,cefovecin,Iowa / NAHLN,2024,0.125 0.25 0.5 1 2 8,2,3
+Staphylococcus pseudintermedius,cefovecin,Iowa / NAHLN,2024,0.125 0.25 0.5 1 2 8,8,4
+Staphylococcus pseudintermedius,cefovecin,Iowa / NAHLN,2024,0.125 0.25 0.5 1 2 8,>8,5
+Staphylococcus pseudintermedius,cefovecin,Iowa / Vet-LIRN,2023,0.25 0.5 1 4 8,<=0.25,42
+Staphylococcus pseudintermedius,cefovecin,Iowa / Vet-LIRN,2023,0.25 0.5 1 4 8,0.5,5
+Staphylococcus pseudintermedius,cefovecin,Iowa / Vet-LIRN,2023,0.25 0.5 1 4 8,1,1
+Staphylococcus pseudintermedius,cefovecin,Iowa / Vet-LIRN,2024,0.25 0.5 1 4 8,<=0.25,39
+Staphylococcus pseudintermedius,cefovecin,Iowa / Vet-LIRN,2024,0.25 0.5 1 4 8,0.5,6
+Staphylococcus pseudintermedius,cefovecin,Iowa / Vet-LIRN,2024,0.25 0.5 1 4 8,1,1
+Staphylococcus pseudintermedius,cefovecin,Iowa / Vet-LIRN,2024,0.25 0.5 1 4 8,4,1
+Staphylococcus pseudintermedius,cefovecin,Iowa / Vet-LIRN,2024,0.25 0.5 1 4 8,>8,1
+Staphylococcus pseudintermedius,cefovecin,Kansas / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,3
+Staphylococcus pseudintermedius,cefovecin,Kansas / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,29
+Staphylococcus pseudintermedius,cefovecin,Kansas / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,4
+Staphylococcus pseudintermedius,cefovecin,Kansas / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,1
+Staphylococcus pseudintermedius,cefovecin,Kansas / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,1,2
+Staphylococcus pseudintermedius,cefovecin,Kansas / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,2,4
+Staphylococcus pseudintermedius,cefovecin,Kansas / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,4,2
+Staphylococcus pseudintermedius,cefovecin,Kansas / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,8,2
+Staphylococcus pseudintermedius,cefovecin,Kansas / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,>8,8
+Staphylococcus pseudintermedius,cefovecin,Kansas / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,2
+Staphylococcus pseudintermedius,cefovecin,Kansas / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,4
+Staphylococcus pseudintermedius,cefovecin,Kansas / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,1
+Staphylococcus pseudintermedius,cefovecin,Kansas / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,2,1
+Staphylococcus pseudintermedius,cefovecin,Kansas / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,>8,3
+Staphylococcus pseudintermedius,cefovecin,Kansas / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,2
+Staphylococcus pseudintermedius,cefovecin,Kansas / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,19
+Staphylococcus pseudintermedius,cefovecin,Kansas / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,3
+Staphylococcus pseudintermedius,cefovecin,Kansas / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,1
+Staphylococcus pseudintermedius,cefovecin,Kansas / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,1,1
+Staphylococcus pseudintermedius,cefovecin,Kansas / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,2,5
+Staphylococcus pseudintermedius,cefovecin,Kansas / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,4,1
+Staphylococcus pseudintermedius,cefovecin,Kansas / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,>8,7
+Staphylococcus pseudintermedius,cefovecin,Kansas / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,2
+Staphylococcus pseudintermedius,cefovecin,Kansas / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,9
+Staphylococcus pseudintermedius,cefovecin,Kansas / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,2
+Staphylococcus pseudintermedius,cefovecin,Kansas / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,1,2
+Staphylococcus pseudintermedius,cefovecin,Kansas / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,2,2
+Staphylococcus pseudintermedius,cefovecin,Kansas / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,4,2
+Staphylococcus pseudintermedius,cefovecin,Kansas / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,8,1
+Staphylococcus pseudintermedius,cefovecin,Kansas / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,>8,4
+Staphylococcus pseudintermedius,cefovecin,Kentucky / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,1
+Staphylococcus pseudintermedius,cefovecin,Kentucky / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,39
+Staphylococcus pseudintermedius,cefovecin,Kentucky / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,14
+Staphylococcus pseudintermedius,cefovecin,Kentucky / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,3
+Staphylococcus pseudintermedius,cefovecin,Kentucky / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,1,3
+Staphylococcus pseudintermedius,cefovecin,Kentucky / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,2,2
+Staphylococcus pseudintermedius,cefovecin,Kentucky / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,4,3
+Staphylococcus pseudintermedius,cefovecin,Kentucky / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,>8,20
+Staphylococcus pseudintermedius,cefovecin,Kentucky / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,16
+Staphylococcus pseudintermedius,cefovecin,Kentucky / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,8
+Staphylococcus pseudintermedius,cefovecin,Kentucky / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,1,1
+Staphylococcus pseudintermedius,cefovecin,Kentucky / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,2,5
+Staphylococcus pseudintermedius,cefovecin,Kentucky / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,4,3
+Staphylococcus pseudintermedius,cefovecin,Kentucky / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,8,2
+Staphylococcus pseudintermedius,cefovecin,Kentucky / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,>8,10
+Staphylococcus pseudintermedius,cefovecin,Kentucky / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,1
+Staphylococcus pseudintermedius,cefovecin,Kentucky / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,24
+Staphylococcus pseudintermedius,cefovecin,Kentucky / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,13
+Staphylococcus pseudintermedius,cefovecin,Kentucky / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,2
+Staphylococcus pseudintermedius,cefovecin,Kentucky / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,1,1
+Staphylococcus pseudintermedius,cefovecin,Kentucky / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,2,2
+Staphylococcus pseudintermedius,cefovecin,Kentucky / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,4,2
+Staphylococcus pseudintermedius,cefovecin,Kentucky / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,8,1
+Staphylococcus pseudintermedius,cefovecin,Kentucky / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,>8,9
+Staphylococcus pseudintermedius,cefovecin,Kentucky / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,2
+Staphylococcus pseudintermedius,cefovecin,Kentucky / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,12
+Staphylococcus pseudintermedius,cefovecin,Kentucky / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,5
+Staphylococcus pseudintermedius,cefovecin,Kentucky / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,1
+Staphylococcus pseudintermedius,cefovecin,Kentucky / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,1,1
+Staphylococcus pseudintermedius,cefovecin,Kentucky / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,2,1
+Staphylococcus pseudintermedius,cefovecin,Kentucky / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,8,3
+Staphylococcus pseudintermedius,cefovecin,Kentucky / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,>8,2
+Staphylococcus pseudintermedius,cefovecin,Louisiana / NAHLN,2023,0.125 0.25 0.5 1 2 4 8,<=0.125,2
+Staphylococcus pseudintermedius,cefovecin,Louisiana / NAHLN,2023,0.125 0.25 0.5 1 2 4 8,0.25,13
+Staphylococcus pseudintermedius,cefovecin,Louisiana / NAHLN,2023,0.125 0.25 0.5 1 2 4 8,0.5,1
+Staphylococcus pseudintermedius,cefovecin,Louisiana / NAHLN,2023,0.125 0.25 0.5 1 2 4 8,1,3
+Staphylococcus pseudintermedius,cefovecin,Louisiana / NAHLN,2023,0.125 0.25 0.5 1 2 4 8,2,1
+Staphylococcus pseudintermedius,cefovecin,Louisiana / NAHLN,2023,0.125 0.25 0.5 1 2 4 8,4,7
+Staphylococcus pseudintermedius,cefovecin,Louisiana / NAHLN,2023,0.125 0.25 0.5 1 2 4 8,8,5
+Staphylococcus pseudintermedius,cefovecin,Louisiana / NAHLN,2023,0.125 0.25 0.5 1 2 4 8,>8,19
+Staphylococcus pseudintermedius,cefovecin,Louisiana / NAHLN,2024,0.125 0.25 0.5 1 2 4 8,<=0.125,1
+Staphylococcus pseudintermedius,cefovecin,Louisiana / NAHLN,2024,0.125 0.25 0.5 1 2 4 8,0.5,1
+Staphylococcus pseudintermedius,cefovecin,Louisiana / NAHLN,2024,0.125 0.25 0.5 1 2 4 8,1,4
+Staphylococcus pseudintermedius,cefovecin,Louisiana / NAHLN,2024,0.125 0.25 0.5 1 2 4 8,2,4
+Staphylococcus pseudintermedius,cefovecin,Louisiana / NAHLN,2024,0.125 0.25 0.5 1 2 4 8,4,5
+Staphylococcus pseudintermedius,cefovecin,Louisiana / NAHLN,2024,0.125 0.25 0.5 1 2 4 8,8,6
+Staphylococcus pseudintermedius,cefovecin,Louisiana / NAHLN,2024,0.125 0.25 0.5 1 2 4 8,>8,40
+Staphylococcus pseudintermedius,cefovecin,Michigan / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,1
+Staphylococcus pseudintermedius,cefovecin,Michigan / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,14
+Staphylococcus pseudintermedius,cefovecin,Michigan / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,9
+Staphylococcus pseudintermedius,cefovecin,Michigan / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,1
+Staphylococcus pseudintermedius,cefovecin,Michigan / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,1,1
+Staphylococcus pseudintermedius,cefovecin,Michigan / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,2,2
+Staphylococcus pseudintermedius,cefovecin,Michigan / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,4,2
+Staphylococcus pseudintermedius,cefovecin,Michigan / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,8,4
+Staphylococcus pseudintermedius,cefovecin,Michigan / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,>8,4
+Staphylococcus pseudintermedius,cefovecin,Michigan / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,16
+Staphylococcus pseudintermedius,cefovecin,Michigan / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,10
+Staphylococcus pseudintermedius,cefovecin,Michigan / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,3
+Staphylococcus pseudintermedius,cefovecin,Michigan / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,1,2
+Staphylococcus pseudintermedius,cefovecin,Michigan / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,2,3
+Staphylococcus pseudintermedius,cefovecin,Michigan / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,4,2
+Staphylococcus pseudintermedius,cefovecin,Michigan / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,8,4
+Staphylococcus pseudintermedius,cefovecin,Michigan / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,>8,16
+Staphylococcus pseudintermedius,cefovecin,Michigan / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,<=0.125,17
+Staphylococcus pseudintermedius,cefovecin,Michigan / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,0.25,8
+Staphylococcus pseudintermedius,cefovecin,Michigan / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,0.5,2
+Staphylococcus pseudintermedius,cefovecin,Michigan / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,1,5
+Staphylococcus pseudintermedius,cefovecin,Michigan / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,2,2
+Staphylococcus pseudintermedius,cefovecin,Michigan / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,4,1
+Staphylococcus pseudintermedius,cefovecin,Michigan / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,8,5
+Staphylococcus pseudintermedius,cefovecin,Michigan / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,>8,7
+Staphylococcus pseudintermedius,cefovecin,Michigan / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,<=0.125,18
+Staphylococcus pseudintermedius,cefovecin,Michigan / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,0.25,13
+Staphylococcus pseudintermedius,cefovecin,Michigan / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,0.5,1
+Staphylococcus pseudintermedius,cefovecin,Michigan / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,1,1
+Staphylococcus pseudintermedius,cefovecin,Michigan / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,2,2
+Staphylococcus pseudintermedius,cefovecin,Michigan / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,8,2
+Staphylococcus pseudintermedius,cefovecin,Michigan / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,>8,11
+Staphylococcus pseudintermedius,cefovecin,Mississippi / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,9
+Staphylococcus pseudintermedius,cefovecin,Mississippi / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,28
+Staphylococcus pseudintermedius,cefovecin,Mississippi / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,4
+Staphylococcus pseudintermedius,cefovecin,Mississippi / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,1,8
+Staphylococcus pseudintermedius,cefovecin,Mississippi / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,2,3
+Staphylococcus pseudintermedius,cefovecin,Mississippi / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,4,1
+Staphylococcus pseudintermedius,cefovecin,Mississippi / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,8,4
+Staphylococcus pseudintermedius,cefovecin,Mississippi / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,>8,9
+Staphylococcus pseudintermedius,cefovecin,Mississippi / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,1
+Staphylococcus pseudintermedius,cefovecin,Mississippi / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,5
+Staphylococcus pseudintermedius,cefovecin,Mississippi / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,17
+Staphylococcus pseudintermedius,cefovecin,Mississippi / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,2
+Staphylococcus pseudintermedius,cefovecin,Mississippi / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,1,5
+Staphylococcus pseudintermedius,cefovecin,Mississippi / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,4,3
+Staphylococcus pseudintermedius,cefovecin,Mississippi / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,8,5
+Staphylococcus pseudintermedius,cefovecin,Mississippi / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,>8,20
+Staphylococcus pseudintermedius,cefovecin,Mississippi / Vet-LIRN,2023,0.25 0.5 1 2 4,<=0.25,26
+Staphylococcus pseudintermedius,cefovecin,Mississippi / Vet-LIRN,2023,0.25 0.5 1 2 4,0.5,3
+Staphylococcus pseudintermedius,cefovecin,Mississippi / Vet-LIRN,2023,0.25 0.5 1 2 4,2,3
+Staphylococcus pseudintermedius,cefovecin,Mississippi / Vet-LIRN,2023,0.25 0.5 1 2 4,4,7
+Staphylococcus pseudintermedius,cefovecin,Mississippi / Vet-LIRN,2023,0.25 0.5 1 2 4,>4,9
+Staphylococcus pseudintermedius,cefovecin,Mississippi / Vet-LIRN,2024,0.25 0.5 1 2 4,<=0.25,17
+Staphylococcus pseudintermedius,cefovecin,Mississippi / Vet-LIRN,2024,0.25 0.5 1 2 4,0.5,8
+Staphylococcus pseudintermedius,cefovecin,Mississippi / Vet-LIRN,2024,0.25 0.5 1 2 4,1,3
+Staphylococcus pseudintermedius,cefovecin,Mississippi / Vet-LIRN,2024,0.25 0.5 1 2 4,2,2
+Staphylococcus pseudintermedius,cefovecin,Mississippi / Vet-LIRN,2024,0.25 0.5 1 2 4,4,1
+Staphylococcus pseudintermedius,cefovecin,Mississippi / Vet-LIRN,2024,0.25 0.5 1 2 4,>4,17
+Staphylococcus pseudintermedius,cefovecin,Missouri / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,1
+Staphylococcus pseudintermedius,cefovecin,Missouri / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,6
+Staphylococcus pseudintermedius,cefovecin,Missouri / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,14
+Staphylococcus pseudintermedius,cefovecin,Missouri / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,2
+Staphylococcus pseudintermedius,cefovecin,Missouri / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,1,6
+Staphylococcus pseudintermedius,cefovecin,Missouri / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,2,4
+Staphylococcus pseudintermedius,cefovecin,Missouri / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,4,4
+Staphylococcus pseudintermedius,cefovecin,Missouri / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,8,7
+Staphylococcus pseudintermedius,cefovecin,Missouri / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,>8,20
+Staphylococcus pseudintermedius,cefovecin,Missouri / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,11
+Staphylococcus pseudintermedius,cefovecin,Missouri / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,17
+Staphylococcus pseudintermedius,cefovecin,Missouri / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,3
+Staphylococcus pseudintermedius,cefovecin,Missouri / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,1,5
+Staphylococcus pseudintermedius,cefovecin,Missouri / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,2,1
+Staphylococcus pseudintermedius,cefovecin,Missouri / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,4,3
+Staphylococcus pseudintermedius,cefovecin,Missouri / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,8,4
+Staphylococcus pseudintermedius,cefovecin,Missouri / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,>8,11
+Staphylococcus pseudintermedius,cefovecin,Missouri / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,<=0.125,13
+Staphylococcus pseudintermedius,cefovecin,Missouri / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,0.25,7
+Staphylococcus pseudintermedius,cefovecin,Missouri / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,0.5,4
+Staphylococcus pseudintermedius,cefovecin,Missouri / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,1,4
+Staphylococcus pseudintermedius,cefovecin,Missouri / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,2,5
+Staphylococcus pseudintermedius,cefovecin,Missouri / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,4,3
+Staphylococcus pseudintermedius,cefovecin,Missouri / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,8,3
+Staphylococcus pseudintermedius,cefovecin,Missouri / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,>8,9
+Staphylococcus pseudintermedius,cefovecin,Missouri / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,<=0.125,12
+Staphylococcus pseudintermedius,cefovecin,Missouri / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,0.25,16
+Staphylococcus pseudintermedius,cefovecin,Missouri / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,0.5,2
+Staphylococcus pseudintermedius,cefovecin,Missouri / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,1,1
+Staphylococcus pseudintermedius,cefovecin,Missouri / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,2,2
+Staphylococcus pseudintermedius,cefovecin,Missouri / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,4,3
+Staphylococcus pseudintermedius,cefovecin,Missouri / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,>8,11
+Staphylococcus pseudintermedius,cefovecin,Nebraska / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,45
+Staphylococcus pseudintermedius,cefovecin,Nebraska / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,14
+Staphylococcus pseudintermedius,cefovecin,Nebraska / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,5
+Staphylococcus pseudintermedius,cefovecin,Nebraska / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,1,4
+Staphylococcus pseudintermedius,cefovecin,Nebraska / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,2,5
+Staphylococcus pseudintermedius,cefovecin,Nebraska / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,8,1
+Staphylococcus pseudintermedius,cefovecin,Nebraska / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,>8,21
+Staphylococcus pseudintermedius,cefovecin,Nebraska / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,1
+Staphylococcus pseudintermedius,cefovecin,Nebraska / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,39
+Staphylococcus pseudintermedius,cefovecin,Nebraska / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,20
+Staphylococcus pseudintermedius,cefovecin,Nebraska / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,4
+Staphylococcus pseudintermedius,cefovecin,Nebraska / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,1,3
+Staphylococcus pseudintermedius,cefovecin,Nebraska / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,2,3
+Staphylococcus pseudintermedius,cefovecin,Nebraska / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,4,2
+Staphylococcus pseudintermedius,cefovecin,Nebraska / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,8,2
+Staphylococcus pseudintermedius,cefovecin,Nebraska / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,>8,16
+Staphylococcus pseudintermedius,cefovecin,New York / NAHLN,2023,0.125 0.25 0.5 1 2 4 8,<=0.125,4
+Staphylococcus pseudintermedius,cefovecin,New York / NAHLN,2023,0.125 0.25 0.5 1 2 4 8,0.25,31
+Staphylococcus pseudintermedius,cefovecin,New York / NAHLN,2023,0.125 0.25 0.5 1 2 4 8,0.5,6
+Staphylococcus pseudintermedius,cefovecin,New York / NAHLN,2023,0.125 0.25 0.5 1 2 4 8,1,2
+Staphylococcus pseudintermedius,cefovecin,New York / NAHLN,2023,0.125 0.25 0.5 1 2 4 8,2,3
+Staphylococcus pseudintermedius,cefovecin,New York / NAHLN,2023,0.125 0.25 0.5 1 2 4 8,4,3
+Staphylococcus pseudintermedius,cefovecin,New York / NAHLN,2023,0.125 0.25 0.5 1 2 4 8,8,3
+Staphylococcus pseudintermedius,cefovecin,New York / NAHLN,2023,0.125 0.25 0.5 1 2 4 8,>8,13
+Staphylococcus pseudintermedius,cefovecin,New York / NAHLN,2024,0.125 0.25 0.5 1 2 4 8,<=0.125,4
+Staphylococcus pseudintermedius,cefovecin,New York / NAHLN,2024,0.125 0.25 0.5 1 2 4 8,0.25,54
+Staphylococcus pseudintermedius,cefovecin,New York / NAHLN,2024,0.125 0.25 0.5 1 2 4 8,0.5,6
+Staphylococcus pseudintermedius,cefovecin,New York / NAHLN,2024,0.125 0.25 0.5 1 2 4 8,1,5
+Staphylococcus pseudintermedius,cefovecin,New York / NAHLN,2024,0.125 0.25 0.5 1 2 4 8,2,2
+Staphylococcus pseudintermedius,cefovecin,New York / NAHLN,2024,0.125 0.25 0.5 1 2 4 8,4,2
+Staphylococcus pseudintermedius,cefovecin,New York / NAHLN,2024,0.125 0.25 0.5 1 2 4 8,8,3
+Staphylococcus pseudintermedius,cefovecin,New York / NAHLN,2024,0.125 0.25 0.5 1 2 4 8,>8,13
+Staphylococcus pseudintermedius,cefovecin,New York / Vet-LIRN,2023,0.125 0.25 0.5 1 4 8,0.25,2
+Staphylococcus pseudintermedius,cefovecin,New York / Vet-LIRN,2023,0.125 0.25 0.5 1 4 8,1,1
+Staphylococcus pseudintermedius,cefovecin,New York / Vet-LIRN,2023,0.125 0.25 0.5 1 4 8,4,1
+Staphylococcus pseudintermedius,cefovecin,New York / Vet-LIRN,2023,0.125 0.25 0.5 1 4 8,8,1
+Staphylococcus pseudintermedius,cefovecin,New York / Vet-LIRN,2023,0.125 0.25 0.5 1 4 8,>8,3
+Staphylococcus pseudintermedius,cefovecin,New York / Vet-LIRN,2024,0.125 0.25 0.5 1 4 8,<=0.125,1
+Staphylococcus pseudintermedius,cefovecin,New York / Vet-LIRN,2024,0.125 0.25 0.5 1 4 8,0.25,5
+Staphylococcus pseudintermedius,cefovecin,New York / Vet-LIRN,2024,0.125 0.25 0.5 1 4 8,0.5,1
+Staphylococcus pseudintermedius,cefovecin,New York / Vet-LIRN,2024,0.125 0.25 0.5 1 4 8,4,1
+Staphylococcus pseudintermedius,cefovecin,New York / Vet-LIRN,2024,0.125 0.25 0.5 1 4 8,8,1
+Staphylococcus pseudintermedius,cefovecin,New York / Vet-LIRN,2024,0.125 0.25 0.5 1 4 8,>8,2
+Staphylococcus pseudintermedius,cefovecin,North Carolina / NAHLN,2023,0.125 0.25 1 2 8,<=0.125,8
+Staphylococcus pseudintermedius,cefovecin,North Carolina / NAHLN,2023,0.125 0.25 1 2 8,0.25,3
+Staphylococcus pseudintermedius,cefovecin,North Carolina / NAHLN,2023,0.125 0.25 1 2 8,1,2
+Staphylococcus pseudintermedius,cefovecin,North Carolina / NAHLN,2023,0.125 0.25 1 2 8,2,2
+Staphylococcus pseudintermedius,cefovecin,North Carolina / NAHLN,2023,0.125 0.25 1 2 8,8,2
+Staphylococcus pseudintermedius,cefovecin,North Carolina / NAHLN,2023,0.125 0.25 1 2 8,>8,4
+Staphylococcus pseudintermedius,cefovecin,North Carolina / NAHLN,2024,0.125 0.25 1 2 8,<=0.125,1
+Staphylococcus pseudintermedius,cefovecin,North Carolina / NAHLN,2024,0.125 0.25 1 2 8,0.25,1
+Staphylococcus pseudintermedius,cefovecin,North Carolina / NAHLN,2024,0.125 0.25 1 2 8,1,1
+Staphylococcus pseudintermedius,cefovecin,North Carolina / NAHLN,2024,0.125 0.25 1 2 8,>8,2
+Staphylococcus pseudintermedius,cefovecin,North Carolina / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,1
+Staphylococcus pseudintermedius,cefovecin,North Carolina / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,19
+Staphylococcus pseudintermedius,cefovecin,North Carolina / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,23
+Staphylococcus pseudintermedius,cefovecin,North Carolina / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,1,6
+Staphylococcus pseudintermedius,cefovecin,North Carolina / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,2,9
+Staphylococcus pseudintermedius,cefovecin,North Carolina / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,4,5
+Staphylococcus pseudintermedius,cefovecin,North Carolina / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,8,8
+Staphylococcus pseudintermedius,cefovecin,North Carolina / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,>8,22
+Staphylococcus pseudintermedius,cefovecin,North Carolina / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,2
+Staphylococcus pseudintermedius,cefovecin,North Carolina / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,7
+Staphylococcus pseudintermedius,cefovecin,North Carolina / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,18
+Staphylococcus pseudintermedius,cefovecin,North Carolina / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,2
+Staphylococcus pseudintermedius,cefovecin,North Carolina / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,1,9
+Staphylococcus pseudintermedius,cefovecin,North Carolina / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,2,3
+Staphylococcus pseudintermedius,cefovecin,North Carolina / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,4,3
+Staphylococcus pseudintermedius,cefovecin,North Carolina / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,8,7
+Staphylococcus pseudintermedius,cefovecin,North Carolina / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,>8,14
+Staphylococcus pseudintermedius,cefovecin,North Dakota / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,19
+Staphylococcus pseudintermedius,cefovecin,North Dakota / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,25
+Staphylococcus pseudintermedius,cefovecin,North Dakota / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,1
+Staphylococcus pseudintermedius,cefovecin,North Dakota / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,1,6
+Staphylococcus pseudintermedius,cefovecin,North Dakota / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,2,2
+Staphylococcus pseudintermedius,cefovecin,North Dakota / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,8,4
+Staphylococcus pseudintermedius,cefovecin,North Dakota / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,>8,8
+Staphylococcus pseudintermedius,cefovecin,North Dakota / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,1
+Staphylococcus pseudintermedius,cefovecin,North Dakota / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,17
+Staphylococcus pseudintermedius,cefovecin,North Dakota / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,24
+Staphylococcus pseudintermedius,cefovecin,North Dakota / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,2
+Staphylococcus pseudintermedius,cefovecin,North Dakota / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,1,2
+Staphylococcus pseudintermedius,cefovecin,North Dakota / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,2,3
+Staphylococcus pseudintermedius,cefovecin,North Dakota / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,4,6
+Staphylococcus pseudintermedius,cefovecin,North Dakota / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,8,1
+Staphylococcus pseudintermedius,cefovecin,North Dakota / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,>8,9
+Staphylococcus pseudintermedius,cefovecin,North Dakota / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,<=0.125,6
+Staphylococcus pseudintermedius,cefovecin,North Dakota / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,0.25,12
+Staphylococcus pseudintermedius,cefovecin,North Dakota / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,0.5,2
+Staphylococcus pseudintermedius,cefovecin,North Dakota / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,1,1
+Staphylococcus pseudintermedius,cefovecin,North Dakota / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,4,1
+Staphylococcus pseudintermedius,cefovecin,North Dakota / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,8,2
+Staphylococcus pseudintermedius,cefovecin,North Dakota / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,>8,6
+Staphylococcus pseudintermedius,cefovecin,North Dakota / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,<=0.125,2
+Staphylococcus pseudintermedius,cefovecin,North Dakota / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,0.25,6
+Staphylococcus pseudintermedius,cefovecin,North Dakota / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,1,4
+Staphylococcus pseudintermedius,cefovecin,North Dakota / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,2,1
+Staphylococcus pseudintermedius,cefovecin,North Dakota / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,4,1
+Staphylococcus pseudintermedius,cefovecin,North Dakota / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,8,2
+Staphylococcus pseudintermedius,cefovecin,North Dakota / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,>8,6
+Staphylococcus pseudintermedius,cefovecin,Ohio / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,<=0.125,24
+Staphylococcus pseudintermedius,cefovecin,Ohio / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,0.25,6
+Staphylococcus pseudintermedius,cefovecin,Ohio / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,0.5,1
+Staphylococcus pseudintermedius,cefovecin,Ohio / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,1,3
+Staphylococcus pseudintermedius,cefovecin,Ohio / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,2,5
+Staphylococcus pseudintermedius,cefovecin,Ohio / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,4,1
+Staphylococcus pseudintermedius,cefovecin,Ohio / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,8,2
+Staphylococcus pseudintermedius,cefovecin,Ohio / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,>8,6
+Staphylococcus pseudintermedius,cefovecin,Ohio / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,<=0.125,17
+Staphylococcus pseudintermedius,cefovecin,Ohio / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,0.25,9
+Staphylococcus pseudintermedius,cefovecin,Ohio / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,0.5,1
+Staphylococcus pseudintermedius,cefovecin,Ohio / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,1,3
+Staphylococcus pseudintermedius,cefovecin,Ohio / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,2,4
+Staphylococcus pseudintermedius,cefovecin,Ohio / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,4,6
+Staphylococcus pseudintermedius,cefovecin,Ohio / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,8,2
+Staphylococcus pseudintermedius,cefovecin,Ohio / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,>8,6
+Staphylococcus pseudintermedius,cefovecin,Oklahoma / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,5
+Staphylococcus pseudintermedius,cefovecin,Oklahoma / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,21
+Staphylococcus pseudintermedius,cefovecin,Oklahoma / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,2,1
+Staphylococcus pseudintermedius,cefovecin,Oklahoma / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,8,2
+Staphylococcus pseudintermedius,cefovecin,Oklahoma / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,>8,10
+Staphylococcus pseudintermedius,cefovecin,Oklahoma / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,1
+Staphylococcus pseudintermedius,cefovecin,Oklahoma / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,9
+Staphylococcus pseudintermedius,cefovecin,Oklahoma / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,32
+Staphylococcus pseudintermedius,cefovecin,Oklahoma / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,3
+Staphylococcus pseudintermedius,cefovecin,Oklahoma / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,1,2
+Staphylococcus pseudintermedius,cefovecin,Oklahoma / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,2,6
+Staphylococcus pseudintermedius,cefovecin,Oklahoma / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,4,1
+Staphylococcus pseudintermedius,cefovecin,Oklahoma / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,8,1
+Staphylococcus pseudintermedius,cefovecin,Oklahoma / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,>8,10
+Staphylococcus pseudintermedius,cefovecin,Oklahoma / Vet-LIRN,2023,0.25 0.5 1 2 4 8,<=0.25,33
+Staphylococcus pseudintermedius,cefovecin,Oklahoma / Vet-LIRN,2023,0.25 0.5 1 2 4 8,2,2
+Staphylococcus pseudintermedius,cefovecin,Oklahoma / Vet-LIRN,2023,0.25 0.5 1 2 4 8,8,5
+Staphylococcus pseudintermedius,cefovecin,Oklahoma / Vet-LIRN,2023,0.25 0.5 1 2 4 8,>8,8
+Staphylococcus pseudintermedius,cefovecin,Oklahoma / Vet-LIRN,2024,0.25 0.5 1 2 4 8,<=0.25,32
+Staphylococcus pseudintermedius,cefovecin,Oklahoma / Vet-LIRN,2024,0.25 0.5 1 2 4 8,0.5,2
+Staphylococcus pseudintermedius,cefovecin,Oklahoma / Vet-LIRN,2024,0.25 0.5 1 2 4 8,1,1
+Staphylococcus pseudintermedius,cefovecin,Oklahoma / Vet-LIRN,2024,0.25 0.5 1 2 4 8,4,4
+Staphylococcus pseudintermedius,cefovecin,Oklahoma / Vet-LIRN,2024,0.25 0.5 1 2 4 8,>8,8
+Staphylococcus pseudintermedius,cefovecin,Pennsylvania / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,1
+Staphylococcus pseudintermedius,cefovecin,Pennsylvania / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,26
+Staphylococcus pseudintermedius,cefovecin,Pennsylvania / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,3
+Staphylococcus pseudintermedius,cefovecin,Pennsylvania / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,1,2
+Staphylococcus pseudintermedius,cefovecin,Pennsylvania / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,2,2
+Staphylococcus pseudintermedius,cefovecin,Pennsylvania / Vet-LIRN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,>8,16
+Staphylococcus pseudintermedius,cefovecin,Pennsylvania / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,1
+Staphylococcus pseudintermedius,cefovecin,Pennsylvania / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,4
+Staphylococcus pseudintermedius,cefovecin,Pennsylvania / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,14
+Staphylococcus pseudintermedius,cefovecin,Pennsylvania / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,3
+Staphylococcus pseudintermedius,cefovecin,Pennsylvania / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,1,4
+Staphylococcus pseudintermedius,cefovecin,Pennsylvania / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,2,2
+Staphylococcus pseudintermedius,cefovecin,Pennsylvania / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,4,1
+Staphylococcus pseudintermedius,cefovecin,Pennsylvania / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,8,3
+Staphylococcus pseudintermedius,cefovecin,Pennsylvania / Vet-LIRN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,>8,16
+Staphylococcus pseudintermedius,cefovecin,Texas / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,<=0.0625,1
+Staphylococcus pseudintermedius,cefovecin,Texas / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,34
+Staphylococcus pseudintermedius,cefovecin,Texas / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,3
+Staphylococcus pseudintermedius,cefovecin,Texas / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,2
+Staphylococcus pseudintermedius,cefovecin,Texas / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,1,2
+Staphylococcus pseudintermedius,cefovecin,Texas / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,2,4
+Staphylococcus pseudintermedius,cefovecin,Texas / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,4,4
+Staphylococcus pseudintermedius,cefovecin,Texas / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,8,1
+Staphylococcus pseudintermedius,cefovecin,Texas / NAHLN,2023,0.0625 0.125 0.25 0.5 1 2 4 8,>8,16
+Staphylococcus pseudintermedius,cefovecin,Texas / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.125,27
+Staphylococcus pseudintermedius,cefovecin,Texas / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.25,11
+Staphylococcus pseudintermedius,cefovecin,Texas / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,0.5,2
+Staphylococcus pseudintermedius,cefovecin,Texas / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,1,3
+Staphylococcus pseudintermedius,cefovecin,Texas / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,2,2
+Staphylococcus pseudintermedius,cefovecin,Texas / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,4,4
+Staphylococcus pseudintermedius,cefovecin,Texas / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,8,3
+Staphylococcus pseudintermedius,cefovecin,Texas / NAHLN,2024,0.0625 0.125 0.25 0.5 1 2 4 8,>8,20
+Staphylococcus pseudintermedius,cefovecin,Texas / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,<=0.125,17
+Staphylococcus pseudintermedius,cefovecin,Texas / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,0.25,9
+Staphylococcus pseudintermedius,cefovecin,Texas / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,0.5,1
+Staphylococcus pseudintermedius,cefovecin,Texas / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,1,2
+Staphylococcus pseudintermedius,cefovecin,Texas / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,2,2
+Staphylococcus pseudintermedius,cefovecin,Texas / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,4,1
+Staphylococcus pseudintermedius,cefovecin,Texas / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,8,4
+Staphylococcus pseudintermedius,cefovecin,Texas / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,>8,12
+Staphylococcus pseudintermedius,cefovecin,Texas / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,<=0.125,14
+Staphylococcus pseudintermedius,cefovecin,Texas / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,0.25,10
+Staphylococcus pseudintermedius,cefovecin,Texas / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,0.5,1
+Staphylococcus pseudintermedius,cefovecin,Texas / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,1,1
+Staphylococcus pseudintermedius,cefovecin,Texas / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,2,1
+Staphylococcus pseudintermedius,cefovecin,Texas / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,4,2
+Staphylococcus pseudintermedius,cefovecin,Texas / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,>8,19
+Staphylococcus pseudintermedius,cefovecin,Virginia / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,0.25,17
+Staphylococcus pseudintermedius,cefovecin,Virginia / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,0.5,2
+Staphylococcus pseudintermedius,cefovecin,Virginia / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,1,1
+Staphylococcus pseudintermedius,cefovecin,Virginia / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,2,1
+Staphylococcus pseudintermedius,cefovecin,Virginia / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,4,2
+Staphylococcus pseudintermedius,cefovecin,Virginia / Vet-LIRN,2023,0.125 0.25 0.5 1 2 4 8,>8,3
+Staphylococcus pseudintermedius,cefovecin,Virginia / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,<=0.125,3
+Staphylococcus pseudintermedius,cefovecin,Virginia / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,0.25,5
+Staphylococcus pseudintermedius,cefovecin,Virginia / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,4,1
+Staphylococcus pseudintermedius,cefovecin,Virginia / Vet-LIRN,2024,0.125 0.25 0.5 1 2 4 8,8,1
+Staphylococcus pseudintermedius,cefovecin,Washington / NAHLN,2023,0.125 0.25 2 4 8,<=0.125,4
+Staphylococcus pseudintermedius,cefovecin,Washington / NAHLN,2023,0.125 0.25 2 4 8,0.25,2
+Staphylococcus pseudintermedius,cefovecin,Washington / NAHLN,2023,0.125 0.25 2 4 8,4,1
+Staphylococcus pseudintermedius,cefovecin,Washington / NAHLN,2023,0.125 0.25 2 4 8,8,1
+Staphylococcus pseudintermedius,cefovecin,Washington / NAHLN,2023,0.125 0.25 2 4 8,>8,5
+Staphylococcus pseudintermedius,cefovecin,Washington / NAHLN,2024,0.125 0.25 2 4 8,<=0.125,2
+Staphylococcus pseudintermedius,cefovecin,Washington / NAHLN,2024,0.125 0.25 2 4 8,2,1
+Staphylococcus pseudintermedius,cefovecin,Washington / NAHLN,2024,0.125 0.25 2 4 8,>8,2
+Staphylococcus pseudintermedius,cefovecin,Washington / Vet-LIRN,2023,0.0625 0.125 0.25 1 2 4 8,<=0.0625,1
+Staphylococcus pseudintermedius,cefovecin,Washington / Vet-LIRN,2023,0.0625 0.125 0.25 1 2 4 8,0.125,13
+Staphylococcus pseudintermedius,cefovecin,Washington / Vet-LIRN,2023,0.0625 0.125 0.25 1 2 4 8,0.25,10
+Staphylococcus pseudintermedius,cefovecin,Washington / Vet-LIRN,2023,0.0625 0.125 0.25 1 2 4 8,1,3
+Staphylococcus pseudintermedius,cefovecin,Washington / Vet-LIRN,2023,0.0625 0.125 0.25 1 2 4 8,2,3
+Staphylococcus pseudintermedius,cefovecin,Washington / Vet-LIRN,2023,0.0625 0.125 0.25 1 2 4 8,4,2
+Staphylococcus pseudintermedius,cefovecin,Washington / Vet-LIRN,2023,0.0625 0.125 0.25 1 2 4 8,>8,8
+Staphylococcus pseudintermedius,cefovecin,Washington / Vet-LIRN,2024,0.0625 0.125 0.25 1 2 4 8,<=0.0625,1
+Staphylococcus pseudintermedius,cefovecin,Washington / Vet-LIRN,2024,0.0625 0.125 0.25 1 2 4 8,1,1
+Staphylococcus pseudintermedius,cefovecin,Washington / Vet-LIRN,2024,0.0625 0.125 0.25 1 2 4 8,2,1
+Staphylococcus pseudintermedius,cefovecin,Washington / Vet-LIRN,2024,0.0625 0.125 0.25 1 2 4 8,4,1
+Staphylococcus pseudintermedius,cefovecin,Washington / Vet-LIRN,2024,0.0625 0.125 0.25 1 2 4 8,8,2
+Staphylococcus pseudintermedius,cefovecin,Washington / Vet-LIRN,2024,0.0625 0.125 0.25 1 2 4 8,>8,7

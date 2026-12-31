@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this version when using micsurv for adjusted analysis of MIC measurements."
+title: "micsurv: Multivariable Regression for Minimum Inhibitory Concentrations"
+type: software
+authors:
+  - family-names: Kochanowski
+    given-names: Maciej
+    affiliation: "National Veterinary Research Institute, Puławy, Poland"
+    email: maciej.kochanowski@piwet.pulawy.pl
+    orcid: "https://orcid.org/0000-0002-9982-3028"
+version: 0.7.0
+repository-code: "https://github.com/maciejkochanowski/micsurv"
+license: MIT
+keywords:
+  - minimum inhibitory concentration
+  - interval censoring
+  - multivariable regression
+  - veterinary surveillance

@@ -1,0 +1,190 @@
+%\VignetteIndexEntry{The examples of the article, step by step}
+%\VignetteEngine{utils::Sweave}
+%\VignetteEncoding{UTF-8}
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=22mm]{geometry}
+\usepackage{lmodern,Sweave}
+\RecustomVerbatimEnvironment{Sinput}{Verbatim}{fontshape=sl,fontsize=\footnotesize}
+\RecustomVerbatimEnvironment{Soutput}{Verbatim}{fontsize=\footnotesize}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\SweaveOpts{concordance=FALSE,keep.source=TRUE}
+\section*{The examples of the article, step by step}
+The article that describes micsurv prints one report, for erythromycin in
+\textit{Staphylococcus pseudintermedius} from dogs. This vignette runs it from
+the first line to the printed result, shows the functions behind it, and adds
+two more comparisons: tetracycline in \textit{Enterococcus faecalis} from pigs
+and cefovecin in \textit{S. pseudintermedius}. The MICs come with the package as
+numbers of isolates: one row is one MIC in one laboratory and one year. To run a
+comparison on your own data, put the name of your file in place of ours.
+
+\subsection*{Read the numbers of isolates}
+<<file>>=
+library(micsurv)
+counts <- read.csv(system.file("extdata", "narms_efaecalis_pigs_tetracycline_2017_2019.csv",
+                               package = "micsurv"))
+counts[c("year", "plate", "reading", "n")]
+@
+This is the file for the pigs. The column \texttt{plate} lists the
+concentrations of the plate in mg/L, \texttt{reading} is the MIC as it was
+recorded and \texttt{n} the number of isolates with it. Three short functions
+prepare such a file for the package.
+<<read>>=
+seed <- 20261223L
+read_counts <- function(file) {
+    x <- read.csv(system.file("extdata", file, package = "micsurv"),
+                  colClasses = c(reading = "character", plate = "character"))
+    x$year <- factor(x$year)
+    if (!is.null(x$laboratory)) x$laboratory <- factor(x$laboratory, unique(x$laboratory))
+    x[rep(seq_len(nrow(x)), x$n), names(x) != "n"]
+}
+plates_of <- function(d) lapply(setNames(nm = unique(d$plate)),
+                                function(s) as.numeric(strsplit(s, " ")[[1]]))
+show_wide <- function(x) {
+    lines <- capture.output(print(x))
+    writeLines(unlist(lapply(lines, function(l) if (nchar(l) > 90) strwrap(l, 90, exdent = 2)
+                                                else l)))
+}
+@
+\texttt{read\_counts()} repeats each row as many times as it has isolates, so
+the result has one row per isolate, like the file that a laboratory keeps. A
+file that already has one row per isolate needs only the two lines that make
+\texttt{year} and \texttt{laboratory} factors. \texttt{plates\_of()} turns the
+column \texttt{plate} into the list that \texttt{import\_mic\_table()} asks
+for. \texttt{show\_wide()} prints a result and breaks the lines that are longer
+than this page; at the console the name of the result alone prints the same.
+
+\subsection*{1. A change that the category does not show: erythromycin in dogs}
+<<ery-data>>=
+d <- read_counts("fda_dogs_spseud_erythromycin_2019_2020.csv")
+c(isolates = nrow(d), laboratories = nlevels(d$laboratory), plates = length(unique(d$plate)))
+@
+These are the erythromycin MICs of \textit{S. pseudintermedius} in 2019 and
+2020. Every laboratory has its own plate, and the two years are compared within
+laboratories. In these data isolates with an MIC above 4 mg/L are recorded as R;
+this concentration is given as \texttt{breakpoint}. Two calls give the report
+that the article prints.
+<<ery-report-in-two-calls>>=
+tab <- import_mic_table(d, plates_of(d), value = "reading", panel = "plate",
+                        laboratory = "laboratory", default_unit = "mg/L")
+mic_compare(tab$data, "year", laboratory = "laboratory", breakpoint = 4, seed = 1)
+@
+
+The functions behind the report can be called one by one. In this block the
+isolate is the unit; the next one takes the laboratory.
+<<ery>>=
+scan <- mic_cutoff_scan(tab$data$bounds, tab$data$year, breakpoint = 4,
+                        strata = tab$data$laboratory, n_perm = 99999L, seed = seed)
+pair <- data.frame(year = factor(levels(d$year), levels(d$year)),
+                   laboratory = d$laboratory[1])
+dist <- mic_distribution_report(tab, bounds ~ year + laboratory, pair,
+                                "Staphylococcus pseudintermedius", "erythromycin",
+                                strata = "laboratory", aft = FALSE,
+                                organism_col = "organism", antibiotic_col = "antibiotic")
+cat0 <- mic_category_check(dist, list("S or R at 4 mg/L" = 4), n_boot = 0L,
+                           n_perm = 99999L, seed = seed)
+fit  <- fit_micsurv(bounds ~ year + laboratory, tab$data, cluster = "laboratory")
+lad  <- mic_information_ladder(fit, pair, cat0, uncertainty = "model")
+scan
+lad
+@
+The scan finds the change at 0.25 mg/L, four dilutions below the breakpoint, and
+none at the breakpoint itself. The last result gives the number of isolates that
+shows this change with 80\% power from the MICs and from the categories, and its
+last lines are the sentence for a report.
+
+With \texttt{cluster}, \texttt{mic\_category\_check()} makes the same two
+comparisons with the laboratory as the unit.
+<<ery-laboratories>>=
+cat1 <- mic_category_check(dist, list("S or R at 4 mg/L" = 4), cluster = "laboratory",
+                           n_boot = 0L, n_perm = 99999L, seed = seed)
+rbind(isolates_as_units     = unlist(cat0$table[c("p_readings", "p_categories")]),
+      laboratories_as_units = unlist(cat1$table[c("p_readings", "p_categories")]))
+@
+
+Called with a fitted model, \texttt{mic\_identification\_report()} reads from
+the MICs of that model whether they fix the ratio of the two MIC50. The model
+holds the laboratory equal, so the MIC50 are taken within each laboratory.
+<<ery-report>>=
+rep <- mic_identification_report(fit, pair, group = "year",
+                                 uncertainty = "cluster_cr2")
+writeLines(strwrap(c(rep$table$reason, rep$table$sentence), 78))
+@
+
+\subsection*{2. Both MIC50 above the tested range: tetracycline in pigs}
+The plate ends at 32 mg/L and most isolates of every year grew at that
+concentration, so the MIC50 of \textit{E. faecalis} is \texttt{>32} in each
+year. The comparison of 2018 with 2017 takes four calls after the import.
+<<pigs>>=
+pigs <- read_counts("narms_efaecalis_pigs_tetracycline_2017_2019.csv")
+d   <- droplevels(pigs[pigs$year %in% c("2017", "2018"), ])
+tab <- import_mic_table(d, plates_of(d), value = "reading", panel = "plate",
+                        default_unit = "mg/L")
+pair   <- data.frame(year = factor(levels(d$year), levels(d$year)))
+fit    <- fit_micsurv(bounds ~ year, tab$data)
+lim    <- mic_quantile_bound_ci(tab$data$bounds, probs = 0.5, group = tab$data$year,
+                                reference = "2017", comparison = "2018",
+                                n_boot = 2000L, seed = seed)
+report <- mic_identification_report(fit, pair, uncertainty = "model", bounds = lim)
+scan   <- mic_cutoff_scan(tab$data$bounds, tab$data$year, n_perm = 99999L,
+                          seed = seed)
+show_wide(report)
+scan
+@
+The report gives no ratio, because both MIC50 lie above the highest tested
+concentration, and points to the scan. The scan compares the percentage of
+isolates with an MIC above each tested concentration and gives one p value for
+all of them. The same two calls compare 2019 with 2018.
+<<pigs-2019>>=
+d   <- droplevels(pigs[pigs$year %in% c("2018", "2019"), ])
+tab <- import_mic_table(d, plates_of(d), value = "reading", panel = "plate",
+                        default_unit = "mg/L")
+mic_cutoff_scan(tab$data$bounds, tab$data$year, n_perm = 99999L, seed = seed)
+@
+
+\subsection*{3. Isolates from several laboratories: cefovecin in dogs}
+<<cef-data>>=
+d <- read_counts("fda_dogs_spseud_cefovecin_2023_2024.csv")
+c(isolates = nrow(d), laboratories = nlevels(d$laboratory), plates = length(unique(d$plate)))
+@
+These are the cefovecin MICs of the same species in 2023 and 2024.
+<<cef>>=
+tab  <- import_mic_table(d, plates_of(d), value = "reading", panel = "plate",
+                         default_unit = "mg/L")
+scan <- mic_cutoff_scan(tab$data$bounds, tab$data$year, strata = tab$data$laboratory,
+                        n_perm = 99999L, seed = seed)
+fit  <- fit_micsurv(bounds ~ year + laboratory, tab$data, cluster = "laboratory")
+pair <- data.frame(year = factor(levels(d$year), levels(d$year)),
+                   laboratory = factor(levels(d$laboratory)[1], levels(d$laboratory)))
+ci   <- cluster_contrast(fit, pair, group = "year",
+                         uncertainty = c("model", "cluster_cr2"))
+rep  <- mic_identification_report(fit, pair, group = "year",
+                                  uncertainty = "cluster_cr2")
+scan
+print(ci$table[c("ratio", "conf.low", "conf.high", "method", "df", "n_clusters")],
+      digits = 3, row.names = FALSE)
+writeLines(strwrap(rep$table$sentence, 78))
+@
+\texttt{cluster\_contrast()} gives the ratio of MICs with two intervals. In the
+first every isolate counts as an independent observation; in the second the
+laboratory is the unit. The sentence for the report uses the second.
+
+\subsection*{The data}
+The counts for pigs come from the cecal isolates of the National Antimicrobial
+Resistance Monitoring System, and the counts for dogs from the Animal Pathogen
+AMR Data of the US Food and Drug Administration (Vet-LIRN and NAHLN
+laboratories). The source for dogs records the state and the network of each
+isolate, and one state in one network is counted as a laboratory. It records
+MICs, not plates: the plate of a laboratory is taken as the concentrations found
+among its MICs of the two years. The file
+\texttt{article\_examples\_source.md} in the folder \texttt{extdata} of the
+package gives the addresses of the sources and the rules by which the files
+were made.
+
+A permutation p value depends on the order of the rows, because the
+permutations are drawn at random. The article analyses the isolates in the
+order of these files, so the p values printed here are those of the article.
+\end{document}

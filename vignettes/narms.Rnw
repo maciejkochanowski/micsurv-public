@@ -1,0 +1,149 @@
+%\VignetteIndexEntry{Gentamicin MIC in E. coli from NARMS retail meats}
+%\VignetteEngine{utils::Sweave}
+%\VignetteEncoding{UTF-8}
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=23mm]{geometry}
+\usepackage{booktabs,tabularx,xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{Sweave}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.2}
+\definecolor{ink}{HTML}{183B4B}
+\newcommand{\sectiontitle}[1]{\par\medskip{\Large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\kicker}[1]{{\small\sffamily\color{ink}#1}\par}
+\begin{document}
+\SweaveOpts{concordance=FALSE,keep.source=TRUE}
+<<setup,echo=FALSE,results=hide>>=
+library(micsurv)
+invisible(capture.output(source(system.file("examples", "narms_analysis.R",
+                                            package = "micsurv", mustWork = TRUE),
+                                local = TRUE)))
+fmt <- function(x, k = 2L) formatC(x, digits = k, format = "f", decimal.mark = ".")
+interval <- function(a,b,k=2L) paste0(fmt(a,k), "--", fmt(b,k))
+products <- c(GB="Ground beef", PC="Pork chops")
+@
+\kicker{micsurv \Sexpr{as.character(packageVersion("micsurv"))} \enspace | \enspace Single-year example}
+{\LARGE\bfseries Gentamicin MIC in \textit{Escherichia coli}}\par
+{\large Two retail meat products in the United States, 2014}\par
+\medskip
+We compare gentamicin MIC in isolates from pork chops and ground beef. The log-logistic model estimates a pork-to-beef median MIC ratio of \textbf{\Sexpr{fmt(effects$fold_change)}} (95\% CI \Sexpr{interval(effects$conf.low,effects$conf.high)}). We check the tested range of the plates, the recorded MICs and how much the result depends on the assumed distribution.
+
+\sectiontitle{How the cohort was selected}
+FDA's \texttt{Retail\_Meats} worksheet contained 16,340 records collected in 2014. Among 960 \textit{Escherichia} records for these products (480 per product), 550 samples did not yield an isolate. The remaining \Sexpr{sum(cohort$n)} records were culture-positive \textit{E. coli} with gentamicin measurements on CMV3AGNF. Each had a distinct isolate and sample identifier.
+
+GB covers 203 ground beef samples and two labelled beef burgers. The worksheet uses PC for 205 pork chops, whereas the dictionary uses PK. We confirmed the worksheet code against the \texttt{CUTS} field and the FDA report.
+
+\sectiontitle{Counts used to reproduce the analysis}
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Product & $\leq 0.25$ & $0.5$ & $1$ & $2$ & $>16$ & Total\\
+\midrule
+<<counts,echo=FALSE,results=tex>>=
+for (code in names(products)) {
+    n <- narms_counts$n[narms_counts$product_code == code]
+    cat(paste(c(products[[code]], n, sum(n)), collapse = " & "), "\\\\\n")
+}
+@
+\bottomrule
+\end{tabular}
+\end{center}
+All concentrations are in mg/L. The panel also tested 4, 8 and 16 mg/L. Neither group had an unqualified reading at these concentrations. A reading above 16 indicates growth at the highest concentration. Percentages calculated from these counts reproduce both rows in FDA Table 62a to one decimal place.
+
+\sectiontitle{From MICs to a model}
+On this grid, a reading of 1 represents $(0.5,1]$ mg/L, $\leq 0.25$ represents $(0,0.25]$, and $>16$ represents $(16,\infty)$. Each of the ten cells contributes according to its isolate count. The importer retains the source operator and applies FDA's convention. Concentrations in $\mu$g/mL and mg/L are numerically equal.
+
+\newpage
+\kicker{Results \enspace | \enspace Primary model and Turnbull estimate}
+\sectiontitle{MIC50 and MIC90}
+MIC50 and MIC90 are the 50th and 90th percentiles within each group. The primary model assumes a common log-logistic shape. Delta-method 95\% intervals assume independent isolates. Farm and laboratory identifiers are unavailable for this extract.
+
+\begin{center}
+\begin{tabular}{llrrl}
+\toprule
+Product & Quantile & AFT & 95\% CI & Turnbull\\
+\midrule
+<<quantiles,echo=FALSE,results=tex>>=
+for (i in seq_len(nrow(quantiles))) {
+    q <- quantiles[i, ]
+    t <- subset(diagnosis$quantiles, group == as.character(q$product_code) & prob == q$prob)
+    bracket <- paste0("(", fmt(t$left,1), ", ", fmt(t$right,1), "]")
+    cat(paste(c(products[[as.character(q$product_code)]], paste0("MIC", q$prob*100),
+                fmt(q$estimate,3), interval(q$conf.low,q$conf.high,3), bracket),
+              collapse=" & "), "\\\\\n")
+}
+@
+\bottomrule
+\end{tabular}
+\end{center}
+All concentrations and limits are in mg/L. The last column identifies the dilution interval containing the quantile in the nonparametric fit. The AFT estimate locates the quantile more precisely by assuming a distribution.
+
+\sectiontitle{Agreement at tested concentrations}
+\begin{center}
+<<diagnostic-plot,fig=TRUE,echo=FALSE,width=7.8,height=3.0>>=
+curves <- diagnosis$curve
+cols <- c(GB="#165D77", PC="#9F4D22")
+par(mar=c(3.2,3.8,.4,.6), mgp=c(2.1,.65,0), las=1, bty="l")
+plot(NA, xlim=c(-2,4), ylim=c(0,1.02), xaxt="n", ylab="P(MIC > c)",
+     xlab="c  (mg/L)", yaxs="i")
+axis(1, at=-2:4, labels=c("0.25","0.5","1","2","4","8","16"))
+abline(h=c(.25,.5,.75,1), col="grey90")
+for (code in names(cols)) {
+    tmp <- curves[curves$group == code, ]
+    grid <- seq(-2,4,length.out=180)
+    eta <- primary$linear.predictors[cohort$product == code][1]
+    lines(grid, plogis((log(2^grid)-eta)/primary$scale, lower.tail=FALSE),
+          lwd=2,col=cols[code])
+    points(log2(tmp$concentration), tmp$turnbull_survival, pch=21,
+           bg="white", col=cols[code], lwd=1.5)
+}
+legend("topright", c("GB (AFT)", "PC (AFT)", "Turnbull"), lty=c(1,1,NA),
+       col=c(cols,"grey30"),pch=c(NA,NA,1), bty="n",cex=.85)
+@
+\end{center}
+Lines show the fitted AFT probability that MIC exceeds each concentration. Points show the Turnbull fit. The maximum absolute differences at observed boundaries were \Sexpr{fmt(100*diagnosis$summary$max_abs_difference[1],1)} and \Sexpr{fmt(100*diagnosis$summary$max_abs_difference[2],1)} percentage points in GB and PC. Four PC isolates had an MIC above 16 mg/L, where the primary model predicted a proportion near zero.
+
+\newpage
+\kicker{Interpretation and reproduction}
+\sectiontitle{Sensitivity to distribution choice}
+All three models use the same \Sexpr{sum(cohort$n)} observations. Under each model the PC/GB ratio applies to corresponding quantiles. The primary log-logistic fit gives a shift of \Sexpr{fmt(effects$log2_shift,2)} twofold dilutions (95\% CI \Sexpr{interval(effects$log2.low,effects$log2.high)}).
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Family & AIC & BIC & PC/GB ratio & 95\% CI\\
+\midrule
+<<sensitivity,echo=FALSE,results=tex>>=
+labels <- c("Log-logistic", "Log-normal", "Weibull")
+for (i in seq_len(nrow(sensitivity))) {
+    z <- sensitivity[i, ]
+    cat(paste(c(labels[i],fmt(z$AIC,1),fmt(z$BIC,1),fmt(z$ratio_PC_GB),
+                interval(z$low,z$high)),collapse = " & "), "\\\\\n")
+}
+@
+\bottomrule
+\end{tabular}
+\end{center}
+All three models agree on the direction of the difference. Its magnitude depends on the family. The comparison describes culture-positive retail samples collected in 2014. Sampling design and possible dependence between samples limit interpretation of model-based intervals.
+
+\sectiontitle{Reproduce the analysis in a clean R session}
+After installation, these offline commands reproduce the tables and diagnostic plot. The script creates \texttt{primary}, \texttt{models}, \texttt{effects} and \texttt{quantiles}.
+\begin{verbatim}
+library(micsurv)
+source(system.file("examples", "narms_analysis.R", package = "micsurv"))
+quantiles
+sensitivity
+plot_micsurv(primary, "turnbull_check", by = "product")
+\end{verbatim}
+
+\sectiontitle{Data provenance}
+\textbf{Workbook.} FDA NARMS Retail Meats, worksheet \texttt{Retail\_Meats}, updated September 27, 2024 and retrieved December 10, 2026. \href{https://www.fda.gov/files/animal\%20\%26\%20veterinary/published/cvm-narms-retail-meats_0.xlsx}{FDA workbook}.
+
+\textbf{Panel and independent check.} FDA 2014 NARMS Integrated Report Data Tables, Table 62a, PDF page 154. Unshaded cells identify tested concentrations. \href{https://www.fda.gov/media/101395/download?attachment}{FDA tables} and \href{https://www.fda.gov/media/110404/download?attachment}{field dictionary}.
+
+The installed \texttt{extdata/narms\_source.md} lists source SHA-256 digests and selection rules. \texttt{scripts/rebuild\_narms.py} reconstructs counts from the original workbook. Locate both via \texttt{system.file()}.
+\end{document}

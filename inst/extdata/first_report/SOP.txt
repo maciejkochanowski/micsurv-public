@@ -1,0 +1,7 @@
+Synthetic teaching data. Both plates use broth dilution readings in mg/L or micrograms/mL.
+The lowest inhibited well gives an interval ending at that well. The last row
+of plate B records the legacy export label >=16. Training SOP B-16 (revision 1)
+defines this label as growth beyond the preceding 8 mg/L well with the final well
+unreadable. Encode (8,infinity). This rule applies only to plate B at 16.
+Each count represents distinct synthetic isolates. No source herd IDs are available.
+The source identifies E. coli for both drugs. Plate A carries tetracycline and plate B gentamicin. Each drug contributes 272 isolate readings.

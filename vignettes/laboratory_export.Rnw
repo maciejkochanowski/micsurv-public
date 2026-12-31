@@ -1,0 +1,62 @@
+%\VignetteIndexEntry{From a laboratory export to an MIC results table}
+%\VignetteEngine{utils::Sweave}
+%\VignetteEncoding{UTF-8}
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm]{geometry}
+\usepackage{booktabs}
+\usepackage{Sweave}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\SweaveOpts{concordance=FALSE,keep.source=TRUE}
+\section*{From a laboratory export to an MIC results table}
+Ten synthetic frequency cells represent 137 observations. The two groups were tested on different dilution grids. We estimate MIC50 and MIC90, flag extrapolation and export results in mg/L.
+\subsection*{Read the original export and panel dictionary}
+<<input>>=
+library(micsurv)
+folder <- system.file("extdata","pilot",package="micsurv")
+d <- read.csv(file.path(folder,"export.csv"),fileEncoding="UTF-8")
+dictionary <- read.csv(file.path(folder,"panels.csv"))
+grids <- split(dictionary$mg_L,dictionary$panel)
+audit <- function(...) import_mic_table(d,grids,"value","panel",
+    operator="operator",unit="unit",count="n",...)
+first <- audit()
+first$problems[c("row","panel_id","raw_value","reason")]
+@
+Record R10 reports $\geq 8$ mg/L on panel P2. Its operator requires a laboratory convention. For this record, \texttt{SOP.txt} identifies the previous concentration, 4 mg/L, as the lower bound. This row represents two observations. The audit retains the original entry.
+<<resolve>>=
+rows <- first$problems$row
+stopifnot(identical(d$record_id[rows],"R10"),
+          d$panel[rows]=="P2",d$value[rows]==8)
+clean <- audit(ge="previous",ge_reference=data.frame(antibiotic="PILOT",
+    panel_id="P2", mg_L=8, sop="SOP-P2-04", revision="1"))
+stopifnot(nrow(clean$problems)==0)
+clean$data$bounds[rows,c("left","right","censoring")]
+@
+\subsection*{Fit the model and check the measurement range}
+<<fit>>=
+fit <- fit_micsurv(bounds~product,clean$data,count=n,dist="lognormal")
+profiles <- data.frame(product=c("A","B"))
+q <- predict_mic_quantiles(fit,profiles)
+paper <- data.frame(product=profiles$product[q$profile],
+    quantile=q$prob,MIC=q$estimate,low=q$conf.low,high=q$conf.high,
+    panel_min=q$range_low,panel_max=q$range_high,
+    extrapolated=q$extrapolated,ci_outside=q$ci_outside_range)
+print(paper[,c("product","quantile","MIC","extrapolated")],
+      row.names=FALSE,digits=3)
+@
+In group A, MIC90 exceeds the P1 maximum of 2 mg/L. Report this estimate as extrapolated. The \texttt{ci\_outside} flag checks the confidence limits. With multiple panels, \texttt{q\$panel\_span\_fraction} gives the proportion of isolates whose documented plate reaches the estimate. These model-based intervals assume independent observations.
+\subsection*{Export the publication table}
+<<export,eval=FALSE>>=
+write.csv(paper,"MIC_table.csv",row.names=FALSE)
+@
+The full script also exports the group comparison, the issues before correction and each cell's bounds. Run it in your analysis directory.
+<<full,eval=FALSE>>=
+source(system.file("examples","lab_export.R",package="micsurv"))
+analyse_lab_export(read_lab_export(),dest="MIC_results")
+@
+\end{document}
