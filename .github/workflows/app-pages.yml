@@ -52,7 +52,7 @@ jobs:
       - name: Export the app with shinylive
         shell: Rscript {0}
         run: |
-          install.packages(c("shinylive", "shiny"))
+          install.packages(c("shinylive", "shiny", "readxl"))
           app <- file.path(tempdir(), "app")
           dir.create(app)
           code <- readLines("inst/web/app.R")
