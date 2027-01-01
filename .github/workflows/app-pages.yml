@@ -72,6 +72,8 @@ jobs:
           repo <- list.files("_site/repo", recursive = TRUE)
           stopifnot(any(grepl("micsurv", repo)), any(grepl("lpSolve", repo)))
           shinylive::export(app, "_export")
+          # lpSolve must come from the repository built above, not with the export
+          stopifnot(!dir.exists("_export/shinylive/webr/packages/lpSolve"))
           # _site belongs to the container that built the package: the site is put together in a folder of its own
           dir.create("site")
           copied <- file.copy(c(list.files("_export", full.names = TRUE, all.files = TRUE, no.. = TRUE), "_site/repo"), "site", recursive = TRUE)

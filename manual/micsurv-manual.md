@@ -27,7 +27,7 @@ install.packages(c("survival", "lpSolve", "shiny", "readxl"))
 install.packages("micsurv_0.7.1.tar.gz", repos = NULL, type = "source")
 ```
 
-The app can then be opened with `micsurv::run_micsurv_app()`. Where the repository publishes it on GitHub Pages, the same app also runs in a web browser without R; it is then loaded into the browser at the first visit, which takes a minute, and the data stay on the computer of the user.
+The app can then be opened with `micsurv::run_micsurv_app()`. The same app also runs in a web browser without R, at https://maciejkochanowski.github.io/micsurv/; it is loaded into the browser at each visit, which takes up to a minute, and the data stay on the computer of the user.
 
 # Preparing the data
 

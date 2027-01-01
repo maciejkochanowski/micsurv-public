@@ -13,6 +13,8 @@ Reading files
   read only up to the first letter outside ASCII, and concentrations with a
   decimal comma were dropped. The app now says at the top how many MICs could
   not be read.
+* The app also runs in the browser without R, at
+  https://maciejkochanowski.github.io/micsurv/.
 * Templates for the files are in `extdata/template` and can be downloaded in the
   app.
 

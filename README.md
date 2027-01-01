@@ -46,8 +46,9 @@ web browser:
 micsurv::run_micsurv_app()
 ```
 
-The workflow `.github/workflows/app-pages.yml` publishes the app with shinylive
-on GitHub Pages, where it runs in the browser without R.
+Without R, the same app runs in the browser at
+<https://maciejkochanowski.github.io/micsurv/>. The data stay on your computer. The
+workflow `.github/workflows/app-pages.yml` publishes it with shinylive.
 
 ## One comparison in the console
 

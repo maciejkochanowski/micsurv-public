@@ -2,12 +2,10 @@
 # .github/workflows/app-pages.yml writes the address of the package repository
 # into REPOSITORY. The app itself is the one installed with the package.
 library(shiny)
-library(readxl)  # Excel workbooks
+library(readxl)    # Excel workbooks
+library(survival)  # needed by micsurv
 pkg <- "micsurv"
-repository <- "REPOSITORY"
-# lpSolve first, from the same repository: see the workflow
-if (!nzchar(system.file(package = "lpSolve"))) webr::install("lpSolve", repos = repository)
-# webR replaces requireNamespace(), so the folder of the package is looked for
-if (!nzchar(system.file(package = pkg)))
-    webr::install(pkg, repos = c(repository, "https://repo.r-wasm.org/"))
+# only from this repository, which also holds the other package that micsurv needs
+# in the build that works in a browser (see the workflow)
+webr::install(pkg, repos = "REPOSITORY")
 shiny::shinyAppDir(system.file("app", package = pkg))

@@ -23,6 +23,10 @@ read_file <- micsurv:::mic_read_file
 workbook <- function(name) grepl("[.]xls[xm]?$", name, ignore.case = TRUE)
 sheets_of <- function(path) if (workbook(path) && requireNamespace("readxl", quietly = TRUE)) readxl::excel_sheets(path) else character()
 template <- function(name) system.file("extdata", "template", name, package = "micsurv", mustWork = TRUE)
+# without the attribute download: Chrome cancels such downloads when the app runs in the browser without a server
+plain_link <- function(tag) { tag$attribs$download <- NULL; tag }
+file_link <- function(...) plain_link(downloadLink(...))
+file_button <- function(...) plain_link(downloadButton(...))
 looks_like_dates <- function(v) {
     v <- v[!is.na(v)]
     length(v) > 0L && mean(grepl("^[0-9]{4}[-./][0-9]{1,2}[-./][0-9]{1,2}|^[0-9]{1,2}[-./][0-9]{1,2}[-./][0-9]{4}|^[34][0-9]{4}$", v)) > .5
@@ -43,8 +47,8 @@ ui <- fluidPage(
                     uiOutput("sheet_choice"),
                     fileInput("plates", "Tested concentrations: columns plate and mg_L", accept = c(".xlsx", ".xls", ".csv", ".txt", ".tsv")),
                     p(class = "hint", "Add the column antibiotic when the range depends on the antibiotic. The second file is not needed when the workbook has a sheet named Plates, or when the plate column lists the concentrations, such as 0.25 0.5 1 4."),
-                    p(class = "hint", "Start from a template: ", downloadLink("template_xlsx", "Excel", .noWS = "after"), ", or CSV for the ",
-                      downloadLink("template_mics", "MICs"), " and the ", downloadLink("template_plates", "plates", .noWS = "after"), "."))),
+                    p(class = "hint", "Start from a template: ", file_link("template_xlsx", "Excel", .noWS = "after"), ", or CSV for the ",
+                      file_link("template_mics", "MICs"), " and the ", file_link("template_plates", "plates", .noWS = "after"), "."))),
             div(class = "step", h2(span("2"), "Columns"),
                 radioButtons("layout", "The file has", c("one row per MIC" = "long", "one column per antibiotic" = "wide"), selected = "long"),
                 conditionalPanel("input.layout == 'long'", selectInput("value", "MIC as recorded", character()),
@@ -71,7 +75,7 @@ ui <- fluidPage(
                 tabPanel("Report", uiOutput("report_frame")),
                 tabPanel("Data", h3("Import"), verbatimTextOutput("import_text"), h3("First rows"), tableOutput("head")),
                 tabPanel("R code", p(class = "hint", "The app runs these functions. In R they write the same report."), verbatimTextOutput("code"))),
-            div(class = "downloads", downloadButton("download", "Download the report (HTML)"), downloadButton("download_code", "Download the R code")))))
+            div(class = "downloads", file_button("download", "Download the report (HTML)"), file_button("download_code", "Download the R code")))))
 
 server <- function(input, output, session) {
     state <- reactiveValues(report = NULL, html = NULL, error = NULL)
