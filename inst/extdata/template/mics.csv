@@ -1,0 +1,7 @@
+isolate,organism,laboratory,year,plate,antibiotic,mic
+example-1,Escherichia coli,Laboratory A,2024,Plate 1,ampicillin,<=2
+example-2,Escherichia coli,Laboratory B,2024,Plate 1,gentamicin,1
+example-3,Escherichia coli,Laboratory A,2024,Plate 1,ampicillin,8
+example-4,Escherichia coli,Laboratory B,2025,Plate 1,gentamicin,>16
+example-5,Escherichia coli,Laboratory A,2025,Plate 1,ampicillin,>32
+example-6,Escherichia coli,Laboratory B,2025,Plate 1,gentamicin,<=0.5

@@ -67,23 +67,28 @@ mic_report_html <- function(x) {
         sprintf("<li class=\"%s\"><span class=\"num\">%d</span><div><h3>%s</h3><p>%s</p>%s</div></li>", if (a$flag) "flag" else "", i,
                 e(a$question), e(a$answer), if (!is.null(a$detail)) sprintf("<p class=\"detail\">%s</p>", e(a$detail)) else "")
     }, ""), collapse = ""), "</ol>")
-    lead <- paste0("<div class=\"lead\"><p>", e(x$compare$sentence[1L]), "</p></div>")
+    lead <- paste0("<div class=\"lead\"><p>", e(x$conclusion), "</p></div>",
+        if (x$left_out$n) paste0("<p class=\"left-out\">", e(report_left_out_sentence(x$left_out)), "</p>") else "",
+        report_table(x$summary, c("", g[1L], g[2L], "p"), align = c("", "num", "num", "num"), class = "summary"))
     f1 <- report_figure(report_figure_distribution(x$distribution, g, x$n, x$cutoff, s$breakpoint, s$drug, unit), nextfig(),
         paste0(e(sprintf("Percentage of the isolates at every recorded MIC. Results such as %s are limits: the plate stopped there.",
                          paste(unique(x$distribution$label[x$distribution$left <= 0 | !is.finite(x$distribution$right)])[1L]))),
                if (scan$differ) e(sprintf(" In colour: the MIC just above %s, where the groups differ most; numbers of isolates above the bars.", mg(x$cutoff))) else ""))
-    part1 <- paste0("<section class=\"overview\"><h2>Seven questions</h2>", lead, f1, ans, "</section>")
+    part1 <- paste0("<section class=\"overview\"><h2>Result</h2>", lead, f1, "<h2>Seven questions</h2>", ans, "</section>")
 
     tab <- scan$table
+    labs <- !is.na(x$laboratory_count)
     scan_tab <- data.frame(paste0(">", report_mg(tab$cutoff)), report_pct(tab$above_reference), report_pct(tab$above_comparison),
-                           sprintf("%+.1f", 100 * tab$difference), ifelse(is.na(tab$p_adjusted), "\u2013", formatC(tab$p_adjusted, format = "f", digits = 3)),
-                           report_count(tab$isolates), as.integer(tab$strata), stringsAsFactors = FALSE)
+                           sprintf("%+.1f", 100 * tab$difference),
+                           ifelse(is.na(tab$within_reference), "\u2013", sprintf("%+.1f", 100 * (tab$within_comparison - tab$within_reference))),
+                           ifelse(is.na(tab$p_adjusted), "\u2013", report_p_cell(tab$p_adjusted)),
+                           report_count(tab$isolates), as.integer(tab$strata), stringsAsFactors = FALSE)[c(TRUE, TRUE, TRUE, TRUE, labs, TRUE, TRUE, labs)]
     f2 <- report_figure(report_figure_scan(tab, g, alpha, s$breakpoint, x$cutoff, unit), nextfig(),
         e(paste("At every tested concentration, the percentage of isolates with a higher MIC,",
-                if (!is.na(x$laboratory_count)) "within the laboratories whose plates tell it; the p value comes from permutations of the groups within laboratories, with the laboratory as the unit, and allows for the number of concentrations." else
+                if (!is.na(x$laboratory_count)) "in the laboratories whose plates tell it; the p value comes from permutations of the groups within laboratories, with the laboratory as the unit, and allows for the number of concentrations." else
                     "with the isolates as units; the p value comes from permutations of the groups and allows for the number of concentrations.")))
-    part2 <- paste0("<section><h2>Where do the MICs differ?</h2><p>", e(x$compare$sentence[1L]), "</p>", f2,
-        report_table(scan_tab, c(paste0("MIC above (", unit, ")"), g[1L], g[2L], "difference (points)", "p adjusted", "isolates", "laboratories")),
+    part2 <- paste0("<section><h2>Where do the MICs differ?</h2><p>", e(report_scan_sentence(scan)), "</p>", f2,
+        report_table(scan_tab, c(paste0("MIC above (", unit, ")"), g[1L], g[2L], "difference (points)", if (!is.na(x$laboratory_count)) "the same within laboratories", "p adjusted", "isolates", if (!is.na(x$laboratory_count)) "laboratories")),
         "</section>")
 
     part3 <- ""
@@ -92,8 +97,21 @@ mic_report_html <- function(x) {
         f3 <- report_figure(report_figure_laboratories(l, g, x$cutoff, unit), nextfig(),
             e(sprintf("Percentage of the isolates with an MIC above %s in every laboratory that holds both groups; the line joins %s and %s. On the right the numbers of isolates.",
                       mg(x$cutoff), g[1L], g[2L])))
-        part3 <- paste0("<section><h2>Is it one laboratory?</h2><p>", e(x$answers[[6L]]$answer), "</p>", f3, "</section>")
+        part3 <- paste0("<section><h2>Is it one laboratory?</h2><p>", e(x$answers[[6L]]$laboratories), "</p>", f3, "</section>")
     }
+
+    part5 <- if (!is.null(x$model)) {
+        t <- x$model$table
+        f5 <- report_figure(report_figure_ratio(if (isTRUE(t$ratio_withheld)) t$ratio_as_fitted else t$ratio,
+                                                if (isTRUE(t$ratio_withheld)) t$conf.low_as_fitted else t$conf.low,
+                                                if (isTRUE(t$ratio_withheld)) t$conf.high_as_fitted else t$conf.high,
+                                                t$bound_low, t$bound_high, isTRUE(t$ratio_withheld), g), nextfig(),
+            e(paste("Ratio of the MICs of the two groups from a survival (accelerated failure time) model with a log-logistic distribution,",
+                    if (!is.na(x$laboratory_count)) "with the laboratory held equal; the interval is cluster-robust (CR2) with the laboratory as the unit." else "with a model-based interval.",
+                    "The grey bar is the range of the ratio of the two MIC50 that the MICs themselves allow, without any model; the shaded band marks one twofold dilution either way.")))
+        paste0("<section><h2>By how many dilutions?</h2><p>", e(t$sentence), "</p>",
+               if (isTRUE(t$ratio_withheld)) paste0("<p>", e(t$reason), "</p>") else "", f5, "</section>")
+    } else paste0("<section><h2>By how many dilutions?</h2><p>", e(paste("The model could not be fitted:", x$model_error)), "</p></section>")
 
     part4 <- ""
     if (!is.null(x$years)) {
@@ -105,7 +123,7 @@ mic_report_html <- function(x) {
             t <- x$series$table
             data.frame(as.character(t$period), as.character(t$previous), ifelse(is.na(t$cutoff), "\u2013", paste0(">", report_mg(t$cutoff))),
                        ifelse(is.na(t$above_previous), "\u2013", report_pct(t$above_previous)), ifelse(is.na(t$above_period), "\u2013", report_pct(t$above_period)),
-                       ifelse(is.na(t$p_value), "\u2013", formatC(t$p_value, format = "f", digits = 3)),
+                       ifelse(is.na(t$p_value), "\u2013", report_p_cell(t$p_value)),
                        ifelse(is.na(t$differ), "not compared", ifelse(t$differ, ifelse(is.na(t$status), "change", t$status), "no change")), stringsAsFactors = FALSE)
         }
         part4 <- paste0("<section><h2>Did it last?</h2><p>", e(x$answers[[7L]]$answer), "</p>", f4,
@@ -114,23 +132,10 @@ mic_report_html <- function(x) {
             if (!is.null(x$series_error)) paste0("<p class=\"note\">The series scan was not run: ", e(x$series_error), "</p>"), "</section>")
     }
 
-    part5 <- if (!is.null(x$model)) {
-        t <- x$model$table
-        f5 <- report_figure(report_figure_ratio(if (isTRUE(t$ratio_withheld)) t$ratio_as_fitted else t$ratio,
-                                                if (isTRUE(t$ratio_withheld)) t$conf.low_as_fitted else t$conf.low,
-                                                if (isTRUE(t$ratio_withheld)) t$conf.high_as_fitted else t$conf.high,
-                                                t$bound_low, t$bound_high, isTRUE(t$ratio_withheld), g), nextfig(),
-            e(paste("Ratio of the MICs of the two groups from a survival (accelerated failure time) model with a log-logistic distribution",
-                    if (!is.na(x$laboratory_count)) "and the laboratory held equal; the interval is cluster-robust (CR2) with the laboratory as the unit." else "; model-based interval.",
-                    "The grey bar is the range of the ratio of the two MIC50 that the MICs themselves allow, without any model; the shaded band marks one twofold dilution either way.")))
-        paste0("<section><h2>By how many dilutions?</h2><p>", e(t$sentence), "</p>",
-               if (isTRUE(t$ratio_withheld)) paste0("<p>", e(t$reason), "</p>") else "", f5, "</section>")
-    } else paste0("<section><h2>By how many dilutions?</h2><p>", e(paste("The model could not be fitted:", x$model_error)), "</p></section>")
-
     other <- ""
     o <- x$compare$others
     if (!is.null(o) && nrow(o)) {
-        od <- data.frame(o$antibiotic, report_count(o$n_reference), report_count(o$n_comparison), formatC(o$p_value, format = "f", digits = 3),
+        od <- data.frame(o$antibiotic, report_count(o$n_reference), report_count(o$n_comparison), report_p_cell(o$p_value),
                          ifelse(o$differ, o$direction, "no change"), ifelse(is.na(o$shift_excluded), "\u2013", ifelse(o$shift_excluded, "yes", "no")),
                          stringsAsFactors = FALSE)
         other <- paste0("<section><h2>Other antibiotics in the data</h2><p>A shift of the test would often move the MICs of other antibiotics too.</p>",
@@ -140,7 +145,8 @@ mic_report_html <- function(x) {
     if (!is.null(x$compare$control)) {
         k <- x$compare$control
         control <- paste0("<section><h2>Control strain</h2><p>", e(sprintf("%d results in %s and %d in %s.", k$n_reference, g[1L], k$n_comparison, g[2L])), " ",
-                          e(x$compare$sentence[grepl("control strain", x$compare$sentence)]), "</p></section>")
+            if (x$control_left) e(sprintf("%s results without a group are not counted. ", report_count(x$control_left))) else "",
+                          e(paste(grep("control strain", x$compare$sentence, value = TRUE), collapse = " ")), "</p></section>")
     }
 
     pl <- x$plates
@@ -148,19 +154,21 @@ mic_report_html <- function(x) {
         report_table(data.frame(pl$group, report_count(pl$isolates), report_count(pl$below), report_count(pl$inside), report_count(pl$above), pl$ranges,
                                 stringsAsFactors = FALSE),
                      c("group", "isolates", "at or below the lowest concentration", "inside the tested range", "above the highest", "tested ranges")),
+        if (!is.null(x$plates_shared)) paste0("<p>", e(x$plates_shared), "</p>") else "",
         "</section>") else ""
 
-    rest <- x$compare$sentence[-1L]
+    # what the report already says in its place is not repeated
+    rest <- grep("^(Left out because|At the breakpoint of|No results of a control strain|No laboratory is given)", x$compare$sentence[-1L], value = TRUE, invert = TRUE)
     methods <- paste0("<section class=\"methods\"><h2>How this report was made</h2>",
         "<p>Every MIC is used as the interval between two tested concentrations: 4 mg/L stands for any value above 2 and up to 4 mg/L, ",
         "\u22640.25 mg/L for any value up to 0.25 mg/L and &gt;4 mg/L for any value above 4 mg/L. At every tested concentration the percentages of isolates with a higher MIC ",
         "are compared", if (!is.na(x$laboratory_count)) " within laboratories and combined over them (Mantel-Haenszel statistic), with the laboratory as the unit" else "",
         e(sprintf("; one p value from %s permutations allows for the number of concentrations. The difference is also compared with a shift of every MIC by %s, about the variation of repeated tests of one strain. ",
                   report_count(s$n_perm), if (s$margin == 1L) "one twofold dilution" else paste(s$margin, "twofold dilutions"))),
-        "The ratio of the MICs comes from a survival (accelerated failure time) model and is reported only where the plates measured both MIC50.</p>",
+        "The ratio of the MICs comes from a survival (accelerated failure time) model and is reported only where the plates measured both MIC50. MIC50 and MIC90 are read from the MICs without a model.</p>",
         if (length(rest)) paste0("<ul class=\"notes\">", paste0("<li>", e(rest), "</li>", collapse = ""), "</ul>") else "",
-        "<h3>To repeat this report in R</h3><pre><code>", e(paste(c("library(micsurv)", "# mics <- import_mic_table(...)   # the MICs, read as in the manual",
-                                                                if (s$control) "# controls <- import_mic_table(...)$data   # results of the control strain",
+        "<h3>To repeat this report in R</h3><pre><code>", e(paste(c("library(micsurv)", "# mics <- read_mic_table(...)   # the MICs, read as in the manual",
+                                                                if (s$control) "# controls <- read_mic_table(...)   # results of the control strain",
                                                                 report_code(x)), collapse = "\n")), "</code></pre>",
         "<p class=\"small\">", e(sprintf("micsurv %s, %s. Seed %s, %s permutations, confidence level %s. Data fingerprint (MD5 of the MICs compared): %s.",
                                        x$version, x$r_version, s$seed, report_count(s$n_perm), s$conf.level, x$fingerprint)), "</p></section>")

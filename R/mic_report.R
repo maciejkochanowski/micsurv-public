@@ -5,6 +5,7 @@
 report_count <- function(n) formatC(n, format = "d", big.mark = ",")
 report_pct <- function(v) sprintf("%.1f%%", 100 * v)
 report_p <- function(p) if (is.na(p)) "p not computed" else if (p < .001) "p < 0.001" else sprintf("p = %.3f", p)
+report_p_cell <- function(p) ifelse(p < .001, "<0.001", sprintf("%.3f", p))
 report_mg <- function(v) format(v, scientific = FALSE, trim = TRUE, drop0trailing = TRUE)
 report_trim <- function(x, n) ifelse(nchar(x) > n, paste0(substr(x, 1L, n - 1L), "\u2026"), x)
 report_range <- function(v) {
@@ -78,17 +79,89 @@ report_plates <- function(b, g, groups) {
     }))
 }
 
-mic_report <- function(x, group, reference = NULL, comparison = NULL, drug = NULL, antibiotic = NULL,
-                       laboratory = NULL, control = NULL, breakpoint = NULL, organism = NULL, margin = 1L,
-                       n_perm = 9999L, conf.level = .95, seed = 1L, title = NULL, author = NULL, date = Sys.Date()) {
-    given <- list(organism = organism, title = title, author = author)
+# One row per isolate: the scan and the model count rows.
+report_rows <- function(x) {
     data <- if (inherits(x, "mic_import")) x$data else x
     if (inherits(x, "mic_import") && !is.null(x$count_column) && x$count_column %in% names(data)) {
-        # one row per isolate: the scan and the model count rows
         k <- data[[x$count_column]]
         data <- data[rep(seq_len(nrow(data)), ifelse(is.na(k), 0L, k)), , drop = FALSE]
         rownames(data) <- NULL
     }
+    data
+}
+
+# The rows that cannot be compared, with the reason: nothing leaves the data without being counted in the report.
+report_left_out <- function(data, x, group, laboratory, antibiotic, drug) {
+    blank <- function(v) is.na(v) | !nzchar(trimws(as.character(v)))
+    reason <- rep(NA_character_, nrow(data))
+    if (!is.null(laboratory)) reason[blank(data[[laboratory]])] <- "no laboratory named"
+    unread <- is.na(data$bounds$left) | is.na(data$bounds$right)
+    reason[unread] <- "missing or unreadable MIC"
+    if (inherits(x, "mic_import") && nrow(x$problems) && ".mic_row" %in% names(data)) {
+        why <- x$problems$explanation[match(data$.mic_row, x$problems$row)]
+        reason[unread & !is.na(why)] <- why[unread & !is.na(why)]
+    }
+    reason[blank(data[[group]])] <- paste("no value in the column", group)
+    if (!is.null(antibiotic)) reason[blank(data[[antibiotic]])] <- paste("no value in the column", antibiotic)
+    reason
+}
+
+report_mic_text <- function(v) gsub(">=", "\u2265", gsub("<=", "\u2264", v, fixed = TRUE), fixed = TRUE)
+
+# What a reader looks for first: MIC50, MIC90, and the percentages above the breakpoint and above the cutoff.
+report_summary <- function(b, g, groups, n, scan, row_cut, cutoff, breakpoint, unit) {
+    q <- lapply(groups, function(h) report_mic_text(mic_quantile_bounds(b[g == h, , drop = FALSE], c(.5, .9))$mic))
+    inside <- b$left > 0 & is.finite(b$right)
+    row <- function(what, a, c, p = "") data.frame(what = what, reference = a, comparison = c, p = p, stringsAsFactors = FALSE)
+    at <- function(what, r, p) row(what, report_pct(r$above_reference), report_pct(r$above_comparison), sub("^p (= )?", "", report_p(p)))
+    bp <- if (!is.null(scan$breakpoints) && nrow(scan$breakpoints)) scan$breakpoints[1L, , drop = FALSE]
+    rbind(row("Isolates", report_count(n[1L]), report_count(n[2L])),
+          row(sprintf("MIC50 (%s)", unit), q[[1L]][1L], q[[2L]][1L]),
+          row(sprintf("MIC90 (%s)", unit), q[[1L]][2L], q[[2L]][2L]),
+          row("MIC inside the tested range", report_pct(mean(inside[g == groups[1L]])), report_pct(mean(inside[g == groups[2L]]))),
+          if (!is.null(bp)) { if (identical(bp$status, "compared")) at(sprintf("Resistant (MIC above %s %s)", report_mg(breakpoint), unit), bp, bp$p_value)
+              else row(sprintf("Resistant (MIC above %s %s)", report_mg(breakpoint), unit), "\u2013", "\u2013", "not told by the plates") },
+          if (scan$differ && !isTRUE(cutoff == breakpoint)) at(sprintf("MIC above %s %s, the largest difference", report_mg(cutoff), unit), row_cut, scan$p_value))
+}
+
+# The finding in plain words, without test statistics.
+report_conclusion <- function(scan, row_cut, cutoff, breakpoint, groups, unit, summary, series_row) {
+    a <- groups[1L]; c <- groups[2L]
+    shares <- function(r) {
+        plain <- c(r$above_reference, r$above_comparison); within <- c(r$within_reference, r$within_comparison)
+        odd <- scan_misleads(plain, within)
+        list(v = report_pct(if (odd) within else plain), where = if (odd) ", within laboratories," else "")
+    }
+    bp <- if (!is.null(scan$breakpoints) && nrow(scan$breakpoints)) scan$breakpoints[1L, , drop = FALSE]
+    main <- if (scan$differ) {
+        s <- shares(row_cut)
+        more <- scan$table$statistic[which(scan$table$cutoff == scan$cutoff)[1L]] > 0
+        sprintf("%s isolates%s had an MIC above %s %s in %s than in %s: %s against %s.", if (more) "More" else "Fewer", s$where,
+                report_mg(cutoff), unit, c, a, s$v[2L], s$v[1L])
+    } else sprintf("No difference in the MICs was shown between %s and %s at any tested concentration.", c, a)
+    res <- if (!is.null(bp) && identical(bp$status, "compared") && !(scan$differ && isTRUE(cutoff == breakpoint))) {
+        s <- shares(bp)
+        sprintf("The percentage resistant%s %s: %s against %s.", s$where, if (isTRUE(bp$differ)) "changed" else "shows no change", s$v[2L], s$v[1L])
+    }
+    q <- summary[2:3, ]
+    say <- function(name, i) if (q$reference[i] == q$comparison[i]) sprintf("%s was %s %s in both", name, q$reference[i], unit)
+        else sprintf("%s was %s %s in %s and %s %s in %s", name, q$reference[i], unit, a, q$comparison[i], unit, c)
+    last <- if (scan$differ && !is.null(series_row)) switch(as.character(series_row$status), kept = "The change lasted into the later periods.",
+        partly = "The change lasted in part.", returned = "In the later periods it went back.")
+    paste(c(main, res, paste0(say("MIC50", 1L), "; ", say("MIC90", 2L), "."), last), collapse = " ")
+}
+
+# The sentence of the scan; a shift of one dilution is stated once, in the sixth answer, unless the change exceeds it.
+report_scan_sentence <- function(scan) {
+    if (!is.null(scan$beyond) && !isTRUE(scan$beyond$differ)) scan$beyond <- NULL
+    scan_sentence(scan, laboratory_words)
+}
+
+mic_report <- function(x, group, reference = NULL, comparison = NULL, drug = NULL, antibiotic = NULL,
+                       laboratory = NULL, control = NULL, breakpoint = NULL, organism = NULL, margin = 1L,
+                       n_perm = 9999L, conf.level = .95, seed = 1L, title = NULL, author = NULL, date = Sys.Date()) {
+    given <- list(organism = organism, title = title, author = author)
+    data <- report_rows(x)
     if (!is.data.frame(data) || !is.data.frame(data$bounds))
         stop("x must be the result of import_mic_table(), or a data frame with a column bounds of MIC intervals.", call. = FALSE)
     if (!is.character(group) || length(group) != 1L || !group %in% names(data)) stop("group must name a column.", call. = FALSE)
@@ -109,6 +182,12 @@ mic_report <- function(x, group, reference = NULL, comparison = NULL, drug = NUL
             }
         }
     }
+    if (!is.null(antibiotic) && !any(as.character(data[[antibiotic]]) %in% drug)) stop("No MIC of the antibiotic ", drug, " in the data.", call. = FALSE)
+    reason <- report_left_out(data, x, group, laboratory, antibiotic, drug)
+    counted <- if (is.null(antibiotic)) rep(TRUE, nrow(data)) else as.character(data[[antibiotic]]) %in% drug | is.na(data[[antibiotic]]) | !nzchar(trimws(as.character(data[[antibiotic]])))
+    group_all <- as.character(data[[group]])
+    # rows without a group or a laboratory cannot be compared; unreadable MICs are left to mic_compare()
+    data <- data[!(grepl("^no (value|laboratory)", reason) & !is.na(reason)), , drop = FALSE]
     all_rows <- data
     main <- if (!is.null(antibiotic)) data[as.character(data[[antibiotic]]) %in% drug, , drop = FALSE] else data
     main <- main[!is.na(main$bounds$left) & !is.na(main$bounds$right) & !is.na(main[[group]]), , drop = FALSE]
@@ -130,6 +209,8 @@ mic_report <- function(x, group, reference = NULL, comparison = NULL, drug = NUL
     } else if (is.null(reference)) reference <- setdiff(levels_all, as.character(comparison))[1L]
     else if (is.null(comparison)) comparison <- setdiff(levels_all, as.character(reference))[1L]
     groups <- as.character(c(reference, comparison))
+    counted <- counted & (group_all %in% groups | grepl("^no value", reason))
+    left_out <- list(n = sum(counted & !is.na(reason)), of = sum(counted), reasons = sort(table(reason[counted]), decreasing = TRUE))
     if (!all(groups %in% levels_all) || groups[1L] == groups[2L])
         stop("reference and comparison must be two different groups of the column ", group, ".", call. = FALSE)
 
@@ -137,10 +218,11 @@ mic_report <- function(x, group, reference = NULL, comparison = NULL, drug = NUL
     pair[[group]] <- factor(as.character(pair[[group]]), groups)
     pair_all <- all_rows[as.character(all_rows[[group]]) %in% groups, , drop = FALSE]
     pair_all[[group]] <- factor(as.character(pair_all[[group]]), groups)
-    ctl <- NULL
+    ctl <- NULL; control_left <- 0L
     if (!is.null(control)) {
-        ctl <- if (inherits(control, "mic_import")) control$data else control
+        ctl <- report_rows(control)
         if (!group %in% names(ctl)) stop("control needs the column ", group, ".", call. = FALSE)
+        control_left <- sum(is.na(ctl[[group]]))
         ctl <- ctl[as.character(ctl[[group]]) %in% groups, , drop = FALSE]
         ctl[[group]] <- factor(as.character(ctl[[group]]), groups)
     }
@@ -169,6 +251,16 @@ mic_report <- function(x, group, reference = NULL, comparison = NULL, drug = NUL
         mic_identification_report(fit, nd, group = group, uncertainty = if (cl) "cluster_cr2" else "model")
     }, error = function(e) { model_error <<- conditionMessage(e); NULL })
 
+    # two groups of isolates, and the plates that the two groups share
+    mixture <- tryCatch(suppressWarnings(mic_tail_mixture(stats::as.formula(paste0("bounds ~ `", group, "`")), pair, component = "shift")),
+                        error = function(e) NULL)
+    mixture <- if (!is.null(mixture) && identical(mixture$status, "ok")) list(share = mixture$share)
+    shared <- if (inherits(x, "mic_import")) tryCatch({
+        y <- x
+        y$data <- x$data[x$data$.mic_row %in% pair$.mic_row, , drop = FALSE]
+        comparability_sentences(mic_panel_comparability(y, group = group, reference = groups[1L], comparison = groups[2L]))[1L]
+    }, error = function(e) NULL)
+
     dist <- report_distribution(b, g, groups)
     labs <- if (!is.null(laboratory) && is.finite(cutoff)) report_laboratories(b, g, lab, groups, cutoff)
     plates <- report_plates(b, g, groups)
@@ -192,15 +284,17 @@ mic_report <- function(x, group, reference = NULL, comparison = NULL, drug = NUL
     answers <- report_answers(scan = scan, compared = compared, model = model, model_error = model_error, b = b, g = g, groups = groups,
                               n = n, cutoff = cutoff, row_cut = row_cut, labs = labs, laboratory = laboratory, breakpoint = breakpoint,
                               alpha = alpha, unit = unit, years = years, series_row = series_row, levels_all = levels_all,
-                              margin = margin, control = ctl)
+                              margin = margin, control = ctl, mixture = mixture)
+    summary <- report_summary(b, g, groups, n, scan, row_cut, cutoff, breakpoint, unit)
+    conclusion <- report_conclusion(scan, row_cut, cutoff, breakpoint, groups, unit, summary, series_row)
     if (is.null(title)) title <- paste(c(if (!is.null(drug)) paste0("MICs of ", drug), if (!is.null(organism)) organism), collapse = " in ")
     if (!nzchar(title)) title <- "MIC report"
     settings <- list(group = group, reference = groups[1L], comparison = groups[2L], drug = drug, antibiotic = antibiotic,
                      laboratory = laboratory, breakpoint = breakpoint, organism = organism, margin = margin, n_perm = n_perm,
                      conf.level = conf.level, seed = seed, unit = unit, control = !is.null(ctl), given = given)
     structure(list(title = title, author = author, date = as.character(date), settings = settings, groups = groups, n = n,
-                   levels = levels_all, answers = answers, compare = compared, model = model, model_error = model_error,
-                   distribution = dist, laboratories = labs, plates = plates, years = years, series = series,
+                   levels = levels_all, conclusion = conclusion, summary = summary, left_out = left_out, control_left = control_left, answers = answers, compare = compared, model = model, model_error = model_error,
+                   distribution = dist, laboratories = labs, plates = plates, plates_shared = shared, mixture = mixture, years = years, series = series,
                    series_row = series_row, series_error = series_error, cutoff = cutoff,
                    isolates = nrow(pair), fingerprint = report_fingerprint(pair, group, laboratory), laboratory_count = if (!is.null(lab)) length(unique(lab)) else NA_integer_,
                    version = as.character(utils::packageVersion("micsurv")), r_version = R.version$version.string),
@@ -208,7 +302,7 @@ mic_report <- function(x, group, reference = NULL, comparison = NULL, drug = NUL
 }
 
 report_answers <- function(scan, compared, model, model_error, b, g, groups, n, cutoff, row_cut, labs, laboratory, breakpoint,
-                           alpha, unit, years, series_row, levels_all, margin, control) {
+                           alpha, unit, years, series_row, levels_all, margin, control, mixture = NULL) {
     one <- function(question, answer, flag = FALSE, detail = NULL) list(question = question, answer = answer, flag = flag, detail = detail)
     mg <- function(v) paste(report_mg(v), unit)
     inside <- b$left > 0 & is.finite(b$right)
@@ -247,7 +341,7 @@ report_answers <- function(scan, compared, model, model_error, b, g, groups, n, 
             why <- if (within && !is.null(model$within) && !is.null(model$within$levels_on_plate))
                 sprintf("both MIC50 were measured in only %d of %d laboratories.", as.integer(model$within$levels_on_plate), as.integer(model$within$levels))
             else sub("^([^.]*[.]).*$", "\\1", t$reason)
-            one("By how many dilutions?", paste0("Not reported: ", sub("^(.)", "\\L\\1", why, perl = TRUE)), detail = t$reason)
+            one("By how many dilutions?", paste0("Not reported: ", sub("^(.)", "\\L\\1", why, perl = TRUE)))
         } else if (is.finite(t$ratio)) {
             d <- log2(t$ratio)
             one("By how many dilutions?", sprintf("The MICs of %s are %s times those of %s (95%% CI %s to %s), %s%.2f of a twofold dilution.",
@@ -259,7 +353,7 @@ report_answers <- function(scan, compared, model, model_error, b, g, groups, n, 
 
     # 4
     bp_row <- if (!is.null(scan$breakpoints) && nrow(scan$breakpoints)) scan$breakpoints[1L, , drop = FALSE]
-    sir <- if (is.null(bp_row)) "" else if (isTRUE(bp_row$differ)) "; S/I/R shows it too." else "; S/I/R does not show it."
+    sir <- if (is.null(bp_row)) "" else if (isTRUE(bp_row$differ)) "; the percentage resistant shows it too." else "; the percentage resistant does not show it."
     q4 <- if (scan$differ) one("At which concentration?",
         sprintf("MIC >%s in %s and then %s (%s)%s", mg(cutoff), report_pct(row_cut$above_reference), report_pct(row_cut$above_comparison),
                 report_p(scan$p_value), if (nzchar(sir)) sir else "."), flag = TRUE)
@@ -271,21 +365,23 @@ report_answers <- function(scan, compared, model, model_error, b, g, groups, n, 
     q5 <- if (is.null(breakpoint)) one("All isolates or one group?", "Give a breakpoint or ECOFF to tell a change of all MICs from a change in the group with high MICs.")
     else {
         below <- any(sig < breakpoint); at_above <- any(sig >= breakpoint) || isTRUE(bp_row$differ)
-        res <- if (is.null(bp_row)) "" else if (isTRUE(bp_row$differ)) "Percentage resistant: changed too." else "Percentage resistant: no change shown."
-        if (below && !at_above) one("All isolates or one group?", paste(sprintf("Not resistant: MICs %s.", dir), res), flag = TRUE)
+        res <- if (is.null(bp_row)) "" else if (isTRUE(bp_row$differ)) "The percentage resistant changed too." else "The percentage resistant shows no change."
+        if (below && !at_above) one("All isolates or one group?", paste(sprintf("Among isolates that are not resistant the MICs %s.", dir), res), flag = TRUE)
         else if (!below && at_above) one("All isolates or one group?", sprintf("Isolates with MICs above %s became %s common; below it no change was shown.",
                                                                                 mg(breakpoint), if (identical(dir, "fell")) "less" else "more"), flag = TRUE)
         else if (below && at_above) one("All isolates or one group?", sprintf("MICs %s below and above %s, as if all MICs had moved.", dir, mg(breakpoint)), flag = TRUE)
         else one("All isolates or one group?", "No change shown on either side of the breakpoint.")
     }
 
+    if (!is.null(mixture)) q5$detail <- sprintf("A model of two groups of isolates places %s of them in the group with higher MICs.", report_pct(mixture$share))
+
     # 6
     beyond <- scan$beyond
     beyond_words <- if (is.null(beyond)) "" else if (isTRUE(beyond$differ)) sprintf("Shown to exceed %s", if (margin == 1L) "one dilution" else paste(margin, "dilutions"))
-        else sprintf("Not shown to exceed %s", if (margin == 1L) "one dilution" else paste(margin, "dilutions"))
+        else sprintf("Not shown to exceed %s", if (margin == 1L) "one dilution, the usual reproducibility of MIC testing" else paste(margin, "dilutions"))
     ctl <- compared$control
-    test_words <- if (is.null(control)) { if (scan$differ) "; a shift of the test is not excluded." else "." }
-        else if (is.null(ctl) || is.na(ctl$p_value)) "; the control strain was not tested in both groups."
+    test_words <- if (is.null(control)) { if (scan$differ) "; results of a control strain would tell a change of the test from a change of the isolates." else "." }
+        else if (is.null(ctl) || ctl$n_reference == 0L || ctl$n_comparison == 0L) "; the control strain was not tested in both groups."
         else if (isTRUE(ctl$differ)) sprintf("; the control strain changed too (%s).", report_p(ctl$p_value))
         else if (isTRUE(ctl$shift_excluded)) "; the control strain rules out a shift of the test."
         else "; the control strain does not rule out a shift of the test."
@@ -299,6 +395,7 @@ report_answers <- function(scan, compared, model, model_error, b, g, groups, n, 
     q6 <- one("The test or one laboratory?", trimws(paste0(lab_words, if (scan$differ) paste0(beyond_words, test_words) else
         paste0("No difference to explain", if (!is.null(ctl) && isTRUE(ctl$differ)) sprintf(", but the control strain changed (%s).", report_p(ctl$p_value)) else "."))),
         flag = !is.null(ctl) && isTRUE(ctl$differ))
+    q6$laboratories <- trimws(lab_words)
 
     # 7
     q7 <- if (length(levels_all) <= 2L) one("Did it last?", sprintf("Only two %s in the data; later ones would show whether the change lasted.", word_group))
@@ -328,9 +425,15 @@ report_fingerprint <- function(d, group, laboratory) {
 
 report_or <- function(v) if (length(v) <= 1L) v else paste(paste(v[-length(v)], collapse = ", "), "or", v[length(v)])
 
+report_left_out_sentence <- function(l) sprintf("%s of %s MIC results are not in the comparison: %s.", report_count(l$n), report_count(l$of),
+    paste(sprintf("%s (%s)", names(l$reasons), report_count(as.integer(l$reasons))), collapse = "; "))
+
 print.mic_report <- function(x, ...) {
     cat(x$title, "\n", x$groups[2L], " (", x$n[2L], " isolates) versus ", x$groups[1L], " (", x$n[1L], " isolates)",
         if (!is.na(x$laboratory_count)) sprintf(", %d laboratories", x$laboratory_count) else "", "\n\n", sep = "")
+    writeLines(strwrap(x$conclusion, width = getOption("width", 80L)))
+    if (x$left_out$n) writeLines(strwrap(report_left_out_sentence(x$left_out), width = getOption("width", 80L)))
+    cat("\n")
     for (i in seq_along(x$answers)) {
         a <- x$answers[[i]]
         cat(i, ". ", a$question, "\n", sep = "")

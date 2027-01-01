@@ -1,3 +1,39 @@
+# micsurv 0.7.1
+
+Reading files
+
+* `read_mic_table()` is new. It reads the MICs and the tested concentrations
+  from Excel workbooks and from text files separated by commas, semicolons or
+  tabs, with decimal points or commas, in UTF-8, UTF-16 or windows-1250. It also
+  reads tables with one column per antibiotic, a sign in its own column, and
+  concentrations that depend on the antibiotic. A file that cannot be read to
+  its end stops with the line or row named.
+* The app reads its files with `read_mic_table()`, and the R code that it shows
+  repeats the report for any of these files. Before, a file in windows-1250 was
+  read only up to the first letter outside ASCII, and concentrations with a
+  decimal comma were dropped. The app now says at the top how many MICs could
+  not be read.
+* Templates for the files are in `extdata/template` and can be downloaded in the
+  app.
+
+Report
+
+* The report opens with the finding in plain words and a table of the two
+  groups: isolates, MIC50, MIC90, percentage resistant and percentage above the
+  concentration of the largest difference.
+* MICs that cannot be compared, because they could not be read or have no group,
+  laboratory or antibiotic, are counted by reason at the top of the report.
+  Before, those without a group or antibiotic were left out without a message.
+* Figure 2 shows the same percentages as the table below it; the table also gives
+  the difference within laboratories.
+* The report states which plates the two groups share
+  (`mic_panel_comparability()`) and the share of isolates in a group with higher
+  MICs (`mic_tail_mixture()`).
+* `control` of `mic_report()` counts a row as several results when the import has
+  a count column.
+
+The functions of 0.6.24 and their results are unchanged.
+
 # micsurv 0.7.0
 
 New

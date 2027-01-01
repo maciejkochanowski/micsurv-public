@@ -124,13 +124,12 @@ report_figure_distribution <- function(dist, groups, n, cutoff = NA_real_, break
     svg_document(W, H, out, "MICs of the two groups")
 }
 
-# Figure 2: the percentage of isolates with an MIC above every tested concentration, within laboratories.
+# Figure 2: the percentage of isolates with an MIC above every tested concentration, as in the table below it.
 report_figure_scan <- function(tab, groups, alpha, breakpoint = NULL, cutoff = NA_real_, unit = "mg/L") {
     W <- 860; H <- 360; left <- 78; right <- 30; top <- 50; bottom <- 64
     pw <- W - left - right; ph <- H - top - bottom
     k <- nrow(tab)
-    a <- 100 * tab$within_reference; b <- 100 * tab$within_comparison
-    a[is.na(a)] <- 100 * tab$above_reference[is.na(a)]; b[is.na(b)] <- 100 * tab$above_comparison[is.na(b)]
+    a <- 100 * tab$above_reference; b <- 100 * tab$above_comparison
     y <- function(v) top + ph * (1 - v / 100)
     x <- function(i) left + pw * (i - .5) / k
     out <- list()
@@ -241,7 +240,9 @@ report_figure_ratio <- function(ratio, low, high, bound_low, bound_high, withhel
     yy <- top + 46
     out <- list(svg_rect(x(.5), top + 10, x(2) - x(.5), 72, "#f4f4f4"),
                 svg_text(x(1), top + 2, "within one dilution", 11, "middle", fill = report_grey[["mid"]]))
-    for (t in -lim:lim) {
+    # labels beside the bars, or over and under them where the bars reach the end of the axis
+    edge <- function(v) x(v) > W - right - 90
+    for (t in seq(-lim, lim, by = if (lim > 6) 2 else 1)) {
         v <- 2^t
         out[[length(out) + 1L]] <- c(svg_line(x(v), top + 84, x(v), top + 90, report_ink, 1),
                                      svg_text(x(v), top + 106, if (t < 0) paste0("1/", 2^-t) else svg_num(v), 12, "middle"))
@@ -252,14 +253,15 @@ report_figure_ratio <- function(ratio, low, high, bound_low, bound_high, withhel
         bh <- if (is.finite(bound_high)) bound_high else 2^lim
         out[[length(out) + 1L]] <- c(svg_rect(x(bl), yy - 24, x(bh) - x(bl), 10, report_grey[["light"]],
                                               title = "range of the ratio of the two MIC50 that the MICs alone allow"),
-                                     svg_text(x(bh) + 8, yy - 15, "MICs alone", 11, fill = report_grey[["dark"]]))
+                                     svg_text(if (edge(bh)) x(bh) else x(bh) + 8, if (edge(bh)) yy - 28 else yy - 15, "MICs alone", 11, if (edge(bh)) "end" else "start", fill = report_grey[["dark"]]))
     }
     if (is.finite(ratio)) {
         col <- if (withheld) report_grey[["mid"]] else report_accent
+        end <- if (is.finite(high)) high else ratio
         if (is.finite(low) && is.finite(high)) out[[length(out) + 1L]] <- svg_line(x(low), yy + 8, x(high), yy + 8, col, 2.4)
         out[[length(out) + 1L]] <- c(svg_circle(x(ratio), yy + 8, 6, if (withheld) "#ffffff" else col, col, 2),
-                                     svg_text(x(if (is.finite(high)) high else ratio) + 10, yy + 12,
-                                              if (withheld) "model, for the record only" else "model (95% CI)", 11, fill = col))
+                                     svg_text(x(end) + if (edge(end)) 0 else 10, yy + if (edge(end)) 28 else 12,
+                                              if (withheld) "model, for the record only" else "model (95% CI)", 11, if (edge(end)) "end" else "start", fill = col))
     }
     out[[length(out) + 1L]] <- c(svg_text(left, 16, sprintf("How many times higher are the MICs of %s than those of %s?", groups[2L], groups[1L]), 13,
                                           weight = "bold"))

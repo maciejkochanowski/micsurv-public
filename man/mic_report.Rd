@@ -26,7 +26,7 @@ mic_report(x, group, reference = NULL, comparison = NULL, drug = NULL,
 \method{print}{mic_report}(x, ...)
 }
 \arguments{
-\item{x}{The result of \code{\link{import_mic_table}}, or a data frame with a
+\item{x}{The result of \code{\link{read_mic_table}} or \code{\link{import_mic_table}}, or a data frame with a
 column \code{bounds} of MIC intervals. With a count column in the import, every
 row counts as that many isolates.}
 \item{group}{Name of the column with the groups, such as years. It may hold
@@ -40,7 +40,8 @@ other antibiotics in the data are compared as in \code{\link{mic_compare}}.}
 \item{laboratory}{Name of the laboratory column. Strongly advised: with it the
 laboratory is the unit of every comparison.}
 \item{control}{Optional results of a control strain, a data frame with the same
-columns and a column \code{bounds}, or an import.}
+columns and a column \code{bounds}, or an import. With a count column in the
+import, every row counts as that many results.}
 \item{breakpoint}{Optional breakpoint or ECOFF, given as the highest MIC that is
 not resistant: 4 when an isolate is resistant at an MIC \eqn{\ge}{>=} 8 mg/L.}
 \item{organism}{Name of the organism for the title. Taken from an organism
@@ -61,11 +62,20 @@ periods, \code{\link{mic_series_scan}} compares every period with the one
 before, and the report states whether the change from \code{reference} to
 \code{comparison} held in the periods after it. The answers are written from
 these results; the report contains every number they rest on.
+
+MICs that cannot be compared, because they could not be read or have no group,
+laboratory or antibiotic, are counted by reason at the top of the report.
+MIC50 and MIC90 come from \code{\link{mic_quantile_bounds}}, the statement on the
+plates that the groups share from \code{\link{mic_panel_comparability}}, and the
+share of isolates in a group with higher MICs from \code{\link{mic_tail_mixture}},
+when its model can be fitted.
 }
 \value{
 A \code{mic_report}: \code{answers}, a list of seven questions with
 \code{question}, \code{answer}, \code{flag} (a change worth attention) and
-\code{detail}; \code{compare}, the \code{\link{mic_compare}} result;
+\code{detail}; \code{conclusion}, the finding in plain words; \code{summary}, a
+table with the isolates, MIC50, MIC90 and percentages of both groups;
+\code{left_out}, the number of MICs left out with the reasons; \code{compare}, the \code{\link{mic_compare}} result;
 \code{model}, the \code{\link{mic_identification_report}} or \code{NULL} with
 \code{model_error}; \code{distribution}, the numbers of isolates at every
 recorded MIC; \code{laboratories}, the percentage above the concentration of the
@@ -75,12 +85,10 @@ checksum of the MICs compared; and the versions of micsurv and R.
 }
 \seealso{\code{\link{write_mic_report}}, \code{\link{run_micsurv_app}}, \code{\link{mic_compare}}}
 \examples{
-d <- read.csv(system.file("extdata", "fda_dogs_spseud_erythromycin_2019_2020.csv",
-                          package = "micsurv"), colClasses = "character")
-d <- d[rep(seq_len(nrow(d)), as.integer(d$n)), names(d) != "n"]
-plates <- lapply(split(d$plate, d$plate), function(s) as.numeric(strsplit(s[1], " ")[[1]]))
-mics <- import_mic_table(d, plates, value = "reading", panel = "plate",
-                         default_unit = "mg/L", laboratory = "laboratory")
+mics <- read_mic_table(system.file("extdata", "fda_dogs_spseud_erythromycin_2019_2020.csv",
+                                   package = "micsurv"),
+                       value = "reading", panel = "plate", count = "n",
+                       laboratory = "laboratory")
 report <- mic_report(mics, group = "year", laboratory = "laboratory",
                      breakpoint = 4, n_perm = 999L, seed = 1L)
 report

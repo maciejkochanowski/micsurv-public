@@ -1,7 +1,7 @@
 Package: micsurv
 Type: Package
 Title: Survival Analysis of Minimum Inhibitory Concentrations
-Version: 0.7.0
+Version: 0.7.1
 Authors@R: person("Maciej", "Kochanowski", role = c("aut", "cre"),
     email = "maciej.kochanowski@piwet.pulawy.pl",
     comment = c(ORCID = "0000-0002-9982-3028"))
@@ -25,7 +25,7 @@ Encoding: UTF-8
 Language: en-US
 Depends: R (>= 4.1.0)
 Imports: lpSolve, stats, survival, utils, graphics, grDevices
-Suggests: testthat (>= 3.2.0), shiny (>= 1.7.0), AMR, icenReg, ctqr (>= 2.2), pch (>=
+Suggests: testthat (>= 3.2.0), shiny (>= 1.7.0), readxl, AMR, icenReg, ctqr (>= 2.2), pch (>=
         2.2), MASS, sandwich
 Config/testthat/edition: 3
 NeedsCompilation: no

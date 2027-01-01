@@ -18,7 +18,10 @@ run_micsurv_app(launch.browser = interactive(), port = NULL, host = "127.0.0.1")
 The default address serves only this computer.}
 }
 \details{
-The app needs the package shiny. The data stay on the computer that runs the
+The app reads files with \code{\link{read_mic_table}}: text files and, with the
+package readxl, Excel workbooks. Its templates are in
+\code{system.file("extdata", "template", package = "micsurv")}. The app needs the
+package shiny. The data stay on the computer that runs the
 app. Three examples from the package can be opened without a file.
 }
 \value{Called for the app; returns when the app is closed.}

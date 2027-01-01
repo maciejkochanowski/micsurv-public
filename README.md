@@ -5,8 +5,8 @@ isolates, or of a series of years, and words the result for a report. Every MIC
 is used as the interval that the plate measured: 4 mg/L means above 2 and up to
 4 mg/L, and >16 mg/L has no upper end.
 
-Version 0.7.0. The analyses are those of 0.6.24; 0.7.0 adds the HTML report and
-the app.
+Version 0.7.1. The analyses are those of 0.6.24; 0.7.0 added the HTML report and
+the app, and 0.7.1 reads Excel workbooks and every usual text file.
 
 micsurv comes in two forms from this one source: the R package and an app for
 the web browser. Both write the same report, one HTML file with the seven
@@ -16,27 +16,30 @@ manual with screenshots of both is in [manual/](manual/micsurv-manual.md).
 ## Install
 
 ```r
-install.packages(c("remotes", "shiny"))
+install.packages(c("remotes", "shiny", "readxl"))
 remotes::install_github("maciejkochanowski/micsurv")
 ```
 
 or from the source archive:
 
 ```r
-install.packages(c("survival", "lpSolve", "shiny"))
-install.packages("micsurv_0.7.0.tar.gz", repos = NULL, type = "source")
+install.packages(c("survival", "lpSolve", "shiny", "readxl"))
+install.packages("micsurv_0.7.1.tar.gz", repos = NULL, type = "source")
 ```
 
 ## The report
 
 ```r
 library(micsurv)
-report <- mic_report(mics, group = "year", reference = "2019", comparison = "2020",
+mics <- read_mic_table("mics.xlsx", "plates.xlsx", panel = "plate",
+                       antibiotic = "antibiotic", laboratory = "laboratory")
+report <- mic_report(mics, drug = "erythromycin", group = "year", reference = "2019", comparison = "2020",
                      laboratory = "laboratory", breakpoint = 4, seed = 1)
 write_mic_report(report, "micsurv-report.html")
 ```
 
-`mics` is the result of `import_mic_table()`, as below. The same report, from a
+`read_mic_table()` reads Excel workbooks and text files; templates are in
+`system.file("extdata", "template", package = "micsurv")`. The same report, from a
 web browser:
 
 ```r
@@ -46,7 +49,7 @@ micsurv::run_micsurv_app()
 The workflow `.github/workflows/app-pages.yml` publishes the app with shinylive
 on GitHub Pages, where it runs in the browser without R.
 
-## The report in two calls
+## One comparison in the console
 
 ```r
 library(micsurv)
