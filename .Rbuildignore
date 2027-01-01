@@ -3,3 +3,4 @@
 ^manual$
 ^\.git$
 ^\.gitignore$
+^_lpSolve$

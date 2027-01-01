@@ -37,10 +37,21 @@ jobs:
           ref: v3
           path: .actions
 
-      - name: Build micsurv for WebAssembly
+      # lpSolve looks for an optional library myBLAS. In the browser the missing file
+      # stops it, so it is built without the search and uses its own routines.
+      - name: Fetch lpSolve 5.6.23 and leave out the search for myBLAS
+        run: |
+          curl -sSfL -o lpSolve.tar.gz https://github.com/cran/lpSolve/archive/refs/tags/5.6.23.tar.gz
+          tar xzf lpSolve.tar.gz && mv lpSolve-5.6.23 _lpSolve && rm lpSolve.tar.gz
+          sed -i 's/^#define LoadableBlasLib/#undef LoadableBlasLib/' _lpSolve/src/myblas.h
+          grep -q '^#undef LoadableBlasLib' _lpSolve/src/myblas.h
+
+      - name: Build micsurv and lpSolve for WebAssembly
         uses: ./.actions/build-rwasm
         with:
-          packages: "local::."
+          packages: |
+            local::./_lpSolve
+            local::.
           repo-path: _site/repo
           image-path: _image
           strip: "demo, doc, examples, help, html, include, tests, vignette"
@@ -59,7 +70,7 @@ jobs:
           code <- sub("REPOSITORY", paste0(sub("/$", "", "${{ steps.pages.outputs.base_url }}"), "/repo/"), code, fixed = TRUE)
           writeLines(code, file.path(app, "app.R"))
           repo <- list.files("_site/repo", recursive = TRUE)
-          stopifnot(any(grepl("micsurv", repo)))
+          stopifnot(any(grepl("micsurv", repo)), any(grepl("lpSolve", repo)))
           shinylive::export(app, "_export")
           # _site belongs to the container that built the package: the site is put together in a folder of its own
           dir.create("site")
