@@ -61,11 +61,14 @@ jobs:
           repo <- list.files("_site/repo", recursive = TRUE)
           stopifnot(any(grepl("micsurv", repo)))
           shinylive::export(app, "_export")
-          file.copy(list.files("_export", full.names = TRUE, all.files = TRUE, no.. = TRUE), "_site", recursive = TRUE)
+          # _site belongs to the container that built the package: the site is put together in a folder of its own
+          dir.create("site")
+          copied <- file.copy(c(list.files("_export", full.names = TRUE, all.files = TRUE, no.. = TRUE), "_site/repo"), "site", recursive = TRUE)
+          stopifnot(copied, file.exists("site/index.html", "site/app.json"), length(list.files("site/repo", recursive = TRUE)) == length(repo))
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: site
 
       - id: deployment
         uses: actions/deploy-pages@v4
