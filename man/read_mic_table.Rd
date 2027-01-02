@@ -15,7 +15,7 @@ antibiotic, or were tested over a range that depends on the antibiotic.
 read_mic_table(file, plates = NULL, value = "mic", panel = NULL,
                antibiotic = NULL, laboratory = NULL, count = NULL,
                operator = NULL, wide = NULL, sheet = 1, plate_sheet = 1,
-               encoding = "windows-1250")
+               encoding = "windows-1250", ge = c("error", "previous"))
 }
 \arguments{
 \item{file}{Path of the file with the MICs, or a data frame. Files ending in
@@ -45,12 +45,22 @@ result then has one row per isolate and antibiotic, with the columns
 sheet with the concentrations, in Excel workbooks.}
 \item{encoding}{Encoding of a text file that is neither UTF-8 nor UTF-16. The
 default is the one that Excel uses for CSV files in Central Europe.}
+\item{ge}{How a result with \eqn{\ge}{>=} is read. Some instruments write
+\eqn{\ge}{>=}8 for an isolate that grew in every well of a plate that ends at 8 or
+4 mg/L. With \code{"previous"} such a result is read as above the concentration
+before it, >4; the text of the file is kept in the column
+\code{mic_as_recorded}. Only results at the last concentration of the plate or
+one dilution above it are resolved. With \code{"error"}, the default, they are
+listed as unreadable, because laboratories use the sign in different ways.}
 }
 \details{
 No row is dropped without a message. A file that cannot be read to its end, a
 line with more columns than the first line and a concentration that is not a
 number stop the reading with the line or row named. MICs that cannot be read stay
 in the result, are listed in \code{problems} and are counted in a warning.
+A result such as <0.25, where 0.25 mg/L is the lowest concentration of the plate,
+is read as <=0.25, which holds the MIC whether the sign means below or at most;
+the text of the file is kept in the column \code{mic_as_recorded}.
 Completely empty rows are skipped. All concentrations are in mg/L.
 }
 \value{The result of \code{\link{import_mic_table}}.}

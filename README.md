@@ -5,8 +5,9 @@ isolates, or of a series of years, and words the result for a report. Every MIC
 is used as the interval that the plate measured: 4 mg/L means above 2 and up to
 4 mg/L, and >16 mg/L has no upper end.
 
-Version 0.7.1. The analyses are those of 0.6.24; 0.7.0 added the HTML report and
-the app, and 0.7.1 reads Excel workbooks and every usual text file.
+Version 0.7.2. The analyses are those of 0.6.24; 0.7.0 added the HTML report and
+the app, 0.7.1 reads Excel workbooks and every usual text file, and 0.7.2 checks the
+data and gives a result for a few laboratories too.
 
 micsurv comes in two forms from this one source: the R package and an app for
 the web browser. Both write the same report, one HTML file with the seven
@@ -24,7 +25,7 @@ or from the source archive:
 
 ```r
 install.packages(c("survival", "lpSolve", "shiny", "readxl"))
-install.packages("micsurv_0.7.1.tar.gz", repos = NULL, type = "source")
+install.packages("micsurv_0.7.2.tar.gz", repos = NULL, type = "source")
 ```
 
 ## The report
@@ -35,7 +36,7 @@ mics <- read_mic_table("mics.xlsx", "plates.xlsx", panel = "plate",
                        antibiotic = "antibiotic", laboratory = "laboratory")
 report <- mic_report(mics, drug = "erythromycin", group = "year", reference = "2019", comparison = "2020",
                      laboratory = "laboratory", breakpoint = 4, seed = 1)
-write_mic_report(report, "micsurv-report.html")
+write_mic_report(report)
 ```
 
 `read_mic_table()` reads Excel workbooks and text files; templates are in

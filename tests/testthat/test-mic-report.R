@@ -19,12 +19,12 @@ test_that("the report answers the seven questions for the dogs", {
     expect_match(r$answers[[1L]]$answer, "12.0% and 19.1%", fixed = TRUE)
     expect_match(r$answers[[2L]]$answer, "34 of 38 laboratories", fixed = TRUE)
     expect_match(r$answers[[3L]]$answer, "^Not reported: both MIC50 were measured in only 8 of 38")
-    expect_match(r$answers[[4L]]$answer, "MIC >0.25 mg/L in 52.9% and then 60.1%", fixed = TRUE)
+    expect_match(r$answers[[4L]]$answer, "MIC >0.25 mg/L in 52.9% of 2019 and 60.1% of 2020", fixed = TRUE)
     expect_match(r$answers[[5L]]$answer, "Among isolates that are not resistant the MICs rose", fixed = TRUE)
     expect_match(r$answers[[6L]]$answer, "Rose in 23 of 34 laboratories", fixed = TRUE)
     expect_true(r$answers[[4L]]$flag)
     expect_match(r$conclusion, "More isolates had an MIC above 0.25 mg/L in 2020 than in 2019: 60.1% against 52.9%.", fixed = TRUE)
-    expect_match(r$conclusion, "The percentage resistant shows no change: 39.0% against 40.6%.", fixed = TRUE)
+    expect_match(r$conclusion, "The percentage resistant was 39.0% against 40.6%, and no difference was shown.", fixed = TRUE)
     expect_identical(r$summary$reference, c("1,462", "0.5", ">4", "12.0%", "40.6%", "52.9%"))
     expect_identical(r$left_out$n, 0L)
     # the report repeats the results of the functions it calls
@@ -88,7 +88,7 @@ test_that("the app writes the same report as mic_report() in R", {
     shiny::testServer(shiny::shinyAppDir(app), {
         session$setInputs(source = "dogs", value = "reading", panel = "plate", group = "year", laboratory = "laboratory",
                           antibiotic = "antibiotic", count = "n", drug = "erythromycin", reference = "2019", comparison = "2020",
-                          breakpoint = 4, n_perm = "999", seed = 1, organism = "", title = "", author = "", date = "2026-12-31")
+                          breakpoint = 4, n_perm = "999", seed = 1, isolate = "(none)", convention = "above", organism = "", title = "", author = "", date = "2026-12-31")
         session$setInputs(run = 1)
         expect_null(state$error)
         expect_identical(mic_report_html(state$report), in_r)

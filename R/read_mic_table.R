@@ -120,8 +120,38 @@ mic_plate_table <- function(plates, sheet, encoding) {
     out
 }
 
+# The signs < and >= at the ends of a plate. "<0.25" where 0.25 mg/L is the lowest concentration is read as <=0.25: that
+# range holds the MIC whether the sign means below or at most. ">=8", read only on request, means growth at every
+# concentration below 8 mg/L: above the highest one tested below it. The text of the file is kept in mic_as_recorded.
+mic_end_signs <- function(d, grid, value, panel, operator, ge) {
+    text <- if (is.null(operator)) d[[value]] else paste0(d[[operator]], d[[value]])
+    number <- suppressWarnings(as.numeric(sub(",", ".", sub("^ *[<>]=? *([0-9]+([.,][0-9]+)?).*$", "\\1", text), fixed = TRUE)))
+    on <- !is.na(number) & number > 0 & !is.na(d[[value]]) & d[[panel]] %in% names(grid)
+    plate <- as.character(d[[panel]])
+    end <- function(i, which) vapply(plate[i], function(p) which(grid[[p]]), 1)
+    low <- which(on & grepl("^ *< *[0-9]", text))
+    low <- low[abs(log2(number[low] / end(low, min))) < .1]
+    high <- if (ge == "previous") which(on & grepl("^ *>= *[0-9]", text)) else integer()
+    below <- vapply(high, function(i) { lower <- grid[[plate[i]]][log2(grid[[plate[i]]] / number[i]) < -.1]; if (length(lower)) max(lower) else NA_real_ }, 1)
+    # only where the concentration is the last one of the plate or the next dilution above it
+    steps <- log2(number[high] / end(high, max))
+    ok <- !is.na(below) & (abs(steps) < .1 | abs(steps - 1) < .1)
+    high <- high[ok]; below <- below[ok]
+    if (!length(low) && !length(high)) return(d)
+    if ("mic_as_recorded" %in% names(d)) stop("The data may not hold a column named mic_as_recorded: results with the sign < or >= are kept there.", call. = FALSE)
+    d$mic_as_recorded <- text
+    write <- function(i, sign, v) {
+        v <- vapply(v, function(z) format(z, scientific = FALSE, digits = 12), "")
+        if (is.null(operator)) d[[value]][i] <<- paste0(sign, v) else { d[[operator]][i] <<- rep(sign, length(i)); d[[value]][i] <<- v }
+    }
+    if (length(low)) write(low, "<=", number[low])
+    if (length(high)) write(high, ">", below)
+    d
+}
+
 read_mic_table <- function(file, plates = NULL, value = "mic", panel = NULL, antibiotic = NULL, laboratory = NULL, count = NULL,
-                           operator = NULL, wide = NULL, sheet = 1, plate_sheet = 1, encoding = "windows-1250") {
+                           operator = NULL, wide = NULL, sheet = 1, plate_sheet = 1, encoding = "windows-1250", ge = c("error", "previous")) {
+    ge <- match.arg(ge)
     d <- if (is.data.frame(file)) mic_text_table(file) else mic_read_file(file, sheet, encoding)
     need <- function(name, what) if (!is.null(name) && (!is.character(name) || length(name) != 1L || !name %in% names(d)))
         stop(sprintf("%s: there is no column %s. The columns are %s.", what, paste(name, collapse = ", "), paste(names(d), collapse = ", ")), call. = FALSE)
@@ -189,5 +219,6 @@ read_mic_table <- function(file, plates = NULL, value = "mic", panel = NULL, ant
     }
     grid <- lapply(grid, function(v) sort(unique(as.numeric(v))))
     if (!length(grid)) stop("No plate of the data is in the table of plates.", call. = FALSE)
+    d <- mic_end_signs(d, grid, value, panel, operator, ge)
     import_mic_table(d, grid, value = value, panel = panel, operator = operator, default_unit = "mg/L", count = count, laboratory = laboratory)
 }

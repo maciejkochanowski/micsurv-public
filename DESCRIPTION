@@ -1,7 +1,7 @@
 Package: micsurv
 Type: Package
 Title: Survival Analysis of Minimum Inhibitory Concentrations
-Version: 0.7.1
+Version: 0.7.2
 Authors@R: person("Maciej", "Kochanowski", role = c("aut", "cre"),
     email = "maciej.kochanowski@piwet.pulawy.pl",
     comment = c(ORCID = "0000-0002-9982-3028"))

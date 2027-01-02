@@ -196,7 +196,7 @@ report_figure_laboratories <- function(labs, groups, cutoff, unit = "mg/L") {
 }
 
 # Figure 4: every period, the percentage above the concentration and the percentage resistant.
-report_figure_years <- function(years, cutoff, breakpoint = NULL, chosen = character(), unit = "mg/L") {
+report_figure_years <- function(years, cutoff, breakpoint = NULL, chosen = character(), unit = "mg/L", joined = TRUE) {
     W <- 860; H <- 340; left <- 78; right <- 30; top <- 50; bottom <- 56
     pw <- W - left - right; ph <- H - top - bottom
     k <- nrow(years)
@@ -207,8 +207,8 @@ report_figure_years <- function(years, cutoff, breakpoint = NULL, chosen = chara
                                                              svg_text(left - 10, y(t) + 4, t, 12, "end"))
     for (i in which(years$period %in% chosen)) out[[length(out) + 1L]] <- svg_rect(x(i) - pw / k / 2 + 6, top, pw / k - 12, ph, "#f2f2f2")
     a <- 100 * years$above
-    out[[length(out) + 1L]] <- svg_path(x(seq_len(k)), y(a), report_accent, 2.4)
-    if (!is.null(years$resistant) && any(is.finite(years$resistant)))
+    if (joined) out[[length(out) + 1L]] <- svg_path(x(seq_len(k)), y(a), report_accent, 2.4)
+    if (joined && !is.null(years$resistant) && any(is.finite(years$resistant)))
         out[[length(out) + 1L]] <- svg_path(x(seq_len(k)), y(100 * years$resistant), report_grey[["dark"]], 2, "6 4")
     for (i in seq_len(k)) {
         out[[length(out) + 1L]] <- c(
@@ -226,7 +226,7 @@ report_figure_years <- function(years, cutoff, breakpoint = NULL, chosen = chara
         if (!is.null(years$resistant) && any(is.finite(years$resistant))) c(
             svg_line(left + 300, 21, left + 326, 21, report_grey[["dark"]], 2, "6 4"),
             svg_text(left + 334, 25, sprintf("resistant (MIC above %s %s)", svg_num(breakpoint), unit), 13)))
-    svg_document(W, H, out, "Every period")
+    svg_document(W, H, out, if (joined) "Every period" else "Every group")
 }
 
 # Figure 5: the ratio of the MICs on a log2 scale, with the range that the MICs alone allow.

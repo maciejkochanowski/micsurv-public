@@ -32,7 +32,7 @@ compare_scan <- function(d, group, lev, laboratory, by_laboratory, margin, n_per
                     else rm(".Random.seed", envir = .GlobalEnv), add = TRUE)
             set.seed(seed)
         }
-        h <- if (is.null(lab)) rep.int(1L, nrow(d)) else match(lab, unique(lab))
+        h <- if (is.null(lab)) rep.int(1L, nrow(d)) else match(lab, sort(unique(lab), method = "radix"))
         scan_shift_excluded(b$left, b$right, arm, h, if (!is.null(unit) && anyDuplicated(unit)) unit,
                             margin, n_perm, conf.level)
     }
@@ -57,7 +57,12 @@ compare_readable <- function(d, group, what) {
 }
 
 mic_compare <- function(data, group, drug = NULL, antibiotic = NULL, laboratory = NULL, control = NULL,
-                        breakpoint = NULL, margin = 1L, n_perm = 9999L, conf.level = .95, seed = NULL) {
+                        breakpoint = NULL, margin = 1L, n_perm = 9999L, conf.level = .95, seed = NULL)
+    compare_groups(data, group, drug, antibiotic, laboratory, control, breakpoint, margin, n_perm, conf.level, seed)
+
+# by_laboratory: the laboratory is the unit; else the isolates are, compared within laboratories
+compare_groups <- function(data, group, drug = NULL, antibiotic = NULL, laboratory = NULL, control = NULL,
+                           breakpoint = NULL, margin = 1L, n_perm = 9999L, conf.level = .95, seed = NULL, by_laboratory = TRUE) {
     check_conf_level(conf.level)
     if (!is.data.frame(data) || !is.data.frame(data$bounds))
         stop("data needs a column bounds of MIC intervals, as import_mic_table() and mic_to_interval() give.", call. = FALSE)
@@ -90,7 +95,7 @@ mic_compare <- function(data, group, drug = NULL, antibiotic = NULL, laboratory 
     if (length(lev) != 2L) stop("group must hold exactly two groups for the antibiotic compared.", call. = FALSE)
     lab <- if (!is.null(laboratory)) as.character(main[[laboratory]])
     scan <- mic_cutoff_scan(main$bounds, factor(as.character(g), lev), breakpoint = breakpoint, strata = lab,
-                            cluster = lab, margin = margin, n_perm = n_perm, conf.level = conf.level, seed = seed)
+                            cluster = if (by_laboratory) lab, margin = margin, n_perm = n_perm, conf.level = conf.level, seed = seed)
     direction <- compare_direction(scan)
     within <- !is.null(laboratory) && !scan$one_unit
     words <- function(p) if (p < .001) "p below 0.001" else paste("p =", format(round(p, 3), nsmall = 3))
@@ -152,7 +157,7 @@ mic_compare <- function(data, group, drug = NULL, antibiotic = NULL, laboratory 
         names_of <- sort(unique(as.character(rest[[antibiotic]])))
         others <- do.call(rbind, lapply(names_of, function(a) {
             d <- rest[as.character(rest[[antibiotic]]) == a, , drop = FALSE]
-            k <- compare_scan(d, group, lev, laboratory, TRUE, margin, n_perm, conf.level, seed, keep_unit = within)
+            k <- compare_scan(d, group, lev, laboratory, by_laboratory, margin, n_perm, conf.level, seed, keep_unit = within && by_laboratory)
             s <- k$scan
             if (is.null(s)) return(NULL)
             where <- compare_direction(s)

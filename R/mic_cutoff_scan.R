@@ -150,7 +150,7 @@ scan_core <- function(left, right, arm, h, unit, n_perm, signed = FALSE, labels 
     stat <- scan_statistic(tab, J)
     width <- vapply(tab, function(s) if (is.null(s)) 0L else length(s$total), integer(1))
     offset <- cumsum(c(0L, 2L * width))
-    u <- unique(unit)
+    u <- sort(unique(unit), method = "radix")             # the draws do not depend on the order of the rows
     counts <- matrix(0, length(u), max(offset[H + 1L], 1L))
     in_tab <- which(both[h])
     if (length(in_tab)) {
@@ -298,7 +298,7 @@ scan_single <- function(left, right, arm, h, unit, n_perm, v) {
     if (length(unique(arm[i])) < 2L) out$status <- "one group"
     else if (all(above) || !any(above)) out$status <- "one side"
     else {
-        core <- scan_core(ifelse(above, v, 0), ifelse(above, Inf, v), arm[i], match(h[i], unique(h[i])), unit[i], n_perm)
+        core <- scan_core(ifelse(above, v, 0), ifelse(above, Inf, v), arm[i], match(h[i], sort(unique(h[i]))), unit[i], n_perm)
         if (!length(core$cuts) || !any(core$keep)) out$status <- "separate"
         else {
             out$status <- "compared"
@@ -420,7 +420,7 @@ cutoff_scan <- function(bounds, group, breakpoint = NULL, strata = NULL, n_perm 
     if (!is.null(strata)) {
         if (length(strata) != n || anyNA(strata) || any(!nzchar(as.character(strata))))
             stop("strata needs one nonmissing value per reading.", call. = FALSE)
-        h <- match(as.character(strata), unique(as.character(strata)))
+        h <- match(as.character(strata), sort(unique(as.character(strata)), method = "radix"))
         if (one_unit(strata)) strata <- NULL
     } else h <- rep.int(1L, n)
     if (!is.null(breakpoint) && (!is_numeric_vector(breakpoint) || !length(breakpoint) ||

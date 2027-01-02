@@ -100,13 +100,13 @@ test_that("the R code of the app repeats its report for an uploaded file", {
         session$setInputs(source = "file", layout = "long", value = "mic", operator = "(none)", panel = "plate", group = "year", laboratory = "laboratory",
                           antibiotic = "antibiotic", count = "isolates", drug = "erythromycin", reference = "2019", comparison = "2020",
                           file = list(name = "m.csv", datapath = file.path(folder, "m.csv")), plates = list(name = "p.csv", datapath = file.path(folder, "p.csv")),
-                          breakpoint = 4, n_perm = "999", seed = 1, organism = "", title = "", author = "", date = "2026-12-31")
+                          breakpoint = 8, convention = "from", isolate = "(none)", n_perm = "999", seed = 1, organism = "", title = "", author = "", date = "2026-12-31")
         session$setInputs(run = 1)
         expect_null(state$error)
         expect_identical(sum(state$report$n), 2941L)
         old <- setwd(folder); on.exit(setwd(old))
         eval(parse(text = code_lines()), new.env())
-        expect_identical(unname(tools::md5sum("micsurv-report.html")), {
+        expect_identical(unname(tools::md5sum("micsurv-erythromycin-2020-vs-2019.html")), {
             write_mic_report(state$report, "app.html"); unname(tools::md5sum("app.html")) })
     })
 })

@@ -33,7 +33,7 @@ iframe.report { width: 100%; height: calc(100vh - 290px); min-height: 480px; bor
 .alert { border-left-color: #a33; color: #5a1f1f; }
 .warn { color: #8a5a00; }
 pre { background: #f7f7f5; border: 1px solid var(--faint); border-radius: 0; font-size: 12.5px; white-space: pre-wrap; }
-.downloads { margin-top: 14px; display: flex; gap: 10px; }
+.downloads { margin: 0 0 16px; display: flex; gap: 10px; }
 .downloads .btn { background: #fff; border-color: var(--ink); color: var(--ink); }
 table.table { font-size: 12.5px; }
 @media (max-width: 1000px) { html, body { overflow: auto; height: auto; } .container-fluid { height: auto; } .layout { grid-template-columns: 1fr; } .side { border-right: 0; } }

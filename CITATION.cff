@@ -8,7 +8,7 @@ authors:
     affiliation: "National Veterinary Research Institute, Puławy, Poland"
     email: maciej.kochanowski@piwet.pulawy.pl
     orcid: "https://orcid.org/0000-0002-9982-3028"
-version: 0.7.1
+version: 0.7.2
 repository-code: "https://github.com/maciejkochanowski/micsurv"
 license: MIT
 keywords:

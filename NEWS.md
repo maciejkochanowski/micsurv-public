@@ -1,3 +1,51 @@
+# micsurv 0.7.2
+
+Report
+
+* With two to five laboratories the report compares the isolates within the
+  laboratories. Before, the laboratory was always the unit, no p value could fall
+  below 0.05, and the report wrote "no difference" however large the difference
+  was. The report says that the result holds for these laboratories and how many
+  are needed for a statement about laboratories in general. The interval of the ratio
+  of MICs keeps the laboratory as the unit, and the report says so.
+* Groups that are not periods, such as host species, are no longer described as
+  a change in time.
+* A new section, The data, counts in both groups the results left out, isolates
+  from laboratories with one group only and repeated results of one isolate. It
+  points out missing results that are more common in one group, laboratory names
+  that may be one laboratory, and a breakpoint that is not a tested
+  concentration.
+* A percentage resistant without a shown difference is described as such, and not
+  as unchanged. When the plates do not tell it, the report says so.
+* A comparison that cannot be made is explained: no laboratory with both groups,
+  all isolates with the same result, a group that is not in the data.
+* A change that held in the later periods is described as lasting so far, to be
+  judged against the ups and downs between the other periods.
+* The file is named after the antibiotic and the groups.
+
+Calculations
+
+* Permutation p values no longer depend on the order of the rows. Before, the
+  same table sorted differently gave a slightly different p value with the same
+  seed. Tables sorted by laboratory give the p values of 0.7.1.
+* Tests compare the functions with independent computations and with published
+  MIC data. The simulation scripts are in the folder validation/ of the
+  repository.
+
+Reading files and the app
+
+* `read_mic_table(ge = "previous")` reads results such as >=8 at the end of a
+  plate, as some instruments write them. The app offers it when the file has them.
+* Results such as <0.25 at the lowest concentration of a plate are read as <=0.25,
+  and the report counts them. Before, they were left out as unreadable.
+* The app takes the breakpoint as EUCAST (above) or CLSI (this value or more)
+  writes it, and shows the value used.
+* The app says when the settings have changed since the report was made, and the R
+  code belongs to the report shown. Results of a control strain are no longer
+  carried over to another file.
+* The table of the comparison can be downloaded as CSV. Files up to 100 MB can be
+  uploaded.
+
 # micsurv 0.7.1
 
 Reading files

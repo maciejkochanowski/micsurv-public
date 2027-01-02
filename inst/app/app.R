@@ -2,6 +2,7 @@
 # (read_mic_table(), mic_report(), mic_report_html()), so the report is the same as the one written in R.
 library(shiny)
 library(micsurv)
+options(shiny.maxRequestSize = 100 * 1024^2)  # a workbook of a large laboratory exceeds the 5 MB that shiny allows
 
 examples <- list(
     dogs = list(label = "S. pseudintermedius from dogs, erythromycin, 2019 and 2020 (38 laboratories)",
@@ -53,16 +54,20 @@ ui <- fluidPage(
                 radioButtons("layout", "The file has", c("one row per MIC" = "long", "one column per antibiotic" = "wide"), selected = "long"),
                 conditionalPanel("input.layout == 'long'", selectInput("value", "MIC as recorded", character()),
                     selectInput("operator", "Sign (<=, >), if in its own column", character())),
+                uiOutput("ge_choice"),
                 conditionalPanel("input.layout == 'wide'", selectizeInput("wide", "Columns with the MICs, one antibiotic each", character(), multiple = TRUE)),
                 selectInput("panel", "Plate", character()),
                 selectInput("group", "Group (year, host species, region)", character()),
                 selectInput("laboratory", "Laboratory (strongly advised)", character()),
-                conditionalPanel("input.layout == 'long'", selectInput("antibiotic", "Antibiotic", character())), selectInput("count", "Number of isolates (if one row stands for several)", character())),
+                conditionalPanel("input.layout == 'long'", selectInput("antibiotic", "Antibiotic", character())), selectInput("count", "Number of isolates (if one row stands for several)", character()),
+                selectInput("isolate", "Isolate number (finds repeated results)", character())),
             div(class = "step", h2(span("3"), "Comparison"),
                 selectInput("drug", "Antibiotic to report", character()),
                 fluidRow(column(6, selectInput("reference", "Reference group", character())), column(6, selectInput("comparison", "Compared group", character()))),
-                numericInput("breakpoint", "Breakpoint or ECOFF: the highest MIC that is not resistant (mg/L)", NA, min = 0),
-                fileInput("control", "Control strain results (optional, same columns)", accept = c(".xlsx", ".xls", ".csv", ".txt", ".tsv")),
+                numericInput("breakpoint", "Breakpoint or ECOFF (mg/L)", NA, min = 0),
+                radioButtons("convention", "An isolate is resistant when its MIC is", c("above this value (EUCAST, ECOFF)" = "above", "this value or more (CLSI)" = "from")),
+                uiOutput("breakpoint_note"),
+                uiOutput("control_choice"),
                 fluidRow(column(6, selectInput("n_perm", "Permutations", c("9,999 (report)" = 9999, "999 (quick look)" = 999))),
                          column(6, numericInput("seed", "Seed", 1, min = 0, step = 1))),
                 textInput("organism", "Organism (optional; read from an organism column if there is one)"),
@@ -71,14 +76,15 @@ ui <- fluidPage(
                 actionButton("run", "Make the report", class = "run"))),
         div(class = "main",
             uiOutput("status"),
+            conditionalPanel("output.has_report", div(class = "downloads", file_button("download", "Download the report (HTML)"),
+                file_button("download_table", "Download the table (CSV)"), file_button("download_code", "Download the R code"))),
             tabsetPanel(id = "tabs",
                 tabPanel("Report", uiOutput("report_frame")),
                 tabPanel("Data", h3("Import"), verbatimTextOutput("import_text"), h3("First rows"), tableOutput("head")),
-                tabPanel("R code", p(class = "hint", "The app runs these functions. In R they write the same report."), verbatimTextOutput("code"))),
-            div(class = "downloads", file_button("download", "Download the report (HTML)"), file_button("download_code", "Download the R code")))))
+                tabPanel("R code", p(class = "hint", "The app runs these functions. In R they write the same report."), verbatimTextOutput("code"))))))
 
 server <- function(input, output, session) {
-    state <- reactiveValues(report = NULL, html = NULL, error = NULL)
+    state <- reactiveValues(report = NULL, html = NULL, error = NULL, code = NULL, made_with = NULL, control = NULL)
 
     output$sheet_choice <- renderUI({
         req(input$file)
@@ -122,6 +128,8 @@ server <- function(input, output, session) {
         updateSelectInput(session, "laboratory", choices = opt, selected = if (!is.null(e)) (if (nzchar(e$laboratory)) e$laboratory else none) else guess(n, c("laboratory", "lab", "centre", "center", "site")))
         updateSelectInput(session, "antibiotic", choices = opt, selected = guess(n, c("antibiotic", "antimicrobial", "drug", "agent")))
         updateSelectInput(session, "count", choices = opt, selected = guess(n, c("n", "count", "isolates", "number")))
+        updateSelectInput(session, "isolate", choices = opt, selected = { k <- micsurv:::report_isolate_column(raw()$data, NULL); if (is.null(k)) none else k })
+        updateRadioButtons(session, "convention", selected = "above")
         updateNumericInput(session, "breakpoint", value = if (!is.null(e)) e$breakpoint else NA)
     })
 
@@ -141,6 +149,34 @@ server <- function(input, output, session) {
         updateSelectInput(session, "comparison", choices = g, selected = if (isolate(input$comparison) %in% g) isolate(input$comparison) else cmp)
     })
 
+    # the results of a control strain belong to one file of MICs: another file starts without them
+    output$control_choice <- renderUI({ input$source; input$file
+        fileInput("control", "Control strain results (optional, same columns)", accept = c(".xlsx", ".xls", ".csv", ".txt", ".tsv")) })
+    observeEvent(list(input$source, input$file), state$control <- NULL)
+    observeEvent(input$control, state$control <- input$control)
+
+    # a sign that is read only when the user says what it means in this laboratory
+    with_ge <- reactive({
+        d <- raw()$data
+        k <- intersect(if (isTRUE(input$layout == "wide")) input$wide else c(input$value, input$operator), names(d))
+        any(vapply(d[k], function(v) any(grepl("^ *(>=|\u2265)", v)), TRUE))
+    })
+    output$ge_choice <- renderUI(if (with_ge()) checkboxInput("ge", "\u2265 after the last concentration means growth in every well: \u22658 on a plate that ends at 8 or 4 mg/L is read as >4", FALSE))
+
+    # the breakpoint as mic_report() takes it: the highest MIC that is not resistant
+    breakpoint <- reactive({
+        v <- input$breakpoint
+        if (is.null(v) || is.na(v) || v <= 0) return(NULL)
+        if (!isTRUE(input$convention == "from")) return(v)
+        tested <- unique(unlist(imported()$panels))
+        near <- tested[abs(log2(tested / (v / 2))) < .1]
+        if (length(near)) near[1L] else v / 2
+    })
+    output$breakpoint_note <- renderUI(if (isTRUE(input$convention == "from")) {
+        b <- tryCatch(breakpoint(), error = function(e) NULL)
+        if (!is.null(b)) p(class = "hint", sprintf("Resistant at %s mg/L or more: the highest MIC that is not resistant is %s mg/L.", format(input$breakpoint), format(b)))
+    })
+
     chosen <- function(v) if (is.null(v) || v == none || !v %in% names(raw()$data)) NULL else v
     lab <- reactive(chosen(input$laboratory))
     # the arguments of read_mic_table() besides the file, as chosen on the left
@@ -152,7 +188,8 @@ server <- function(input, output, session) {
         args <- list(plates = if (own) input$plates$datapath else if (inside) f$path,
                      value = if (!wide) input$value, panel = chosen(input$panel), antibiotic = if (!wide) chosen(input$antibiotic),
                      laboratory = lab(), count = chosen(input$count), operator = if (!wide) chosen(input$operator), wide = if (wide) input$wide,
-                     sheet = if (!identical(f$sheet, 1)) f$sheet, plate_sheet = if (inside) f$plate_sheet[1L])
+                     sheet = if (!identical(f$sheet, 1)) f$sheet, plate_sheet = if (inside) f$plate_sheet[1L],
+                     ge = if (isTRUE(input$ge) && with_ge()) "previous")
         if (wide && !length(input$wide)) stop("Choose the columns that hold the MICs.", call. = FALSE)
         args[!vapply(args, is.null, TRUE)]
     })
@@ -168,7 +205,7 @@ server <- function(input, output, session) {
         list(n = sum(n[bad]), of = sum(n), why = if (any(bad)) names(sort(table(x$problems$explanation[match(x$data$.mic_row[bad], x$problems$row)]), decreasing = TRUE))[1L])
     }
 
-    code_lines <- reactive({
+    code_now <- reactive({
         f <- source_file(); a <- read_args()
         show <- function(v) if (length(v) > 1L) paste0("c(", paste(quote_r(v), collapse = ", "), ")") else quote_r(v)
         call_of <- function(name, file) {
@@ -177,9 +214,14 @@ server <- function(input, output, session) {
         }
         c("library(micsurv)",
           call_of("mics", if (!is.null(f$example)) sprintf("system.file(\"extdata\", %s, package = \"micsurv\")", quote_r(f$name)) else quote_r(f$name)),
-          if (!is.null(input$control)) call_of("controls", quote_r(input$control$name)),
-          if (!is.null(state$report)) micsurv:::report_code(state$report) else "# Make the report to see the call of mic_report().")
+          if (!is.null(state$control)) call_of("controls", quote_r(state$control$name)),
+          "# Make the report to see the call of mic_report().")
     })
+    # the code of the report shown, not of settings changed since
+    code_lines <- reactive(if (!is.null(state$code)) state$code else code_now())
+    settings_now <- reactive(list(source_file()$name, source_file()$path, tryCatch(read_args(), error = function(e) NULL), state$control$name, input$group, input$drug, input$reference, input$comparison,
+                                  tryCatch(breakpoint(), error = function(e) NULL), input$n_perm, input$seed, input$organism, input$title, input$author, input$date, input$isolate))
+    observeEvent(settings_now(), state$error <- NULL, ignoreInit = TRUE)
 
     observeEvent(input$run, {
         state$error <- NULL
@@ -189,22 +231,25 @@ server <- function(input, output, session) {
                 wide <- isTRUE(input$layout == "wide")
                 drugs <- if (wide) input$wide else if (!is.null(chosen(input$antibiotic))) unique(stats::na.omit(raw()$data[[input$antibiotic]]))
                 control <- NULL
-                if (!is.null(input$control)) control <- read_as(input$control$datapath, read_args())
+                if (!is.null(state$control)) control <- read_as(state$control$datapath, read_args())
                 incProgress(.3, detail = "permutations and model")
-                bp <- if (is.na(input$breakpoint)) NULL else input$breakpoint
                 args <- list(mics, group = input$group, reference = input$reference, comparison = input$comparison,
-                             laboratory = lab(), control = control, breakpoint = bp, n_perm = as.integer(input$n_perm),
+                             laboratory = lab(), control = control, breakpoint = breakpoint(), n_perm = as.integer(input$n_perm),
                              seed = as.integer(input$seed), date = input$date)
                 if (length(drugs) > 1L) { args$antibiotic <- if (wide) "antibiotic" else input$antibiotic; args$drug <- input$drug }
+                if (is.null(chosen(input$count)) && !is.null(chosen(input$isolate))) args$isolate <- input$isolate
                 if (nzchar(input$organism)) args$organism <- input$organism
                 if (nzchar(input$title)) args$title <- input$title
                 if (nzchar(input$author)) args$author <- input$author
                 do.call(mic_report, args)
             }, error = function(e) e)
-            if (inherits(res, "error")) { state$error <- conditionMessage(res); state$report <- NULL; return() }
+            if (inherits(res, "error")) { state$error <- conditionMessage(res); state$report <- state$html <- state$code <- NULL; return() }
             incProgress(.4, detail = "writing the report")
             state$report <- res
             state$html <- mic_report_html(res)
+            now <- code_now()
+            state$code <- c(now[-length(now)], micsurv:::report_code(res))
+            state$made_with <- settings_now()
         })
         updateTabsetPanel(session, "tabs", "Report")
     })
@@ -219,21 +264,26 @@ server <- function(input, output, session) {
         s <- x$data$bounds; ok <- !is.na(s$left); u <- unread(x)
         inside <- sum(n[ok & s$left > 0 & is.finite(s$right)]) / max(1, sum(n[ok]))
         tagList(
+            if (!is.null(state$report) && !identical(state$made_with, settings_now()))
+                div(class = "alert", strong("The settings have changed since this report was made. "), "Press Make the report to bring it up to date."),
             if (u$n) div(class = "alert", strong(sprintf("%s of %s MICs could not be read and will be left out. ", format(u$n, big.mark = ","), format(u$of, big.mark = ","))),
-                         sprintf("Most often: %s. The tab Data lists them.", u$why)),
+                         sprintf("Most often: %s. The tab Data lists them.", u$why), if (with_ge() && !isTRUE(input$ge)) " For results written with \u2265 tick the box in step 2."),
             if (isTRUE(input$group %in% names(raw()$data)) && looks_like_dates(raw()$data[[input$group]]))
                 div(class = "alert", strong(sprintf("The column %s holds dates. ", input$group)), "To compare years, add a column with the year and choose it as the group."),
             div(class = "ok", sprintf("%s MICs read; %.1f%% lie inside the tested range of their plates, the others are kept as limits.", format(sum(n[ok]), big.mark = ","), 100 * inside)))
     })
     output$report_frame <- renderUI({
         if (is.null(state$html)) return(div(class = "empty", p("Choose the data and the two groups, then press", strong("Make the report.")),
-                                            p(class = "hint", "With 9,999 permutations a report takes from a few seconds to about a minute.")))
+                                            p(class = "hint", "It takes from a few seconds to about half a minute.")))
         # the page shown is the file that the download writes
         tags$iframe(srcdoc = state$html, class = "report")
     })
     output$import_text <- renderPrint({
         x <- tryCatch(imported(), error = function(e) e)
-        if (inherits(x, "error")) cat(conditionMessage(x)) else { print(x); if (nrow(x$problems)) print(x$problems) }
+        if (inherits(x, "error")) cat(conditionMessage(x)) else { print(x); if (nrow(x$problems)) {
+            k <- intersect(c("row", "raw_value", "panel_id", "explanation"), names(x$problems))
+            cat("\nMICs that could not be read", if (nrow(x$problems) > 50L) sprintf(", the first 50 of %d", nrow(x$problems)), ":\n", sep = "")
+            print(utils::head(x$problems[k], 50L), row.names = FALSE) } }
     })
     output$head <- renderTable(utils::head(raw()$data, 12L))
     output$code <- renderText(paste(code_lines(), collapse = "\n"))
@@ -242,10 +292,15 @@ server <- function(input, output, session) {
         output[[t[1L]]] <- downloadHandler(filename = name, content = function(file) file.copy(template(name), file))
     })
     output$download <- downloadHandler(
-        filename = function() "micsurv-report.html",
+        filename = function() micsurv:::report_file(state$report),
         content = function(file) { req(state$report); write_mic_report(state$report, file) })
+    output$has_report <- reactive(!is.null(state$report))
+    outputOptions(output, "has_report", suspendWhenHidden = FALSE)
+    output$download_table <- downloadHandler(
+        filename = function() sub("html$", "csv", micsurv:::report_file(state$report)),
+        content = function(file) utils::write.csv(state$report$compare$scan$table, file, row.names = FALSE))
     output$download_code <- downloadHandler(
-        filename = function() "micsurv-report.R",
+        filename = function() sub("html$", "R", micsurv:::report_file(state$report)),
         content = function(file) writeLines(code_lines(), file, useBytes = TRUE))
 }
 

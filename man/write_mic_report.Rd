@@ -10,12 +10,14 @@ connection and no other file, opens in any web browser and prints on A4 paper
 (or to PDF) from the browser.
 }
 \usage{
-write_mic_report(x, file = "micsurv-report.html")
+write_mic_report(x, file = NULL)
 mic_report_html(x)
 }
 \arguments{
 \item{x}{A \code{mic_report}.}
-\item{file}{Path of the HTML file.}
+\item{file}{Path of the file. By default a file in the working directory named after
+the antibiotic and the two groups, such as
+\code{micsurv-erythromycin-2020-vs-2019.html}.}
 }
 \details{
 The file depends only on the report and on the version of micsurv: the same
